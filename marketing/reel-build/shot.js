@@ -1,0 +1,13 @@
+const puppeteer=require('puppeteer-core'),serve=require('./server');
+const CHROME='C:/Program Files/Google/Chrome/Application/chrome.exe';
+(async()=>{const srv=await serve("D:/Anjaan's Art House",8765);
+ const b=await puppeteer.launch({executablePath:CHROME,headless:true,args:['--use-angle=d3d11','--enable-gpu','--ignore-gpu-blocklist','--autoplay-policy=no-user-gesture-required'],userDataDir:"D:/Anjaan's Art House/marketing/reel-build/.tmp/prof"});
+ const p=await b.newPage();await p.setViewport({width:540,height:960,deviceScaleFactor:2});
+ p.on('pageerror',e=>console.log('ERR',e.message));
+ await p.goto('http://127.0.0.1:8765/index.html?q=high',{waitUntil:'networkidle2',timeout:90000});
+ await p.waitForFunction(()=>!document.getElementById('enter').disabled,{timeout:90000});
+ await p.click('#enter');await new Promise(r=>setTimeout(r,6000));
+ await p.screenshot({path:'.tmp/g0.jpg',quality:80});
+ const info=await p.evaluate(()=>{const g=window.__g;return {pos:[g.cam.position.x,g.cam.position.z],HL:g.HL,RM:g.RM,ORDER:g.ORDER&&g.ORDER.length,spot0:JSON.stringify(g.spotFor(0)),spot4:JSON.stringify(g.spotFor(4)),renderer:g.ren.getContext().getParameter(g.ren.getContext().RENDERER)}});
+ console.log(JSON.stringify(info));
+ await b.close();srv.close()})();

@@ -1,0 +1,164 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400;1,500&family=Inter:wght@300;400;500&display=block" rel="stylesheet">
+<style>html,body{margin:0;background:#000}canvas{display:block;width:540px;height:960px}</style></head><body>
+<canvas id="c" width="1080" height="1920"></canvas>
+<script>
+// Anjaan's Art House: Instagram reel, 1080 x 1920, 30 fps, 38 s.
+// Every frame is drawn by draw(t); the score is rendered by makeAudio(). Paintings are drawn untouched (no tint, grade or gradient).
+const W=1080,H=1920,FPS=30,DUR=38;
+const c=document.getElementById('c'),g=c.getContext('2d');
+const BG='#100e0d',CREAM='#efe9dd',GOLD='#d6b67a',RED='#e1121d';
+const SERIF='"Cormorant Garamond",Georgia,serif',SANS='Inter,Helvetica,Arial,sans-serif';
+const NAMES=['elon','sudha','modi','sonu','red','blue','yellow','blackhole','shiv','sati','utpatti','mc1','hanuman','rani','uttejana','artist'];
+const IM={};
+const load=src=>new Promise((ok,no)=>{const i=new Image();i.onload=()=>(i.decode?i.decode():Promise.resolve()).then(()=>ok(i),()=>ok(i));i.onerror=()=>no(new Error(src));i.src=src});
+async function init(){await Promise.all(NAMES.map(async n=>IM[n]=await load('img/'+n+'.jpg')));IM.logo=await load('logo.png');
+ await Promise.all(['italic 500 80px "Cormorant Garamond"','500 80px "Cormorant Garamond"','600 80px "Cormorant Garamond"','italic 400 80px "Cormorant Garamond"','300 30px Inter','400 30px Inter','500 30px Inter'].map(f=>document.fonts.load(f)));return true}
+
+// ---------- helpers ----------
+const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),lerp=(a,b,u)=>a+(b-a)*u;
+const sm=u=>{u=clamp(u);return u*u*(3-2*u)};
+const eio=u=>{u=clamp(u);return u<.5?4*u*u*u:1-Math.pow(-2*u+2,3)/2};
+const eout=u=>1-Math.pow(1-clamp(u),3);
+const env=(t,a,b,fi=.45,fo=.35)=>t<a||t>b?0:Math.min(fi?sm((t-a)/fi):1,fo?sm((b-t)/fo):1);
+function keyAt(K,t){if(t<=K[0][0])return K[0].slice(1);for(let i=1;i<K.length;i++)if(t<=K[i][0]){const a=K[i-1],b=K[i],u=eio((t-a[0])/(b[0]-a[0]));return a.slice(1).map((v,k)=>lerp(v,b[k+1],u))}return K[K.length-1].slice(1)}
+const coverS=im=>Math.max(W/im.naturalWidth,H/im.naturalHeight);
+function cover(im,z,fx=.5,fy=.5){const s=coverS(im)*z,w=im.naturalWidth*s,h=im.naturalHeight*s;
+ const x=clamp(W/2-fx*w,W-w,0),y=clamp(H/2-fy*h,H-h,0);g.drawImage(im,x,y,w,h)}
+function framed(im,cx,cy,maxW,maxH,z=1,a=1){const s=Math.min(maxW/im.naturalWidth,maxH/im.naturalHeight)*z,w=im.naturalWidth*s,h=im.naturalHeight*s,x=cx-w/2,y=cy-h/2;
+ g.save();g.globalAlpha=a;g.drawImage(im,x,y,w,h);g.strokeStyle=GOLD;g.lineWidth=2;g.globalAlpha=a*.8;g.strokeRect(x-16,y-16,w+32,h+32);g.restore();return [x,y,w,h]}
+function font(o){return `${o.it?'italic ':''}${o.w||'500'} ${o.sz||80}px ${o.f||SERIF}`}
+function T(str,x,y,o={}){const a=o.a==null?1:o.a;if(a<=0)return;g.save();g.globalAlpha=a;g.fillStyle=o.col||CREAM;g.font=font(o);g.letterSpacing=(o.ls||0)+'px';
+ g.textAlign=o.al||'center';g.textBaseline='alphabetic';g.fillText(str,x+((o.al||'center')==='center'?(o.ls||0)/2:0),y+(1-a)*(o.rise==null?22:o.rise));g.restore()}
+function tw(str,o){g.save();g.font=font(o);g.letterSpacing=(o.ls||0)+'px';const w=g.measureText(str).width;g.restore();return w}
+// a gallery label plate: solid black card with gold hairlines; lines = [{s, ...text opts, a}]
+function plate(lines,cy,a){if(a<=0)return;const pad=52,gap=18;let w=0,h=0;lines.forEach(l=>{w=Math.max(w,tw(l.s,l));h+=l.sz});h+=gap*(lines.length-1)+pad*1.5;w+=pad*2;
+ const x=W/2-w/2,y=cy-h/2;g.save();g.globalAlpha=a;g.fillStyle=BG;g.fillRect(x,y,w,h);g.fillStyle=GOLD;g.globalAlpha=a*.9;g.fillRect(W/2-28,y,56,2);g.restore();
+ let yy=y+pad*.75;lines.forEach(l=>{yy+=l.sz;T(l.s,W/2,yy-l.sz*.18,{...l,a:a*(l.a==null?1:l.a),rise:l.rise==null?10:l.rise});yy+=gap})}
+const P=[...Array(80)].map((_,i)=>{const r=k=>{const x=Math.sin(i*127.1+k*311.7)*43758.5453;return x-Math.floor(x)};return {x:r(1)*W,y:r(2)*H,s:.8+r(3)*2.2,v:10+r(4)*28,ph:r(5)*6.28,dx:(r(6)-.5)*16}});
+function dust(t,a){if(a<=0)return;g.save();g.fillStyle=GOLD;P.forEach(p=>{const y=((p.y-p.v*t)%H+H)%H,x=p.x+Math.sin(t*.5+p.ph)*p.dx;
+ g.globalAlpha=a*(.15+.35*(.5+.5*Math.sin(t*1.3+p.ph)));g.beginPath();g.arc(x,y,p.s,0,7);g.fill()});g.restore()}
+function black(a){if(a<=0)return;g.save();g.globalAlpha=clamp(a);g.fillStyle=BG;g.fillRect(0,0,W,H);g.restore()}
+const dip=(t,tc,half)=>1-clamp(Math.abs(t-tc)/half); // a dip through black centred on a cut
+
+// ---------- scenes ----------
+// 1. Look closer: a slow climb up The World Frame 1, from childhood (bottom) to legacy (top), then the pull back.
+function sOpen(t){const E=IM.elon;
+ const [fx,fy,z]=keyAt([[0,.52,.815,3.0],[3.2,.50,.79,2.78],[4.4,.42,.63,2.6],[5.9,.55,.44,2.5],[7.5,.60,.25,2.4],[8.1,.60,.235,2.38]],t);
+ const u=eio((t-8.1)/2.0),sF=Math.min(760/E.naturalWidth,960/E.naturalHeight);
+ const s=Math.exp(lerp(Math.log(coverS(E)*z),Math.log(sF),u)),w=E.naturalWidth*s,h=E.naturalHeight*s;
+ const FX=lerp(fx,.5,u),FY=lerp(fy,.5,u),x=W/2-FX*w,y=lerp(H/2,940,u)-FY*h;
+ g.drawImage(E,x,y,w,h);
+ const fa=sm((u-.55)/.45);if(fa>0){g.save();g.strokeStyle=GOLD;g.globalAlpha=fa*.8;g.lineWidth=2;g.strokeRect(x-16,y-16,w+32,h+32);g.restore()}
+ const ch=(n,word,a,b)=>plate([{s:'CHAPTER '+n,f:SANS,w:'500',sz:22,ls:7,col:GOLD},{s:word,it:true,sz:74}],1330,env(t,a,b,.35,.3));
+ plate([{s:'Look closer.',it:true,sz:84},{s:'There is a whole life in here.',f:SANS,w:'300',sz:28,ls:1,a:sm((t-.35)/.4)}],1330,env(t,0,1.7,0,.3));
+ ch('I','Childhood.',1.85,3.45);ch('II','Struggle.',3.85,5.2);ch('III','The turning point.',5.4,6.8);ch('IV','Legacy.',7.0,8.25);
+ T('A whole life,',W/2,300,{it:true,sz:88,a:env(t,9.3,11.9)});
+ T('in a single frame.',W/2,392,{it:true,sz:88,col:GOLD,a:env(t,9.75,11.9)});
+ T('THE WORLD FRAME · 1  —  ELON MUSK',W/2,1468,{f:SANS,w:'500',sz:22,ls:5,col:GOLD,a:env(t,10.1,11.9)});
+ T('Artistic tribute · not affiliated with or endorsed by the subject',W/2,1506,{f:SANS,w:'300',sz:19,ls:1,col:CREAM,a:.6*env(t,10.3,11.9)});
+ black(dip(t,12,.35))}
+// 2. The idea, named.
+function sTitle(t){dust(t,env(t,12,14.6,.6,.3));
+ T('INTRODUCING',W/2,790,{f:SANS,w:'500',sz:26,ls:12,col:GOLD,a:env(t,12.15,14.6)});
+ T('Pictorial',W/2,930,{sz:132,w:'500',a:env(t,12.35,14.6)});
+ T('Biography',W/2,1060,{sz:132,it:true,a:env(t,12.55,14.6)});
+ const lw=220*eout((t-12.8)/.6);g.save();g.fillStyle=GOLD;g.globalAlpha=env(t,12.8,14.6,.1);g.fillRect(W/2-lw/2,1118,lw,2);g.restore();
+ T('a concept by Anjaan Vivek',W/2,1200,{it:true,sz:50,col:CREAM,a:env(t,13.0,14.6)});
+ black(dip(t,14.6,.22))}
+// 3. The World Frames.
+function sWorld(t){const L=[['sudha','Sudha Murty'],['modi','Narendra Modi'],['sonu','Sonu Sood']],k=Math.min(2,Math.floor((t-14.6)/1.2)),lt=t-14.6-k*1.2;
+ framed(IM[L[k][0]],W/2,870,800,1000,1+.035*lt);
+ T('THE WORLD FRAMES',W/2,300,{f:SANS,w:'500',sz:28,ls:11,col:GOLD,a:env(t,14.7,18.2,.4,.2)});
+ T(L[k][1],W/2,1450,{it:true,sz:62,a:env(lt,0.05,1.2,.25,.12),rise:12});
+ T('Artistic tributes · not affiliated with or endorsed by the subjects',W/2,1500,{f:SANS,w:'300',sz:19,ls:1,a:.6*env(t,14.8,18.2,.4,.2)})}
+// 4. The montage: Udaan, then quick cuts through the collection.
+function sMont(t){const U=[['red','Passion.'],['blue','Clarity.'],['yellow','Achievement.']];
+ if(t<20.6){const k=Math.min(2,Math.floor((t-18.2)/.8)),lt=t-18.2-k*.8;cover(IM[U[k][0]],1+.07*eout(lt/.8));
+  plate([{s:'UDAAN SERIES',f:SANS,w:'500',sz:22,ls:7,col:GOLD},{s:U[k][1],it:true,sz:74,rise:8}],1330,1);return}
+ const M=[['blackhole','The Black Hole'],['shiv','Shiva Parvati'],['sati','Sati'],['utpatti','Utpatti'],['mc1','Mother & Child'],['hanuman','Bal Hanuman'],['rani','Rani Kamlapati'],['uttejana','Uttejana']];
+ const k=Math.min(7,Math.floor((t-20.6)/.45)),lt=t-20.6-k*.45;cover(IM[M[k][0]],1.02+.08*eout(lt/.45));
+ plate([{s:M[k][1],it:true,sz:58,rise:0}],1350,1);
+ black(dip(t,24.2,.25))}
+// 5. The artist.
+function sArtist(t){const lt=t-24.2;cover(IM.artist,1.03+.06*lt/3.4,.5,.36);
+ plate([{s:'MEET THE ARTIST',f:SANS,w:'500',sz:22,ls:7,col:GOLD,a:sm((lt-.2)/.4)},{s:'Anjaan Vivek',sz:92,w:'500',a:sm((lt-.35)/.45)},
+  {s:'Painter & sculptor · Bhopal · M.A. Fine Arts',f:SANS,w:'300',sz:28,ls:1,a:sm((lt-.7)/.4)},
+  {s:'Exhibited at Jehangir Art Gallery, Mumbai',f:SANS,w:'400',sz:28,ls:1,col:GOLD,a:sm((lt-1.4)/.4)}],1310,sm(lt/.35));
+ black(dip(t,27.6,.22))}
+// 6. Inside the 3D gallery (real footage, filmed from the site).
+const GAL={};let galImg=null;
+async function sGal(t){const f=clamp(Math.floor((t-27.6)*FPS),0,161),src='gal/'+String(f).padStart(4,'0')+'.jpg';
+ if(!GAL[src]){for(const k in GAL)delete GAL[k];GAL[src]=await load(src)}g.drawImage(GAL[src],0,0,W,H);
+ plate([{s:'THE 3D VIRTUAL GALLERY',f:SANS,w:'500',sz:24,ls:8,col:GOLD},{s:'Step inside.',it:true,sz:96}],420,env(t,27.75,30.75,.4,.3));
+ plate([{s:'Walk it from your phone.',it:true,sz:68},{s:'Every painting, up close.',f:SANS,w:'300',sz:28,ls:1}],1320,env(t,31.0,33.0,.35,.25));
+ black(dip(t,33.0,.3))}
+// 7. The close.
+function sEnd(t){dust(t,sm((t-33)/.8));const lt=t-33,lw=500,lh=lw*IM.logo.naturalHeight/IM.logo.naturalWidth,sc=lerp(.96,1,eout(lt/1.6)),la=sm((lt-.15)/.7);
+ const x=W/2-lw*sc/2,y=760-lh*sc/2;g.save();g.globalAlpha=la;g.drawImage(IM.logo,x,y,lw*sc,lh*sc);g.restore();
+ const dx=x+908/1256*lw*sc,dy=y+525/1390*lh*sc; // the red dot: two soft ripples
+ for(const t0 of [.9,1.35]){const u=(lt-t0)/1.4;if(u>0&&u<1){g.save();g.strokeStyle=RED;g.lineWidth=3*(1-u)+.5;g.globalAlpha=(1-u)*.85;g.beginPath();g.arc(dx,dy,22+110*eout(u),0,7);g.stroke();g.restore()}}
+ T('Your story, in a single frame.',W/2,1200,{it:true,sz:70,a:sm((lt-1.2)/.5)});
+ T('COMMISSION A PICTORIAL BIOGRAPHY',W/2,1278,{f:SANS,w:'500',sz:25,ls:6,col:GOLD,a:sm((lt-1.6)/.5)});
+ T('Originals  ·  Commissions  ·  Limited prints',W/2,1330,{f:SANS,w:'300',sz:25,ls:1,a:.8*sm((lt-1.9)/.5)});
+ T('@anjaanvivek_art',W/2,1430,{f:SANS,w:'400',sz:36,ls:1,a:sm((lt-2.3)/.5)});
+ T('LINK IN BIO',W/2,1478,{f:SANS,w:'500',sz:21,ls:8,col:GOLD,a:sm((lt-2.5)/.5)})}
+
+async function draw(t){g.globalAlpha=1;g.fillStyle=BG;g.fillRect(0,0,W,H);
+ if(t<12)sOpen(t);else if(t<14.6)sTitle(t);else if(t<18.2)sWorld(t);else if(t<24.2)sMont(t);else if(t<27.6)sArtist(t);else if(t<33)await sGal(t);else sEnd(t);
+ if(t<18.2&&t>=14.6)black(dip(t,14.6,.22))}
+
+// ---------- the score: calm piano + string pad, every note placed on a cut ----------
+async function makeAudio(){const SR=48000,AC=new OfflineAudioContext(2,SR*DUR,SR),hz=m=>440*Math.pow(2,(m-69)/12);
+ let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+ const master=AC.createGain();master.connect(AC.destination);
+ const L=SR*3.4|0,ib=AC.createBuffer(2,L,SR);for(let ch=0;ch<2;ch++){const d=ib.getChannelData(ch);for(let i=0;i<L;i++)d[i]=(rnd()*2-1)*Math.pow(1-i/L,3.1)}
+ const verb=AC.createConvolver();verb.buffer=ib;const vg=AC.createGain();vg.gain.value=.42;verb.connect(vg);vg.connect(master);
+ const bus=AC.createGain();bus.connect(master);const send=AC.createGain();send.gain.value=.75;bus.connect(send);send.connect(verb);
+ function piano(t,m,v,len=4.8){const f=hz(m),gn=AC.createGain(),lp=AC.createBiquadFilter(),pn=AC.createStereoPanner();pn.pan.value=clamp((m-62)/40,-.5,.5);
+  lp.type='lowpass';lp.Q.value=.3;lp.frequency.setValueAtTime(Math.min(5000,f*6),t);lp.frequency.exponentialRampToValueAtTime(Math.max(f*1.4,260),t+len*.8);
+  gn.gain.setValueAtTime(0,t);gn.gain.linearRampToValueAtTime(v,t+.008);gn.gain.exponentialRampToValueAtTime(v*.32,t+.4);gn.gain.exponentialRampToValueAtTime(.0001,t+len);
+  for(const [r,a,type] of [[1,1,'sine'],[1.002,.45,'sine'],[2,.26,'sine'],[3,.07,'triangle']]){const o=AC.createOscillator(),og=AC.createGain();o.type=type;o.frequency.value=f*r;og.gain.value=a;o.connect(og);og.connect(lp);o.start(t);o.stop(t+len+.05)}
+  lp.connect(gn);gn.connect(pn);pn.connect(bus)}
+ function strings(t,notes,dur,vol=.014){for(const m of notes){const f=hz(m),gn=AC.createGain(),lp=AC.createBiquadFilter(),vib=AC.createOscillator(),vd=AC.createGain();
+  lp.type='lowpass';lp.frequency.value=1000;lp.Q.value=.4;vib.frequency.value=4.6+rnd()*.8;vd.gain.value=f*.0035;vib.connect(vd);
+  gn.gain.setValueAtTime(0,t);gn.gain.linearRampToValueAtTime(vol,t+Math.min(2.2,dur*.5));gn.gain.setValueAtTime(vol,t+dur);gn.gain.linearRampToValueAtTime(0,t+dur+2.2);
+  for(const cd of [-7,7]){const o=AC.createOscillator();o.type='sawtooth';o.frequency.value=f;o.detune.value=cd;vd.connect(o.frequency);o.connect(lp);o.start(t);o.stop(t+dur+2.3)}
+  vib.start(t);vib.stop(t+dur+2.3);lp.connect(gn);gn.connect(bus)}}
+ function boom(t,v){const o=AC.createOscillator(),gn=AC.createGain();o.type='sine';o.frequency.setValueAtTime(72,t);o.frequency.exponentialRampToValueAtTime(36,t+1.4);
+  gn.gain.setValueAtTime(0,t);gn.gain.linearRampToValueAtTime(v,t+.02);gn.gain.exponentialRampToValueAtTime(.0001,t+3);o.connect(gn);gn.connect(master);o.start(t);o.stop(t+3.1)}
+ const C={D:[38,[62,66,69,73]],Bm:[47,[62,66,69,71]],G:[43,[62,66,67,71]],A:[45,[61,64,69,71]]};
+ const chord=(t,n,dur,v=.12,full=false)=>{const [r,vo]=C[n];piano(t,r,v,6);piano(t+.03,r+12,v*.42,5.5);strings(t,[r+12,vo[1]-12,vo[2]-12],dur);
+  if(full)vo.forEach((m,i)=>piano(t+.06+i*.035,m,v*.3,5))};
+ const mel=(list,v=.06)=>list.forEach(([t,m,vv])=>piano(t,m,vv||v,4.8));
+ // 1. the climb
+ chord(0,'D',3.4);chord(3.6,'Bm',1.6);chord(5.4,'G',1.4);chord(7.0,'A',2.4,.1);
+ mel([[0,78,.07],[.9,76,.045],[1.85,74],[2.7,73,.045],[3.85,71],[4.6,69,.045],[5.4,74],[6.2,76,.045],[7.0,78],[7.6,81,.05]]);
+ [57,61,64,69,71,76].forEach((m,i)=>piano(8.25+i*.22,m,.035+i*.007,4));
+ // the reveal
+ boom(9.55,.32);chord(9.6,'D',2.2,.15,true);mel([[9.63,81,.07],[10.6,78,.04],[11.3,74,.035]]);
+ // 2. title
+ chord(12.1,'G',2.2,.1);mel([[12.4,78,.05],[13.0,74,.045],[13.7,71,.045]]);
+ // 3. world frames
+ chord(14.6,'Bm',1.1,.11);mel([[14.65,74]]);chord(15.8,'G',1.1,.11);mel([[15.85,71],[16.4,74,.04]]);chord(17.0,'A',1.1,.11);mel([[17.05,73],[17.6,76,.04]]);
+ // 4. udaan + montage
+ chord(18.2,'D',.7,.12);mel([[18.22,74,.065]]);chord(19.0,'Bm',.7,.12);mel([[19.02,78,.065]]);chord(19.8,'G',.7,.12);mel([[19.82,81,.07]]);
+ const arp={A:[57,64,69,71,73,76,69,64],D:[62,66,69,74,78,74,69,66]};
+ for(let i=0;i<16;i++){const n=i<8?'A':'D',t=20.6+i*.225;if(i%8===0)chord(t,n,1.6,.1);piano(t,arp[n][i%8],i%2?.035:.05,3)}
+ // 5. artist
+ chord(24.2,'Bm',3.0,.1);mel([[24.45,74],[25.25,76,.045],[26.05,78],[26.85,74,.045]]);
+ // 6. gallery
+ chord(27.6,'G',2.9,.1);[71,74,78,74].forEach((m,i)=>piano(27.85+i*.8,m,.045,4));
+ chord(30.8,'A',2.0,.1);[73,76,81,76].forEach((m,i)=>piano(31.0+i*.5,m,.045,4));
+ // 7. the close
+ boom(32.98,.28);chord(33.0,'D',3.4,.14,true);mel([[33.05,81,.065],[34.3,78,.04],[35.4,74,.04],[36.4,69,.035]]);
+ const buf=await AC.startRendering();
+ // normalise to -1 dBFS, soft fade at the very end
+ const ch=[buf.getChannelData(0),buf.getChannelData(1)],N=buf.length;let pk=0;ch.forEach(d=>{for(let i=0;i<N;i++)pk=Math.max(pk,Math.abs(d[i]))});
+ const gain=.89/pk,fo=SR*.9;
+ const out=new DataView(new ArrayBuffer(44+N*4)),ws=(o,s)=>{for(let i=0;i<s.length;i++)out.setUint8(o+i,s.charCodeAt(i))};
+ ws(0,'RIFF');out.setUint32(4,36+N*4,true);ws(8,'WAVEfmt ');out.setUint32(16,16,true);out.setUint16(20,1,true);out.setUint16(22,2,true);
+ out.setUint32(24,SR,true);out.setUint32(28,SR*4,true);out.setUint16(32,4,true);out.setUint16(34,16,true);ws(36,'data');out.setUint32(40,N*4,true);
+ for(let i=0;i<N;i++){const f=Math.min(1,(N-i)/fo);for(let k=0;k<2;k++)out.setInt16(44+i*4+k*2,clamp(ch[k][i]*gain*f,-1,1)*32767,true)}
+ const u8=new Uint8Array(out.buffer);let s='';for(let i=0;i<u8.length;i+=32768)s+=String.fromCharCode.apply(null,u8.subarray(i,i+32768));return btoa(s)}
+</script></body></html>

@@ -1,0 +1,27 @@
+{
+  "name": "art-house-live",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Live visitors for Anjaan's Art House: lets people in the 3D gallery see each other walk.",
+  "main": "build/index.js",
+  "scripts": {
+    "dev": "tsx watch src/index.ts",
+    "build": "tsc",
+    "start": "node build/index.js",
+    "test": "tsx test/smoke.ts"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "license": "UNLICENSED",
+  "dependencies": {
+    "@colyseus/core": "^0.16.26",
+    "@colyseus/ws-transport": "^0.16.5"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "colyseus.js": "^0.16.22",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2"
+  }
+}

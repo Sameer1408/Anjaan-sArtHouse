@@ -1,0 +1,920 @@
+0 verbose cli C:\Program Files\nodejs\node.exe C:\Program Files\nodejs\node_modules\npm\bin\npm-cli.js
+1 info using npm@10.5.0
+2 info using node@v20.12.0
+3 timing npm:load:whichnode Completed in 17ms
+4 timing config:load:defaults Completed in 13ms
+5 timing config:load:file:C:\Program Files\nodejs\node_modules\npm\npmrc Completed in 15ms
+6 timing config:load:builtin Completed in 19ms
+7 timing config:load:cli Completed in 7ms
+8 timing config:load:env Completed in 2ms
+9 timing config:load:file:D:\Anjaan's Art House\marketing\reel-build\.npmrc Completed in 1ms
+10 timing config:load:project Completed in 14ms
+11 timing config:load:file:C:\Users\HP\.npmrc Completed in 0ms
+12 timing config:load:user Completed in 1ms
+13 timing config:load:file:C:\Users\HP\AppData\Roaming\npm\etc\npmrc Completed in 0ms
+14 timing config:load:global Completed in 5ms
+15 timing config:load:setEnvs Completed in 19ms
+16 timing config:load Completed in 85ms
+17 timing npm:load:configload Completed in 89ms
+18 timing config:load:flatten Completed in 12ms
+19 timing npm:load:mkdirpcache Completed in 1ms
+20 timing npm:load:mkdirplogs Completed in 4ms
+21 verbose title npm i puppeteer-core@23 ffmpeg-static
+22 verbose argv "i" "puppeteer-core@23" "ffmpeg-static"
+23 timing npm:load:setTitle Completed in 4ms
+24 timing npm:load:display Completed in 3ms
+25 verbose logfile logs-max:10 dir:D:\Anjaan's Art House\marketing\reel-build\.tmp\2026-11-30T10_06_40_672Z-
+26 verbose logfile D:\Anjaan's Art House\marketing\reel-build\.tmp\2026-11-30T10_06_40_672Z-debug-0.log
+27 timing npm:load:logFile Completed in 93ms
+28 timing npm:load:timers Completed in 0ms
+29 timing npm:load:configScope Completed in 0ms
+30 timing npm:load Completed in 615ms
+31 timing config:load:flatten Completed in 2ms
+32 timing arborist:ctor Completed in 3ms
+33 silly logfile done cleaning log files
+34 timing arborist:ctor Completed in 0ms
+35 timing idealTree:init Completed in 120ms
+36 timing idealTree:userRequests Completed in 17ms
+37 silly idealTree buildDeps
+38 silly fetch manifest puppeteer-core@23
+39 http fetch GET 200 https://registry.npmjs.org/npm 1204ms
+40 http fetch GET 200 https://registry.npmjs.org/puppeteer-core 697ms (cache miss)
+41 silly fetch manifest ffmpeg-static@*
+42 http fetch GET 200 https://registry.npmjs.org/ffmpeg-static 527ms (cache miss)
+43 silly placeDep ROOT ffmpeg-static@5.3.0 OK for:  want: *
+44 silly placeDep ROOT puppeteer-core@23.11.1 OK for:  want: 23
+45 silly fetch manifest @derhuerst/http-basic@^8.2.0
+46 silly fetch manifest env-paths@^2.2.0
+47 silly fetch manifest https-proxy-agent@^5.0.0
+48 silly fetch manifest progress@^2.0.3
+49 silly fetch manifest ws@^8.18.0
+50 silly fetch manifest debug@^4.4.0
+51 silly fetch manifest chromium-bidi@0.11.0
+52 http fetch GET 200 https://registry.npmjs.org/env-paths 1122ms (cache miss)
+53 silly fetch manifest devtools-protocol@0.0.1367902
+54 http fetch GET 200 https://registry.npmjs.org/progress 1395ms (cache miss)
+55 silly fetch manifest @puppeteer/browsers@2.6.1
+56 http fetch GET 200 https://registry.npmjs.org/https-proxy-agent 1428ms (cache miss)
+57 silly fetch manifest typed-query-selector@^2.12.0
+58 http fetch GET 200 https://registry.npmjs.org/@derhuerst%2fhttp-basic 1607ms (cache miss)
+59 http fetch GET 200 https://registry.npmjs.org/debug 1481ms (cache miss)
+60 http fetch GET 200 https://registry.npmjs.org/ws 1518ms (cache miss)
+61 http fetch GET 200 https://registry.npmjs.org/typed-query-selector 413ms (cache miss)
+62 http fetch GET 200 https://registry.npmjs.org/@puppeteer%2fbrowsers 475ms (cache miss)
+63 http fetch GET 200 https://registry.npmjs.org/chromium-bidi 2512ms (cache miss)
+64 http fetch GET 200 https://registry.npmjs.org/devtools-protocol 2016ms (cache miss)
+65 timing idealTree:#root Completed in 4752ms
+66 silly placeDep ROOT @derhuerst/http-basic@8.2.4 OK for: ffmpeg-static@5.3.0 want: ^8.2.0
+67 silly placeDep ROOT env-paths@2.2.1 OK for: ffmpeg-static@5.3.0 want: ^2.2.0
+68 silly placeDep ROOT https-proxy-agent@5.0.1 OK for: ffmpeg-static@5.3.0 want: ^5.0.0
+69 silly placeDep ROOT progress@2.0.3 OK for: ffmpeg-static@5.3.0 want: ^2.0.3
+70 silly fetch manifest caseless@^0.12.0
+71 silly fetch manifest concat-stream@^2.0.0
+72 silly fetch manifest http-response-object@^3.0.1
+73 silly fetch manifest parse-cache-control@^1.0.1
+74 silly fetch manifest debug@4
+75 silly fetch manifest agent-base@6
+76 http fetch GET 200 https://registry.npmjs.org/parse-cache-control 230ms (cache miss)
+77 http fetch GET 200 https://registry.npmjs.org/caseless 237ms (cache miss)
+78 http fetch GET 200 https://registry.npmjs.org/concat-stream 237ms (cache miss)
+79 http fetch GET 200 https://registry.npmjs.org/agent-base 235ms (cache miss)
+80 http fetch GET 200 https://registry.npmjs.org/http-response-object 861ms (cache miss)
+81 timing idealTree:node_modules/ffmpeg-static Completed in 1114ms
+82 silly placeDep ROOT caseless@0.12.0 OK for: @derhuerst/http-basic@8.2.4 want: ^0.12.0
+83 silly placeDep ROOT concat-stream@2.0.0 OK for: @derhuerst/http-basic@8.2.4 want: ^2.0.0
+84 silly placeDep ROOT http-response-object@3.0.2 OK for: @derhuerst/http-basic@8.2.4 want: ^3.0.1
+85 silly placeDep ROOT parse-cache-control@1.0.1 OK for: @derhuerst/http-basic@8.2.4 want: ^1.0.1
+86 silly fetch manifest buffer-from@^1.0.0
+87 silly fetch manifest inherits@^2.0.3
+88 silly fetch manifest readable-stream@^3.0.2
+89 silly fetch manifest typedarray@^0.0.6
+90 silly fetch manifest @types/node@^10.0.3
+91 http fetch GET 200 https://registry.npmjs.org/inherits 573ms (cache miss)
+92 http fetch GET 200 https://registry.npmjs.org/buffer-from 585ms (cache miss)
+93 http fetch GET 200 https://registry.npmjs.org/typedarray 557ms (cache miss)
+94 http fetch GET 200 https://registry.npmjs.org/readable-stream 595ms (cache miss)
+95 http fetch GET 200 https://registry.npmjs.org/@types%2fnode 1916ms (cache miss)
+96 timing idealTree:node_modules/@derhuerst/http-basic Completed in 4891ms
+97 timing idealTree:node_modules/caseless Completed in 0ms
+98 silly placeDep ROOT buffer-from@1.1.2 OK for: concat-stream@2.0.0 want: ^1.0.0
+99 silly placeDep ROOT inherits@2.0.4 OK for: concat-stream@2.0.0 want: ^2.0.3
+100 silly placeDep ROOT readable-stream@3.6.2 OK for: concat-stream@2.0.0 want: ^3.0.2
+101 silly placeDep ROOT typedarray@0.0.6 OK for: concat-stream@2.0.0 want: ^0.0.6
+102 silly fetch manifest string_decoder@^1.1.1
+103 silly fetch manifest util-deprecate@^1.0.1
+104 http fetch GET 200 https://registry.npmjs.org/util-deprecate 60ms (cache miss)
+105 http fetch GET 200 https://registry.npmjs.org/string_decoder 68ms (cache miss)
+106 timing idealTree:node_modules/concat-stream Completed in 119ms
+107 timing idealTree:node_modules/buffer-from Completed in 1ms
+108 timing idealTree:node_modules/env-paths Completed in 0ms
+109 silly placeDep ROOT @types/node@10.17.60 OK for: http-response-object@3.0.2 want: ^10.0.3
+110 timing idealTree:node_modules/http-response-object Completed in 5ms
+111 timing idealTree:node_modules/@types/node Completed in 0ms
+112 silly placeDep ROOT agent-base@6.0.2 OK for: https-proxy-agent@5.0.1 want: 6
+113 silly placeDep ROOT debug@4.4.3 OK for: https-proxy-agent@5.0.1 want: 4
+114 silly fetch manifest ms@^2.1.3
+115 http fetch GET 200 https://registry.npmjs.org/ms 76ms (cache miss)
+116 timing idealTree:node_modules/https-proxy-agent Completed in 118ms
+117 timing idealTree:node_modules/agent-base Completed in 0ms
+118 silly placeDep ROOT ms@2.1.3 OK for: debug@4.4.3 want: ^2.1.3
+119 timing idealTree:node_modules/debug Completed in 4ms
+120 timing idealTree:node_modules/inherits Completed in 0ms
+121 timing idealTree:node_modules/ms Completed in 0ms
+122 timing idealTree:node_modules/parse-cache-control Completed in 0ms
+123 timing idealTree:node_modules/progress Completed in 0ms
+124 silly fetch manifest bufferutil@^4.0.1
+125 http fetch GET 200 https://registry.npmjs.org/bufferutil 71ms (cache miss)
+126 silly fetch manifest utf-8-validate@>=5.0.2
+127 http fetch GET 200 https://registry.npmjs.org/utf-8-validate 63ms (cache miss)
+128 silly placeDep ROOT @puppeteer/browsers@2.6.1 OK for: puppeteer-core@23.11.1 want: 2.6.1
+129 silly placeDep ROOT chromium-bidi@0.11.0 OK for: puppeteer-core@23.11.1 want: 0.11.0
+130 silly placeDep ROOT devtools-protocol@0.0.1367902 OK for: chromium-bidi@0.11.0 want: *
+131 silly placeDep ROOT typed-query-selector@2.12.4 OK for: puppeteer-core@23.11.1 want: ^2.12.0
+132 silly placeDep ROOT ws@8.23.1 OK for: puppeteer-core@23.11.1 want: ^8.18.0
+133 silly fetch manifest yargs@^17.7.2
+134 silly fetch manifest semver@^7.6.3
+135 silly fetch manifest tar-fs@^3.0.6
+136 silly fetch manifest extract-zip@^2.0.1
+137 silly fetch manifest proxy-agent@^6.5.0
+138 silly fetch manifest unbzip2-stream@^1.4.3
+139 silly fetch manifest zod@3.23.8
+140 http fetch GET 200 https://registry.npmjs.org/unbzip2-stream 437ms (cache miss)
+141 silly fetch manifest mitt@3.0.1
+142 http fetch GET 200 https://registry.npmjs.org/tar-fs 676ms (cache miss)
+143 http fetch GET 200 https://registry.npmjs.org/extract-zip 1077ms (cache miss)
+144 http fetch GET 200 https://registry.npmjs.org/semver 1153ms (cache miss)
+145 http fetch GET 200 https://registry.npmjs.org/proxy-agent 1109ms (cache miss)
+146 http fetch GET 200 https://registry.npmjs.org/mitt 984ms (cache miss)
+147 http fetch GET 200 https://registry.npmjs.org/yargs 1746ms (cache miss)
+148 http fetch GET 200 https://registry.npmjs.org/zod 2227ms (cache miss)
+149 timing idealTree:node_modules/puppeteer-core Completed in 2684ms
+150 silly placeDep ROOT extract-zip@2.0.1 OK for: @puppeteer/browsers@2.6.1 want: ^2.0.1
+151 silly placeDep ROOT proxy-agent@6.5.0 OK for: @puppeteer/browsers@2.6.1 want: ^6.5.0
+152 silly placeDep ROOT semver@7.8.6 OK for: @puppeteer/browsers@2.6.1 want: ^7.6.3
+153 silly placeDep ROOT tar-fs@3.1.4 OK for: @puppeteer/browsers@2.6.1 want: ^3.0.6
+154 silly placeDep ROOT unbzip2-stream@1.4.3 OK for: @puppeteer/browsers@2.6.1 want: ^1.4.3
+155 silly placeDep ROOT yargs@17.7.3 OK for: @puppeteer/browsers@2.6.1 want: ^17.7.2
+156 silly fetch manifest get-stream@^5.1.0
+157 silly fetch manifest yauzl@^2.10.0
+158 silly fetch manifest @types/yauzl@^2.9.1
+159 silly fetch manifest lru-cache@^7.14.1
+160 silly fetch manifest agent-base@^7.1.2
+161 silly fetch manifest proxy-from-env@^1.1.0
+162 silly fetch manifest pac-proxy-agent@^7.1.0
+163 silly fetch manifest http-proxy-agent@^7.0.1
+164 http fetch GET 200 https://registry.npmjs.org/@types%2fyauzl 189ms (cache miss)
+165 silly fetch manifest https-proxy-agent@^7.0.6
+166 silly fetch manifest socks-proxy-agent@^8.0.5
+167 http fetch GET 200 https://registry.npmjs.org/get-stream 219ms (cache miss)
+168 silly fetch manifest pump@^3.0.0
+169 http fetch GET 200 https://registry.npmjs.org/proxy-from-env 383ms (cache miss)
+170 silly fetch manifest tar-stream@^3.3.0
+171 http fetch GET 200 https://registry.npmjs.org/pac-proxy-agent 388ms (cache miss)
+172 silly fetch manifest bare-fs@^4.0.1
+173 http fetch GET 200 https://registry.npmjs.org/http-proxy-agent 407ms (cache miss)
+174 silly fetch manifest bare-path@^3.0.0
+175 http fetch GET 200 https://registry.npmjs.org/yauzl 455ms (cache miss)
+176 silly fetch manifest buffer@^5.2.1
+177 http fetch GET 200 https://registry.npmjs.org/socks-proxy-agent 277ms (cache miss)
+178 silly fetch manifest through@^2.3.8
+179 http fetch GET 200 https://registry.npmjs.org/pump 275ms (cache miss)
+180 silly fetch manifest y18n@^5.0.5
+181 http fetch GET 200 https://registry.npmjs.org/lru-cache 603ms (cache miss)
+182 silly fetch manifest cliui@^8.0.1
+183 http fetch GET 200 https://registry.npmjs.org/bare-path 243ms (cache miss)
+184 silly fetch manifest escalade@^3.1.1
+185 http fetch GET 200 https://registry.npmjs.org/bare-fs 509ms (cache miss)
+186 silly fetch manifest string-width@^4.2.3
+187 http fetch GET 200 https://registry.npmjs.org/through 625ms (cache miss)
+188 silly fetch manifest yargs-parser@^21.1.1
+189 http fetch GET 200 https://registry.npmjs.org/tar-stream 724ms (cache miss)
+190 silly fetch manifest get-caller-file@^2.0.5
+191 http fetch GET 200 https://registry.npmjs.org/y18n 634ms (cache miss)
+192 silly fetch manifest require-directory@^2.1.1
+193 http fetch GET 200 https://registry.npmjs.org/buffer 1003ms (cache miss)
+194 http fetch GET 200 https://registry.npmjs.org/escalade 939ms (cache miss)
+195 http fetch GET 200 https://registry.npmjs.org/cliui 1195ms (cache miss)
+196 http fetch GET 200 https://registry.npmjs.org/string-width 768ms (cache miss)
+197 http fetch GET 200 https://registry.npmjs.org/get-caller-file 925ms (cache miss)
+198 http fetch GET 200 https://registry.npmjs.org/yargs-parser 951ms (cache miss)
+199 http fetch GET 200 https://registry.npmjs.org/require-directory 1020ms (cache miss)
+200 timing idealTree:node_modules/@puppeteer/browsers Completed in 2253ms
+201 silly placeDep ROOT mitt@3.0.1 OK for: chromium-bidi@0.11.0 want: 3.0.1
+202 silly placeDep ROOT zod@3.23.8 OK for: chromium-bidi@0.11.0 want: 3.23.8
+203 timing idealTree:node_modules/chromium-bidi Completed in 7ms
+204 timing idealTree:node_modules/devtools-protocol Completed in 0ms
+205 silly placeDep ROOT @types/yauzl@2.10.3 OK for: extract-zip@2.0.1 want: ^2.9.1
+206 silly placeDep ROOT get-stream@5.2.0 OK for: extract-zip@2.0.1 want: ^5.1.0
+207 silly placeDep ROOT yauzl@2.10.0 OK for: extract-zip@2.0.1 want: ^2.10.0
+208 silly fetch manifest fd-slicer@~1.1.0
+209 silly fetch manifest buffer-crc32@~0.2.3
+210 http fetch GET 200 https://registry.npmjs.org/buffer-crc32 80ms (cache miss)
+211 http fetch GET 200 https://registry.npmjs.org/fd-slicer 203ms (cache miss)
+212 timing idealTree:node_modules/extract-zip Completed in 229ms
+213 timing idealTree:node_modules/@types/yauzl Completed in 0ms
+214 silly placeDep ROOT pump@3.0.4 OK for: get-stream@5.2.0 want: ^3.0.0
+215 silly fetch manifest end-of-stream@^1.1.0
+216 silly fetch manifest once@^1.3.1
+217 http fetch GET 200 https://registry.npmjs.org/once 170ms (cache miss)
+218 http fetch GET 200 https://registry.npmjs.org/end-of-stream 204ms (cache miss)
+219 timing idealTree:node_modules/get-stream Completed in 221ms
+220 timing idealTree:node_modules/mitt Completed in 0ms
+221 silly placeDep node_modules/proxy-agent agent-base@7.1.4 OK for: proxy-agent@6.5.0 want: ^7.1.2
+222 silly placeDep ROOT http-proxy-agent@7.0.2 OK for: proxy-agent@6.5.0 want: ^7.0.1
+223 silly placeDep node_modules/proxy-agent https-proxy-agent@7.0.6 OK for: proxy-agent@6.5.0 want: ^7.0.6
+224 silly placeDep ROOT lru-cache@7.18.3 OK for: proxy-agent@6.5.0 want: ^7.14.1
+225 silly placeDep ROOT pac-proxy-agent@7.2.0 OK for: proxy-agent@6.5.0 want: ^7.1.0
+226 silly placeDep ROOT proxy-from-env@1.1.0 OK for: proxy-agent@6.5.0 want: ^1.1.0
+227 silly placeDep ROOT socks-proxy-agent@8.0.5 OK for: proxy-agent@6.5.0 want: ^8.0.5
+228 silly fetch manifest agent-base@^7.1.0
+229 silly fetch manifest get-uri@^6.0.1
+230 silly fetch manifest pac-resolver@^7.0.1
+231 silly fetch manifest @tootallnate/quickjs-emscripten@^0.23.0
+232 silly fetch manifest socks@^2.8.3
+233 http fetch GET 200 https://registry.npmjs.org/@tootallnate%2fquickjs-emscripten 124ms (cache miss)
+234 http fetch GET 200 https://registry.npmjs.org/pac-resolver 143ms (cache miss)
+235 http fetch GET 200 https://registry.npmjs.org/get-uri 167ms (cache miss)
+236 http fetch GET 200 https://registry.npmjs.org/socks 512ms (cache miss)
+237 timing idealTree:node_modules/proxy-agent Completed in 645ms
+238 silly placeDep node_modules/http-proxy-agent agent-base@7.1.4 OK for: http-proxy-agent@7.0.2 want: ^7.1.0
+239 timing idealTree:node_modules/http-proxy-agent Completed in 4ms
+240 timing idealTree:node_modules/lru-cache Completed in 0ms
+241 silly placeDep ROOT @tootallnate/quickjs-emscripten@0.23.0 OK for: pac-proxy-agent@7.2.0 want: ^0.23.0
+242 silly placeDep node_modules/pac-proxy-agent agent-base@7.1.4 OK for: pac-proxy-agent@7.2.0 want: ^7.1.2
+243 silly placeDep ROOT get-uri@6.0.5 OK for: pac-proxy-agent@7.2.0 want: ^6.0.1
+244 silly placeDep node_modules/pac-proxy-agent https-proxy-agent@7.0.6 OK for: pac-proxy-agent@7.2.0 want: ^7.0.6
+245 silly placeDep ROOT pac-resolver@7.0.1 OK for: pac-proxy-agent@7.2.0 want: ^7.0.1
+246 silly fetch manifest basic-ftp@^5.0.2
+247 silly fetch manifest data-uri-to-buffer@^6.0.2
+248 silly fetch manifest netmask@^2.0.2
+249 silly fetch manifest degenerator@^5.0.0
+250 http fetch GET 200 https://registry.npmjs.org/data-uri-to-buffer 188ms (cache miss)
+251 http fetch GET 200 https://registry.npmjs.org/netmask 210ms (cache miss)
+252 http fetch GET 200 https://registry.npmjs.org/degenerator 223ms (cache miss)
+253 http fetch GET 200 https://registry.npmjs.org/basic-ftp 246ms (cache miss)
+254 timing idealTree:node_modules/pac-proxy-agent Completed in 347ms
+255 timing idealTree:node_modules/@tootallnate/quickjs-emscripten Completed in 0ms
+256 silly placeDep ROOT basic-ftp@5.3.1 OK for: get-uri@6.0.5 want: ^5.0.2
+257 silly placeDep ROOT data-uri-to-buffer@6.0.2 OK for: get-uri@6.0.5 want: ^6.0.2
+258 timing idealTree:node_modules/get-uri Completed in 43ms
+259 timing idealTree:node_modules/basic-ftp Completed in 0ms
+260 timing idealTree:node_modules/data-uri-to-buffer Completed in 1ms
+261 silly placeDep ROOT degenerator@5.0.1 OK for: pac-resolver@7.0.1 want: ^5.0.0
+262 silly placeDep ROOT netmask@2.1.2 OK for: pac-resolver@7.0.1 want: ^2.0.2
+263 silly fetch manifest esprima@^4.0.1
+264 silly fetch manifest ast-types@^0.13.4
+265 silly fetch manifest escodegen@^2.1.0
+266 http fetch GET 200 https://registry.npmjs.org/esprima 135ms (cache miss)
+267 http fetch GET 200 https://registry.npmjs.org/escodegen 138ms (cache miss)
+268 http fetch GET 200 https://registry.npmjs.org/ast-types 240ms (cache miss)
+269 timing idealTree:node_modules/pac-resolver Completed in 388ms
+270 silly placeDep ROOT ast-types@0.13.4 OK for: degenerator@5.0.1 want: ^0.13.4
+271 silly placeDep ROOT escodegen@2.1.0 OK for: degenerator@5.0.1 want: ^2.1.0
+272 silly placeDep ROOT esprima@4.0.1 OK for: degenerator@5.0.1 want: ^4.0.1
+273 silly fetch manifest tslib@^2.0.1
+274 silly fetch manifest estraverse@^5.2.0
+275 silly fetch manifest esutils@^2.0.2
+276 silly fetch manifest source-map@~0.6.1
+277 http fetch GET 200 https://registry.npmjs.org/tslib 314ms (cache miss)
+278 http fetch GET 200 https://registry.npmjs.org/esutils 323ms (cache miss)
+279 http fetch GET 200 https://registry.npmjs.org/estraverse 331ms (cache miss)
+280 http fetch GET 200 https://registry.npmjs.org/source-map 646ms (cache miss)
+281 timing idealTree:node_modules/degenerator Completed in 847ms
+282 silly placeDep ROOT tslib@2.9.1 OK for: ast-types@0.13.4 want: ^2.0.1
+283 timing idealTree:node_modules/ast-types Completed in 3ms
+284 silly placeDep ROOT estraverse@5.3.0 OK for: escodegen@2.1.0 want: ^5.2.0
+285 silly placeDep ROOT esutils@2.0.3 OK for: escodegen@2.1.0 want: ^2.0.2
+286 silly placeDep ROOT source-map@0.6.1 OK for: escodegen@2.1.0 want: ~0.6.1
+287 timing idealTree:node_modules/escodegen Completed in 10ms
+288 timing idealTree:node_modules/esprima Completed in 0ms
+289 timing idealTree:node_modules/estraverse Completed in 0ms
+290 timing idealTree:node_modules/esutils Completed in 0ms
+291 timing idealTree:node_modules/netmask Completed in 0ms
+292 timing idealTree:node_modules/proxy-from-env Completed in 0ms
+293 silly placeDep ROOT end-of-stream@1.4.5 OK for: pump@3.0.4 want: ^1.1.0
+294 silly placeDep ROOT once@1.4.0 OK for: pump@3.0.4 want: ^1.3.1
+295 silly fetch manifest once@^1.4.0
+296 silly fetch manifest wrappy@1
+297 http fetch GET 200 https://registry.npmjs.org/wrappy 366ms (cache miss)
+298 timing idealTree:node_modules/pump Completed in 436ms
+299 timing idealTree:node_modules/end-of-stream Completed in 0ms
+300 silly placeDep ROOT wrappy@1.0.2 OK for: once@1.4.0 want: 1
+301 timing idealTree:node_modules/once Completed in 3ms
+302 silly placeDep ROOT string_decoder@1.4.0 OK for: readable-stream@3.6.2 want: ^1.1.1
+303 silly placeDep ROOT util-deprecate@1.0.2 OK for: readable-stream@3.6.2 want: ^1.0.1
+304 silly fetch manifest safe-buffer@~5.2.0
+305 http fetch GET 200 https://registry.npmjs.org/safe-buffer 467ms (cache miss)
+306 timing idealTree:node_modules/readable-stream Completed in 540ms
+307 timing idealTree:node_modules/semver Completed in 0ms
+308 silly placeDep node_modules/socks-proxy-agent agent-base@7.1.4 OK for: socks-proxy-agent@8.0.5 want: ^7.1.2
+309 silly placeDep ROOT socks@2.8.11 OK for: socks-proxy-agent@8.0.5 want: ^2.8.3
+310 silly fetch manifest ip-address@^10.1.1
+311 silly fetch manifest smart-buffer@^4.2.0
+312 http fetch GET 200 https://registry.npmjs.org/smart-buffer 76ms (cache miss)
+313 http fetch GET 200 https://registry.npmjs.org/ip-address 93ms (cache miss)
+314 timing idealTree:node_modules/socks-proxy-agent Completed in 379ms
+315 silly placeDep ROOT ip-address@10.7.7 OK for: socks@2.8.11 want: ^10.1.1
+316 silly placeDep ROOT smart-buffer@4.2.0 OK for: socks@2.8.11 want: ^4.2.0
+317 timing idealTree:node_modules/socks Completed in 28ms
+318 timing idealTree:node_modules/ip-address Completed in 0ms
+319 timing idealTree:node_modules/smart-buffer Completed in 0ms
+320 timing idealTree:node_modules/source-map Completed in 0ms
+321 silly placeDep ROOT safe-buffer@5.2.1 OK for: string_decoder@1.4.0 want: ~5.2.0
+322 timing idealTree:node_modules/string_decoder Completed in 5ms
+323 timing idealTree:node_modules/safe-buffer Completed in 0ms
+324 silly fetch manifest bare-buffer@*
+325 http fetch GET 200 https://registry.npmjs.org/bare-buffer 395ms (cache miss)
+326 silly placeDep ROOT bare-fs@4.8.8 OK for: tar-fs@3.1.4 want: ^4.0.1
+327 silly placeDep ROOT bare-path@3.1.3 OK for: tar-fs@3.1.4 want: ^3.0.0
+328 silly placeDep ROOT tar-stream@3.3.0 OK for: tar-fs@3.1.4 want: ^3.3.0
+329 silly fetch manifest bare-url@^2.2.2
+330 silly fetch manifest bare-events@^2.5.4
+331 silly fetch manifest bare-stream@^2.6.4
+332 silly fetch manifest b4a@^1.9.0
+333 silly fetch manifest streamx@^2.28.1
+334 silly fetch manifest fast-fifo@^1.3.2
+335 http fetch GET 200 https://registry.npmjs.org/bare-events 118ms (cache miss)
+336 http fetch GET 200 https://registry.npmjs.org/b4a 243ms (cache miss)
+337 http fetch GET 200 https://registry.npmjs.org/fast-fifo 253ms (cache miss)
+338 http fetch GET 200 https://registry.npmjs.org/bare-url 298ms (cache miss)
+339 http fetch GET 200 https://registry.npmjs.org/streamx 307ms (cache miss)
+340 http fetch GET 200 https://registry.npmjs.org/bare-stream 350ms (cache miss)
+341 timing idealTree:node_modules/tar-fs Completed in 806ms
+342 silly fetch manifest bare-abort-controller@*
+343 http fetch GET 200 https://registry.npmjs.org/bare-abort-controller 321ms (cache miss)
+344 silly placeDep ROOT bare-events@2.10.2 OK for: bare-fs@4.8.8 want: ^2.5.4
+345 silly placeDep ROOT bare-stream@2.13.4 OK for: bare-fs@4.8.8 want: ^2.6.4
+346 silly placeDep ROOT bare-url@2.5.8 OK for: bare-fs@4.8.8 want: ^2.2.2
+347 silly fetch manifest b4a@^1.8.1
+348 silly fetch manifest teex@^1.0.1
+349 silly fetch manifest streamx@^2.25.0
+350 silly fetch manifest bare-buffer@^3.0.0
+351 http fetch GET 200 https://registry.npmjs.org/teex 91ms (cache miss)
+352 timing idealTree:node_modules/bare-fs Completed in 444ms
+353 timing idealTree:node_modules/bare-events Completed in 0ms
+354 timing idealTree:node_modules/bare-path Completed in 0ms
+355 silly fetch manifest react-native-b4a@*
+356 http fetch GET 200 https://registry.npmjs.org/react-native-b4a 177ms (cache miss)
+357 silly fetch manifest react@*
+358 http fetch GET 200 https://registry.npmjs.org/react 1736ms (cache miss)
+359 silly fetch manifest react-native@*
+360 http fetch GET 200 https://registry.npmjs.org/react-native 1072ms (cache miss)
+361 silly fetch manifest @types/react@^19.1.1
+362 http fetch GET 200 https://registry.npmjs.org/@types%2freact 649ms (cache miss)
+363 silly placeDep ROOT b4a@1.9.0 OK for: bare-stream@2.13.4 want: ^1.8.1
+364 silly placeDep ROOT streamx@2.28.1 OK for: bare-stream@2.13.4 want: ^2.25.0
+365 silly placeDep ROOT teex@1.0.1 OK for: bare-stream@2.13.4 want: ^1.0.1
+366 silly fetch manifest text-decoder@^1.1.0
+367 silly fetch manifest events-universal@^1.0.0
+368 http fetch GET 200 https://registry.npmjs.org/text-decoder 86ms (cache miss)
+369 http fetch GET 200 https://registry.npmjs.org/events-universal 80ms (cache miss)
+370 timing idealTree:node_modules/bare-stream Completed in 6396ms
+371 timing idealTree:node_modules/b4a Completed in 0ms
+372 silly placeDep ROOT bare-buffer@3.7.4 OK for: bare-url@2.5.8 want: ^3.0.0
+373 timing idealTree:node_modules/bare-url Completed in 4ms
+374 timing idealTree:node_modules/bare-buffer Completed in 0ms
+375 silly placeDep ROOT events-universal@1.0.1 OK for: streamx@2.28.1 want: ^1.0.0
+376 silly placeDep ROOT fast-fifo@1.3.2 OK for: streamx@2.28.1 want: ^1.3.2
+377 silly placeDep ROOT text-decoder@1.2.7 OK for: streamx@2.28.1 want: ^1.1.0
+378 timing idealTree:node_modules/streamx Completed in 12ms
+379 timing idealTree:node_modules/events-universal Completed in 0ms
+380 timing idealTree:node_modules/fast-fifo Completed in 0ms
+381 timing idealTree:node_modules/tar-stream Completed in 0ms
+382 timing idealTree:node_modules/teex Completed in 0ms
+383 timing idealTree:node_modules/text-decoder Completed in 0ms
+384 timing idealTree:node_modules/tslib Completed in 0ms
+385 timing idealTree:node_modules/typed-query-selector Completed in 0ms
+386 timing idealTree:node_modules/typedarray Completed in 0ms
+387 silly placeDep ROOT buffer@5.7.1 OK for: unbzip2-stream@1.4.3 want: ^5.2.1
+388 silly placeDep ROOT through@2.3.8 OK for: unbzip2-stream@1.4.3 want: ^2.3.8
+389 silly fetch manifest base64-js@^1.3.1
+390 silly fetch manifest ieee754@^1.1.13
+391 http fetch GET 200 https://registry.npmjs.org/base64-js 127ms (cache miss)
+392 http fetch GET 200 https://registry.npmjs.org/ieee754 130ms (cache miss)
+393 timing idealTree:node_modules/unbzip2-stream Completed in 207ms
+394 silly placeDep ROOT base64-js@1.5.1 OK for: buffer@5.7.1 want: ^1.3.1
+395 silly placeDep ROOT ieee754@1.2.1 OK for: buffer@5.7.1 want: ^1.1.13
+396 timing idealTree:node_modules/buffer Completed in 7ms
+397 timing idealTree:node_modules/base64-js Completed in 0ms
+398 timing idealTree:node_modules/ieee754 Completed in 1ms
+399 timing idealTree:node_modules/through Completed in 0ms
+400 timing idealTree:node_modules/util-deprecate Completed in 0ms
+401 timing idealTree:node_modules/wrappy Completed in 0ms
+402 timing idealTree:node_modules/ws Completed in 0ms
+403 silly placeDep ROOT cliui@8.0.1 OK for: yargs@17.7.3 want: ^8.0.1
+404 silly placeDep ROOT escalade@3.2.0 OK for: yargs@17.7.3 want: ^3.1.1
+405 silly placeDep ROOT get-caller-file@2.0.5 OK for: yargs@17.7.3 want: ^2.0.5
+406 silly placeDep ROOT require-directory@2.1.1 OK for: yargs@17.7.3 want: ^2.1.1
+407 silly placeDep ROOT string-width@4.2.3 OK for: yargs@17.7.3 want: ^4.2.3
+408 silly placeDep ROOT y18n@5.0.8 OK for: yargs@17.7.3 want: ^5.0.5
+409 silly placeDep ROOT yargs-parser@21.1.1 OK for: yargs@17.7.3 want: ^21.1.1
+410 silly fetch manifest wrap-ansi@^7.0.0
+411 silly fetch manifest strip-ansi@^6.0.1
+412 silly fetch manifest string-width@^4.2.0
+413 silly fetch manifest emoji-regex@^8.0.0
+414 silly fetch manifest is-fullwidth-code-point@^3.0.0
+415 http fetch GET 200 https://registry.npmjs.org/wrap-ansi 130ms (cache miss)
+416 http fetch GET 200 https://registry.npmjs.org/strip-ansi 160ms (cache miss)
+417 http fetch GET 200 https://registry.npmjs.org/emoji-regex 155ms (cache miss)
+418 http fetch GET 200 https://registry.npmjs.org/is-fullwidth-code-point 167ms (cache miss)
+419 timing idealTree:node_modules/yargs Completed in 227ms
+420 silly placeDep ROOT strip-ansi@6.0.1 OK for: cliui@8.0.1 want: ^6.0.1
+421 silly placeDep ROOT wrap-ansi@7.0.0 OK for: cliui@8.0.1 want: ^7.0.0
+422 silly fetch manifest ansi-regex@^5.0.1
+423 silly fetch manifest ansi-styles@^4.0.0
+424 http fetch GET 200 https://registry.npmjs.org/ansi-regex 1513ms (cache miss)
+425 http fetch GET 200 https://registry.npmjs.org/ansi-styles 1737ms (cache miss)
+426 timing idealTree:node_modules/cliui Completed in 1768ms
+427 timing idealTree:node_modules/escalade Completed in 0ms
+428 timing idealTree:node_modules/get-caller-file Completed in 0ms
+429 timing idealTree:node_modules/require-directory Completed in 0ms
+430 silly placeDep ROOT emoji-regex@8.0.0 OK for: string-width@4.2.3 want: ^8.0.0
+431 silly placeDep ROOT is-fullwidth-code-point@3.0.0 OK for: string-width@4.2.3 want: ^3.0.0
+432 timing idealTree:node_modules/string-width Completed in 143ms
+433 timing idealTree:node_modules/emoji-regex Completed in 0ms
+434 timing idealTree:node_modules/is-fullwidth-code-point Completed in 0ms
+435 silly placeDep ROOT ansi-regex@5.0.1 OK for: strip-ansi@6.0.1 want: ^5.0.1
+436 timing idealTree:node_modules/strip-ansi Completed in 3ms
+437 timing idealTree:node_modules/ansi-regex Completed in 0ms
+438 silly placeDep ROOT ansi-styles@4.3.0 OK for: wrap-ansi@7.0.0 want: ^4.0.0
+439 silly fetch manifest color-convert@^2.0.1
+440 http fetch GET 200 https://registry.npmjs.org/color-convert 382ms (cache miss)
+441 timing idealTree:node_modules/wrap-ansi Completed in 392ms
+442 silly placeDep ROOT color-convert@2.0.1 OK for: ansi-styles@4.3.0 want: ^2.0.1
+443 silly fetch manifest color-name@~1.1.4
+444 http fetch GET 200 https://registry.npmjs.org/color-name 431ms (cache miss)
+445 timing idealTree:node_modules/ansi-styles Completed in 439ms
+446 silly placeDep ROOT color-name@1.1.4 OK for: color-convert@2.0.1 want: ~1.1.4
+447 timing idealTree:node_modules/color-convert Completed in 3ms
+448 timing idealTree:node_modules/color-name Completed in 0ms
+449 timing idealTree:node_modules/y18n Completed in 0ms
+450 timing idealTree:node_modules/yargs-parser Completed in 0ms
+451 silly placeDep ROOT buffer-crc32@0.2.13 OK for: yauzl@2.10.0 want: ~0.2.3
+452 silly placeDep ROOT fd-slicer@1.1.0 OK for: yauzl@2.10.0 want: ~1.1.0
+453 silly fetch manifest pend@~1.2.0
+454 http fetch GET 200 https://registry.npmjs.org/pend 370ms (cache miss)
+455 timing idealTree:node_modules/yauzl Completed in 380ms
+456 timing idealTree:node_modules/buffer-crc32 Completed in 0ms
+457 silly placeDep ROOT pend@1.2.0 OK for: fd-slicer@1.1.0 want: ~1.2.0
+458 timing idealTree:node_modules/fd-slicer Completed in 5ms
+459 timing idealTree:node_modules/pend Completed in 0ms
+460 timing idealTree:node_modules/zod Completed in 0ms
+461 timing idealTree:node_modules/http-proxy-agent/node_modules/agent-base Completed in 0ms
+462 timing idealTree:node_modules/pac-proxy-agent/node_modules/agent-base Completed in 0ms
+463 timing idealTree:node_modules/pac-proxy-agent/node_modules/https-proxy-agent Completed in 0ms
+464 timing idealTree:node_modules/proxy-agent/node_modules/agent-base Completed in 0ms
+465 timing idealTree:node_modules/proxy-agent/node_modules/https-proxy-agent Completed in 0ms
+466 timing idealTree:node_modules/socks-proxy-agent/node_modules/agent-base Completed in 0ms
+467 timing idealTree:buildDeps Completed in 31347ms
+468 timing idealTree:fixDepFlags Completed in 7ms
+469 timing idealTree Completed in 31507ms
+470 timing reify:loadTrees Completed in 31510ms
+471 timing reify:diffTrees Completed in 14ms
+472 silly reify moves {}
+473 timing reify:retireShallow Completed in 36ms
+474 timing reify:createSparse Completed in 310ms
+475 timing reify:loadBundles Completed in 0ms
+476 silly tarball no local data for fd-slicer@https://registry.npmjs.org/fd-slicer/-/fd-slicer-1.1.0.tgz. Extracting by manifest.
+477 silly tarball no local data for pend@https://registry.npmjs.org/pend/-/pend-1.2.0.tgz. Extracting by manifest.
+478 silly tarball no local data for color-name@https://registry.npmjs.org/color-name/-/color-name-1.1.4.tgz. Extracting by manifest.
+479 silly tarball no local data for ansi-styles@https://registry.npmjs.org/ansi-styles/-/ansi-styles-4.3.0.tgz. Extracting by manifest.
+480 silly tarball no local data for ansi-regex@https://registry.npmjs.org/ansi-regex/-/ansi-regex-5.0.1.tgz. Extracting by manifest.
+481 silly tarball no local data for color-convert@https://registry.npmjs.org/color-convert/-/color-convert-2.0.1.tgz. Extracting by manifest.
+482 silly tarball no local data for is-fullwidth-code-point@https://registry.npmjs.org/is-fullwidth-code-point/-/is-fullwidth-code-point-3.0.0.tgz. Extracting by manifest.
+483 silly tarball no local data for emoji-regex@https://registry.npmjs.org/emoji-regex/-/emoji-regex-8.0.0.tgz. Extracting by manifest.
+484 silly tarball no local data for wrap-ansi@https://registry.npmjs.org/wrap-ansi/-/wrap-ansi-7.0.0.tgz. Extracting by manifest.
+485 silly tarball no local data for strip-ansi@https://registry.npmjs.org/strip-ansi/-/strip-ansi-6.0.1.tgz. Extracting by manifest.
+486 silly tarball no local data for yargs-parser@https://registry.npmjs.org/yargs-parser/-/yargs-parser-21.1.1.tgz. Extracting by manifest.
+487 silly tarball no local data for buffer-crc32@https://registry.npmjs.org/buffer-crc32/-/buffer-crc32-0.2.13.tgz. Extracting by manifest.
+488 silly tarball no local data for y18n@https://registry.npmjs.org/y18n/-/y18n-5.0.8.tgz. Extracting by manifest.
+489 silly tarball no local data for string-width@https://registry.npmjs.org/string-width/-/string-width-4.2.3.tgz. Extracting by manifest.
+490 silly tarball no local data for require-directory@https://registry.npmjs.org/require-directory/-/require-directory-2.1.1.tgz. Extracting by manifest.
+491 silly tarball no local data for get-caller-file@https://registry.npmjs.org/get-caller-file/-/get-caller-file-2.0.5.tgz. Extracting by manifest.
+492 silly tarball no local data for escalade@https://registry.npmjs.org/escalade/-/escalade-3.2.0.tgz. Extracting by manifest.
+493 silly tarball no local data for ieee754@https://registry.npmjs.org/ieee754/-/ieee754-1.2.1.tgz. Extracting by manifest.
+494 silly tarball no local data for cliui@https://registry.npmjs.org/cliui/-/cliui-8.0.1.tgz. Extracting by manifest.
+495 silly tarball no local data for through@https://registry.npmjs.org/through/-/through-2.3.8.tgz. Extracting by manifest.
+496 silly tarball no local data for buffer@https://registry.npmjs.org/buffer/-/buffer-5.7.1.tgz. Extracting by manifest.
+497 silly tarball no local data for base64-js@https://registry.npmjs.org/base64-js/-/base64-js-1.5.1.tgz. Extracting by manifest.
+498 silly tarball no local data for text-decoder@https://registry.npmjs.org/text-decoder/-/text-decoder-1.2.7.tgz. Extracting by manifest.
+499 silly tarball no local data for fast-fifo@https://registry.npmjs.org/fast-fifo/-/fast-fifo-1.3.2.tgz. Extracting by manifest.
+500 silly tarball no local data for events-universal@https://registry.npmjs.org/events-universal/-/events-universal-1.0.1.tgz. Extracting by manifest.
+501 silly tarball no local data for teex@https://registry.npmjs.org/teex/-/teex-1.0.1.tgz. Extracting by manifest.
+502 silly tarball no local data for streamx@https://registry.npmjs.org/streamx/-/streamx-2.28.1.tgz. Extracting by manifest.
+503 silly tarball no local data for b4a@https://registry.npmjs.org/b4a/-/b4a-1.9.0.tgz. Extracting by manifest.
+504 silly tarball no local data for bare-url@https://registry.npmjs.org/bare-url/-/bare-url-2.5.8.tgz. Extracting by manifest.
+505 silly tarball no local data for bare-stream@https://registry.npmjs.org/bare-stream/-/bare-stream-2.13.4.tgz. Extracting by manifest.
+506 silly tarball no local data for bare-buffer@https://registry.npmjs.org/bare-buffer/-/bare-buffer-3.7.4.tgz. Extracting by manifest.
+507 silly tarball no local data for bare-events@https://registry.npmjs.org/bare-events/-/bare-events-2.10.2.tgz. Extracting by manifest.
+508 silly tarball no local data for bare-path@https://registry.npmjs.org/bare-path/-/bare-path-3.1.3.tgz. Extracting by manifest.
+509 silly tarball no local data for bare-fs@https://registry.npmjs.org/bare-fs/-/bare-fs-4.8.8.tgz. Extracting by manifest.
+510 silly tarball no local data for safe-buffer@https://registry.npmjs.org/safe-buffer/-/safe-buffer-5.2.1.tgz. Extracting by manifest.
+511 silly tarball no local data for smart-buffer@https://registry.npmjs.org/smart-buffer/-/smart-buffer-4.2.0.tgz. Extracting by manifest.
+512 silly tarball no local data for ip-address@https://registry.npmjs.org/ip-address/-/ip-address-10.7.7.tgz. Extracting by manifest.
+513 silly tarball no local data for socks@https://registry.npmjs.org/socks/-/socks-2.8.11.tgz. Extracting by manifest.
+514 silly tarball no local data for util-deprecate@https://registry.npmjs.org/util-deprecate/-/util-deprecate-1.0.2.tgz. Extracting by manifest.
+515 silly tarball no local data for string_decoder@https://registry.npmjs.org/string_decoder/-/string_decoder-1.4.0.tgz. Extracting by manifest.
+516 silly tarball no local data for tar-stream@https://registry.npmjs.org/tar-stream/-/tar-stream-3.3.0.tgz. Extracting by manifest.
+517 silly tarball no local data for wrappy@https://registry.npmjs.org/wrappy/-/wrappy-1.0.2.tgz. Extracting by manifest.
+518 silly tarball no local data for end-of-stream@https://registry.npmjs.org/end-of-stream/-/end-of-stream-1.4.5.tgz. Extracting by manifest.
+519 silly tarball no local data for source-map@https://registry.npmjs.org/source-map/-/source-map-0.6.1.tgz. Extracting by manifest.
+520 silly tarball no local data for esutils@https://registry.npmjs.org/esutils/-/esutils-2.0.3.tgz. Extracting by manifest.
+521 silly tarball no local data for estraverse@https://registry.npmjs.org/estraverse/-/estraverse-5.3.0.tgz. Extracting by manifest.
+522 silly tarball no local data for tslib@https://registry.npmjs.org/tslib/-/tslib-2.9.1.tgz. Extracting by manifest.
+523 silly tarball no local data for esprima@https://registry.npmjs.org/esprima/-/esprima-4.0.1.tgz. Extracting by manifest.
+524 silly tarball no local data for escodegen@https://registry.npmjs.org/escodegen/-/escodegen-2.1.0.tgz. Extracting by manifest.
+525 silly tarball no local data for once@https://registry.npmjs.org/once/-/once-1.4.0.tgz. Extracting by manifest.
+526 silly tarball no local data for ast-types@https://registry.npmjs.org/ast-types/-/ast-types-0.13.4.tgz. Extracting by manifest.
+527 silly tarball no local data for degenerator@https://registry.npmjs.org/degenerator/-/degenerator-5.0.1.tgz. Extracting by manifest.
+528 silly tarball no local data for netmask@https://registry.npmjs.org/netmask/-/netmask-2.1.2.tgz. Extracting by manifest.
+529 silly tarball no local data for data-uri-to-buffer@https://registry.npmjs.org/data-uri-to-buffer/-/data-uri-to-buffer-6.0.2.tgz. Extracting by manifest.
+530 silly tarball no local data for get-uri@https://registry.npmjs.org/get-uri/-/get-uri-6.0.5.tgz. Extracting by manifest.
+531 silly tarball no local data for pac-resolver@https://registry.npmjs.org/pac-resolver/-/pac-resolver-7.0.1.tgz. Extracting by manifest.
+532 silly tarball no local data for @tootallnate/quickjs-emscripten@https://registry.npmjs.org/@tootallnate/quickjs-emscripten/-/quickjs-emscripten-0.23.0.tgz. Extracting by manifest.
+533 silly tarball no local data for socks-proxy-agent@https://registry.npmjs.org/socks-proxy-agent/-/socks-proxy-agent-8.0.5.tgz. Extracting by manifest.
+534 silly tarball no local data for proxy-from-env@https://registry.npmjs.org/proxy-from-env/-/proxy-from-env-1.1.0.tgz. Extracting by manifest.
+535 silly tarball no local data for pac-proxy-agent@https://registry.npmjs.org/pac-proxy-agent/-/pac-proxy-agent-7.2.0.tgz. Extracting by manifest.
+536 silly tarball no local data for lru-cache@https://registry.npmjs.org/lru-cache/-/lru-cache-7.18.3.tgz. Extracting by manifest.
+537 silly tarball no local data for pump@https://registry.npmjs.org/pump/-/pump-3.0.4.tgz. Extracting by manifest.
+538 silly tarball no local data for http-proxy-agent@https://registry.npmjs.org/http-proxy-agent/-/http-proxy-agent-7.0.2.tgz. Extracting by manifest.
+539 silly tarball no local data for get-stream@https://registry.npmjs.org/get-stream/-/get-stream-5.2.0.tgz. Extracting by manifest.
+540 silly tarball no local data for @types/yauzl@https://registry.npmjs.org/@types/yauzl/-/yauzl-2.10.3.tgz. Extracting by manifest.
+541 silly tarball no local data for zod@https://registry.npmjs.org/zod/-/zod-3.23.8.tgz. Extracting by manifest.
+542 silly tarball no local data for mitt@https://registry.npmjs.org/mitt/-/mitt-3.0.1.tgz. Extracting by manifest.
+543 silly tarball no local data for yargs@https://registry.npmjs.org/yargs/-/yargs-17.7.3.tgz. Extracting by manifest.
+544 silly tarball no local data for basic-ftp@https://registry.npmjs.org/basic-ftp/-/basic-ftp-5.3.1.tgz. Extracting by manifest.
+545 silly tarball no local data for tar-fs@https://registry.npmjs.org/tar-fs/-/tar-fs-3.1.4.tgz. Extracting by manifest.
+546 silly tarball no local data for yauzl@https://registry.npmjs.org/yauzl/-/yauzl-2.10.0.tgz. Extracting by manifest.
+547 silly tarball no local data for proxy-agent@https://registry.npmjs.org/proxy-agent/-/proxy-agent-6.5.0.tgz. Extracting by manifest.
+548 silly tarball no local data for extract-zip@https://registry.npmjs.org/extract-zip/-/extract-zip-2.0.1.tgz. Extracting by manifest.
+549 silly tarball no local data for ws@https://registry.npmjs.org/ws/-/ws-8.23.1.tgz. Extracting by manifest.
+550 silly tarball no local data for typed-query-selector@https://registry.npmjs.org/typed-query-selector/-/typed-query-selector-2.12.4.tgz. Extracting by manifest.
+551 silly tarball no local data for devtools-protocol@https://registry.npmjs.org/devtools-protocol/-/devtools-protocol-0.0.1367902.tgz. Extracting by manifest.
+552 silly tarball no local data for chromium-bidi@https://registry.npmjs.org/chromium-bidi/-/chromium-bidi-0.11.0.tgz. Extracting by manifest.
+553 silly tarball no local data for @puppeteer/browsers@https://registry.npmjs.org/@puppeteer/browsers/-/browsers-2.6.1.tgz. Extracting by manifest.
+554 silly tarball no local data for ms@https://registry.npmjs.org/ms/-/ms-2.1.3.tgz. Extracting by manifest.
+555 silly tarball no local data for semver@https://registry.npmjs.org/semver/-/semver-7.8.6.tgz. Extracting by manifest.
+556 silly tarball no local data for debug@https://registry.npmjs.org/debug/-/debug-4.4.3.tgz. Extracting by manifest.
+557 silly tarball no local data for agent-base@https://registry.npmjs.org/agent-base/-/agent-base-6.0.2.tgz. Extracting by manifest.
+558 silly tarball no local data for unbzip2-stream@https://registry.npmjs.org/unbzip2-stream/-/unbzip2-stream-1.4.3.tgz. Extracting by manifest.
+559 silly tarball no local data for @types/node@https://registry.npmjs.org/@types/node/-/node-10.17.60.tgz. Extracting by manifest.
+560 silly tarball no local data for readable-stream@https://registry.npmjs.org/readable-stream/-/readable-stream-3.6.2.tgz. Extracting by manifest.
+561 silly tarball no local data for inherits@https://registry.npmjs.org/inherits/-/inherits-2.0.4.tgz. Extracting by manifest.
+562 silly tarball no local data for typedarray@https://registry.npmjs.org/typedarray/-/typedarray-0.0.6.tgz. Extracting by manifest.
+563 silly tarball no local data for buffer-from@https://registry.npmjs.org/buffer-from/-/buffer-from-1.1.2.tgz. Extracting by manifest.
+564 silly tarball no local data for parse-cache-control@https://registry.npmjs.org/parse-cache-control/-/parse-cache-control-1.0.1.tgz. Extracting by manifest.
+565 silly tarball no local data for http-response-object@https://registry.npmjs.org/http-response-object/-/http-response-object-3.0.2.tgz. Extracting by manifest.
+566 silly tarball no local data for concat-stream@https://registry.npmjs.org/concat-stream/-/concat-stream-2.0.0.tgz. Extracting by manifest.
+567 silly tarball no local data for caseless@https://registry.npmjs.org/caseless/-/caseless-0.12.0.tgz. Extracting by manifest.
+568 silly tarball no local data for progress@https://registry.npmjs.org/progress/-/progress-2.0.3.tgz. Extracting by manifest.
+569 silly tarball no local data for https-proxy-agent@https://registry.npmjs.org/https-proxy-agent/-/https-proxy-agent-5.0.1.tgz. Extracting by manifest.
+570 silly tarball no local data for env-paths@https://registry.npmjs.org/env-paths/-/env-paths-2.2.1.tgz. Extracting by manifest.
+571 silly tarball no local data for @derhuerst/http-basic@https://registry.npmjs.org/@derhuerst/http-basic/-/http-basic-8.2.4.tgz. Extracting by manifest.
+572 silly tarball no local data for puppeteer-core@https://registry.npmjs.org/puppeteer-core/-/puppeteer-core-23.11.1.tgz. Extracting by manifest.
+573 silly tarball no local data for agent-base@https://registry.npmjs.org/agent-base/-/agent-base-7.1.4.tgz. Extracting by manifest.
+574 silly tarball no local data for https-proxy-agent@https://registry.npmjs.org/https-proxy-agent/-/https-proxy-agent-7.0.6.tgz. Extracting by manifest.
+575 silly tarball no local data for agent-base@https://registry.npmjs.org/agent-base/-/agent-base-7.1.4.tgz. Extracting by manifest.
+576 silly tarball no local data for agent-base@https://registry.npmjs.org/agent-base/-/agent-base-7.1.4.tgz. Extracting by manifest.
+577 silly tarball no local data for https-proxy-agent@https://registry.npmjs.org/https-proxy-agent/-/https-proxy-agent-7.0.6.tgz. Extracting by manifest.
+578 silly tarball no local data for agent-base@https://registry.npmjs.org/agent-base/-/agent-base-7.1.4.tgz. Extracting by manifest.
+579 silly tarball no local data for ffmpeg-static@https://registry.npmjs.org/ffmpeg-static/-/ffmpeg-static-5.3.0.tgz. Extracting by manifest.
+580 http fetch GET 200 https://registry.npmjs.org/ansi-styles/-/ansi-styles-4.3.0.tgz 13892ms (cache miss)
+581 http fetch GET 200 https://registry.npmjs.org/fd-slicer/-/fd-slicer-1.1.0.tgz 14096ms (cache miss)
+582 http fetch GET 200 https://registry.npmjs.org/color-name/-/color-name-1.1.4.tgz 14135ms (cache miss)
+583 http fetch GET 200 https://registry.npmjs.org/color-convert/-/color-convert-2.0.1.tgz 14118ms (cache miss)
+584 timing reifyNode:node_modules/color-name Completed in 14807ms
+585 http fetch GET 200 https://registry.npmjs.org/ansi-regex/-/ansi-regex-5.0.1.tgz 14810ms (cache miss)
+586 http fetch GET 200 https://registry.npmjs.org/pend/-/pend-1.2.0.tgz 14863ms (cache miss)
+587 http fetch GET 200 https://registry.npmjs.org/is-fullwidth-code-point/-/is-fullwidth-code-point-3.0.0.tgz 14786ms (cache miss)
+588 http fetch GET 200 https://registry.npmjs.org/wrappy/-/wrappy-1.0.2.tgz 15294ms (cache miss)
+589 timing reifyNode:node_modules/wrappy Completed in 16493ms
+590 timing reifyNode:node_modules/is-fullwidth-code-point Completed in 16689ms
+591 http fetch GET 200 https://registry.npmjs.org/once/-/once-1.4.0.tgz 15483ms (cache miss)
+592 timing reifyNode:node_modules/once Completed in 16689ms
+593 timing reifyNode:node_modules/pend Completed in 16979ms
+594 timing reifyNode:node_modules/ansi-regex Completed in 16985ms
+595 timing reifyNode:node_modules/ansi-styles Completed in 16988ms
+596 http fetch GET 200 https://registry.npmjs.org/end-of-stream/-/end-of-stream-1.4.5.tgz 15790ms (cache miss)
+597 timing reifyNode:node_modules/end-of-stream Completed in 16979ms
+598 http fetch GET 200 https://registry.npmjs.org/ms/-/ms-2.1.3.tgz 15136ms (cache miss)
+599 timing reifyNode:node_modules/ms Completed in 16978ms
+600 http fetch GET 200 https://registry.npmjs.org/string_decoder/-/string_decoder-1.4.0.tgz 15922ms (cache miss)
+601 http fetch GET 200 https://registry.npmjs.org/strip-ansi/-/strip-ansi-6.0.1.tgz 16402ms (cache miss)
+602 http fetch GET 200 https://registry.npmjs.org/inherits/-/inherits-2.0.4.tgz 15264ms (cache miss)
+603 timing reifyNode:node_modules/string_decoder Completed in 17479ms
+604 http fetch GET 200 https://registry.npmjs.org/wrap-ansi/-/wrap-ansi-7.0.0.tgz 16787ms (cache miss)
+605 timing reifyNode:node_modules/wrap-ansi Completed in 17494ms
+606 timing reifyNode:node_modules/inherits Completed in 17477ms
+607 http fetch GET 200 https://registry.npmjs.org/ieee754/-/ieee754-1.2.1.tgz 16744ms (cache miss)
+608 http fetch GET 200 https://registry.npmjs.org/buffer-crc32/-/buffer-crc32-0.2.13.tgz 16779ms (cache miss)
+609 timing reifyNode:node_modules/buffer-crc32 Completed in 17503ms
+610 http fetch GET 200 https://registry.npmjs.org/@types/yauzl/-/yauzl-2.10.3.tgz 16201ms (cache miss)
+611 timing reifyNode:node_modules/@types/yauzl Completed in 17594ms
+612 timing reifyNode:node_modules/strip-ansi Completed in 17865ms
+613 http fetch GET 200 https://registry.npmjs.org/get-caller-file/-/get-caller-file-2.0.5.tgz 17132ms (cache miss)
+614 http fetch GET 200 https://registry.npmjs.org/string-width/-/string-width-4.2.3.tgz 17149ms (cache miss)
+615 http fetch GET 200 https://registry.npmjs.org/buffer-from/-/buffer-from-1.1.2.tgz 15992ms (cache miss)
+616 timing reifyNode:node_modules/buffer-from Completed in 17859ms
+617 http fetch GET 200 https://registry.npmjs.org/fast-fifo/-/fast-fifo-1.3.2.tgz 17383ms (cache miss)
+618 http fetch GET 200 https://registry.npmjs.org/get-stream/-/get-stream-5.2.0.tgz 16906ms (cache miss)
+619 http fetch GET 200 https://registry.npmjs.org/extract-zip/-/extract-zip-2.0.1.tgz 16558ms (cache miss)
+620 http fetch GET 200 https://registry.npmjs.org/tar-fs/-/tar-fs-3.1.4.tgz 16566ms (cache miss)
+621 timing reifyNode:node_modules/tar-fs Completed in 18174ms
+622 http fetch GET 200 https://registry.npmjs.org/util-deprecate/-/util-deprecate-1.0.2.tgz 17237ms (cache miss)
+623 timing reifyNode:node_modules/ieee754 Completed in 18189ms
+624 http fetch GET 200 https://registry.npmjs.org/teex/-/teex-1.0.1.tgz 17435ms (cache miss)
+625 timing reifyNode:node_modules/string-width Completed in 18288ms
+626 http fetch GET 200 https://registry.npmjs.org/base64-js/-/base64-js-1.5.1.tgz 17688ms (cache miss)
+627 timing reifyNode:node_modules/get-caller-file Completed in 18640ms
+628 timing reifyNode:node_modules/fast-fifo Completed in 18665ms
+629 timing reifyNode:node_modules/color-convert Completed in 18785ms
+630 http fetch GET 200 https://registry.npmjs.org/concat-stream/-/concat-stream-2.0.0.tgz 16733ms (cache miss)
+631 timing reifyNode:node_modules/concat-stream Completed in 18766ms
+632 timing reifyNode:node_modules/get-stream Completed in 18797ms
+633 timing reifyNode:node_modules/extract-zip Completed in 18816ms
+634 timing reifyNode:node_modules/util-deprecate Completed in 18829ms
+635 timing reifyNode:node_modules/teex Completed in 18844ms
+636 timing reifyNode:node_modules/base64-js Completed in 19010ms
+637 http fetch GET 200 https://registry.npmjs.org/text-decoder/-/text-decoder-1.2.7.tgz 18347ms (cache miss)
+638 http fetch GET 200 https://registry.npmjs.org/parse-cache-control/-/parse-cache-control-1.0.1.tgz 17159ms (cache miss)
+639 http fetch GET 200 https://registry.npmjs.org/typed-query-selector/-/typed-query-selector-2.12.4.tgz 17295ms (cache miss)
+640 timing reifyNode:node_modules/typed-query-selector Completed in 19130ms
+641 http fetch GET 200 https://registry.npmjs.org/env-paths/-/env-paths-2.2.1.tgz 17077ms (cache miss)
+642 http fetch GET 200 https://registry.npmjs.org/events-universal/-/events-universal-1.0.1.tgz 18847ms (cache miss)
+643 http fetch GET 200 https://registry.npmjs.org/require-directory/-/require-directory-2.1.1.tgz 18955ms (cache miss)
+644 timing reifyNode:node_modules/parse-cache-control Completed in 19773ms
+645 http fetch GET 200 https://registry.npmjs.org/estraverse/-/estraverse-5.3.0.tgz 18595ms (cache miss)
+646 timing reifyNode:node_modules/estraverse Completed in 19794ms
+647 timing reifyNode:node_modules/env-paths Completed in 19961ms
+648 timing reifyNode:node_modules/text-decoder Completed in 20032ms
+649 timing reifyNode:node_modules/require-directory Completed in 20166ms
+650 http fetch GET 200 https://registry.npmjs.org/caseless/-/caseless-0.12.0.tgz 18158ms (cache miss)
+651 timing reifyNode:node_modules/caseless Completed in 20193ms
+652 timing reifyNode:node_modules/events-universal Completed in 20397ms
+653 timing reifyNode:node_modules/fd-slicer Completed in 20412ms
+654 http fetch GET 200 https://registry.npmjs.org/emoji-regex/-/emoji-regex-8.0.0.tgz 20042ms (cache miss)
+655 http fetch GET 200 https://registry.npmjs.org/proxy-from-env/-/proxy-from-env-1.1.0.tgz 19510ms (cache miss)
+656 timing reifyNode:node_modules/proxy-from-env Completed in 20762ms
+657 http fetch GET 200 https://registry.npmjs.org/socks-proxy-agent/-/socks-proxy-agent-8.0.5.tgz 19565ms (cache miss)
+658 timing reifyNode:node_modules/socks-proxy-agent Completed in 20807ms
+659 http fetch GET 200 https://registry.npmjs.org/escodegen/-/escodegen-2.1.0.tgz 19916ms (cache miss)
+660 http fetch GET 200 https://registry.npmjs.org/safe-buffer/-/safe-buffer-5.2.1.tgz 20218ms (cache miss)
+661 timing reifyNode:node_modules/safe-buffer Completed in 21134ms
+662 http fetch GET 200 https://registry.npmjs.org/http-response-object/-/http-response-object-3.0.2.tgz 19283ms (cache miss)
+663 timing reifyNode:node_modules/emoji-regex Completed in 21339ms
+664 timing reifyNode:node_modules/escodegen Completed in 21358ms
+665 http fetch GET 200 https://registry.npmjs.org/pump/-/pump-3.0.4.tgz 20347ms (cache miss)
+666 http fetch GET 200 https://registry.npmjs.org/proxy-agent/-/proxy-agent-6.5.0.tgz 20032ms (cache miss)
+667 timing reifyNode:node_modules/proxy-agent Completed in 21643ms
+668 http fetch GET 200 https://registry.npmjs.org/yauzl/-/yauzl-2.10.0.tgz 20113ms (cache miss)
+669 timing reifyNode:node_modules/yauzl Completed in 21724ms
+670 http fetch GET 200 https://registry.npmjs.org/netmask/-/netmask-2.1.2.tgz 20511ms (cache miss)
+671 http fetch GET 200 https://registry.npmjs.org/http-proxy-agent/-/http-proxy-agent-7.0.2.tgz 20503ms (cache miss)
+672 timing reifyNode:node_modules/http-proxy-agent Completed in 21765ms
+673 timing reifyNode:node_modules/http-response-object Completed in 21765ms
+674 http fetch GET 200 https://registry.npmjs.org/esutils/-/esutils-2.0.3.tgz 20586ms (cache miss)
+675 timing reifyNode:node_modules/esutils Completed in 21780ms
+676 http fetch GET 200 https://registry.npmjs.org/through/-/through-2.3.8.tgz 21230ms (cache miss)
+677 http fetch GET 200 https://registry.npmjs.org/progress/-/progress-2.0.3.tgz 19951ms (cache miss)
+678 timing reifyNode:node_modules/progress Completed in 22008ms
+679 timing reifyNode:node_modules/pump Completed in 22289ms
+680 timing reifyNode:node_modules/netmask Completed in 22325ms
+681 http fetch GET 200 https://registry.npmjs.org/cliui/-/cliui-8.0.1.tgz 21625ms (cache miss)
+682 timing reifyNode:node_modules/cliui Completed in 22380ms
+683 http fetch GET 200 https://registry.npmjs.org/agent-base/-/agent-base-6.0.2.tgz 20680ms (cache miss)
+684 timing reifyNode:node_modules/through Completed in 22547ms
+685 http fetch GET 200 https://registry.npmjs.org/y18n/-/y18n-5.0.8.tgz 21967ms (cache miss)
+686 timing reifyNode:node_modules/y18n Completed in 22691ms
+687 http fetch GET 200 https://registry.npmjs.org/escalade/-/escalade-3.2.0.tgz 22108ms (cache miss)
+688 http fetch GET 200 https://registry.npmjs.org/streamx/-/streamx-2.28.1.tgz 22010ms (cache miss)
+689 timing reifyNode:node_modules/streamx Completed in 22855ms
+690 http fetch GET 200 https://registry.npmjs.org/debug/-/debug-4.4.3.tgz 21458ms (cache miss)
+691 timing reifyNode:node_modules/debug Completed in 23307ms
+692 timing reifyNode:node_modules/agent-base Completed in 23307ms
+693 http fetch GET 200 https://registry.npmjs.org/mitt/-/mitt-3.0.1.tgz 22011ms (cache miss)
+694 timing reifyNode:node_modules/mitt Completed in 23414ms
+695 http fetch GET 200 https://registry.npmjs.org/ffmpeg-static/-/ffmpeg-static-5.3.0.tgz 21359ms (cache miss)
+696 timing reifyNode:node_modules/ffmpeg-static Completed in 23522ms
+697 http fetch GET 200 https://registry.npmjs.org/typedarray/-/typedarray-0.0.6.tgz 21681ms (cache miss)
+698 timing reifyNode:node_modules/typedarray Completed in 23545ms
+699 http fetch GET 200 https://registry.npmjs.org/tar-stream/-/tar-stream-3.3.0.tgz 22376ms (cache miss)
+700 timing reifyNode:node_modules/tar-stream Completed in 23560ms
+701 timing reifyNode:node_modules/escalade Completed in 23564ms
+702 http fetch GET 200 https://registry.npmjs.org/pac-proxy-agent/-/pac-proxy-agent-7.2.0.tgz 22462ms (cache miss)
+703 timing reifyNode:node_modules/pac-proxy-agent Completed in 23764ms
+704 http fetch GET 200 https://registry.npmjs.org/bare-stream/-/bare-stream-2.13.4.tgz 22905ms (cache miss)
+705 timing reifyNode:node_modules/bare-stream Completed in 23773ms
+706 http fetch GET 200 https://registry.npmjs.org/buffer/-/buffer-5.7.1.tgz 23417ms (cache miss)
+707 timing reifyNode:node_modules/buffer Completed in 24177ms
+708 http fetch GET 200 https://registry.npmjs.org/bare-events/-/bare-events-2.10.2.tgz 23339ms (cache miss)
+709 timing reifyNode:node_modules/bare-events Completed in 24244ms
+710 http fetch GET 200 https://registry.npmjs.org/https-proxy-agent/-/https-proxy-agent-5.0.1.tgz 22506ms (cache miss)
+711 http fetch GET 200 https://registry.npmjs.org/unbzip2-stream/-/unbzip2-stream-1.4.3.tgz 22787ms (cache miss)
+712 timing reifyNode:node_modules/unbzip2-stream Completed in 24644ms
+713 timing reifyNode:node_modules/https-proxy-agent Completed in 24935ms
+714 http fetch GET 200 https://registry.npmjs.org/lru-cache/-/lru-cache-7.18.3.tgz 23693ms (cache miss)
+715 timing reifyNode:node_modules/lru-cache Completed in 24950ms
+716 http fetch GET 200 https://registry.npmjs.org/b4a/-/b4a-1.9.0.tgz 24306ms (cache miss)
+717 http fetch GET 200 https://registry.npmjs.org/agent-base/-/agent-base-7.1.4.tgz 23027ms (cache miss)
+718 http fetch GET 200 https://registry.npmjs.org/degenerator/-/degenerator-5.0.1.tgz 23976ms (cache miss)
+719 timing reifyNode:node_modules/pac-proxy-agent/node_modules/agent-base Completed in 25272ms
+720 http fetch GET 200 https://registry.npmjs.org/https-proxy-agent/-/https-proxy-agent-7.0.6.tgz 23123ms (cache miss)
+721 timing reifyNode:node_modules/b4a Completed in 25453ms
+722 http fetch GET 200 https://registry.npmjs.org/agent-base/-/agent-base-7.1.4.tgz 23292ms (cache miss)
+723 timing reifyNode:node_modules/proxy-agent/node_modules/agent-base Completed in 25445ms
+724 http fetch GET 200 https://registry.npmjs.org/agent-base/-/agent-base-7.1.4.tgz 23309ms (cache miss)
+725 timing reifyNode:node_modules/http-proxy-agent/node_modules/agent-base Completed in 25452ms
+726 http fetch GET 200 https://registry.npmjs.org/agent-base/-/agent-base-7.1.4.tgz 23364ms (cache miss)
+727 timing reifyNode:node_modules/socks-proxy-agent/node_modules/agent-base Completed in 25455ms
+728 http fetch GET 200 https://registry.npmjs.org/https-proxy-agent/-/https-proxy-agent-7.0.6.tgz 23359ms (cache miss)
+729 timing reifyNode:node_modules/degenerator Completed in 25501ms
+730 timing reifyNode:node_modules/proxy-agent/node_modules/https-proxy-agent Completed in 25495ms
+731 http fetch GET 200 https://registry.npmjs.org/data-uri-to-buffer/-/data-uri-to-buffer-6.0.2.tgz 24305ms (cache miss)
+732 timing reifyNode:node_modules/data-uri-to-buffer Completed in 25746ms
+733 timing reifyNode:node_modules/pac-proxy-agent/node_modules/https-proxy-agent Completed in 25750ms
+734 http fetch GET 200 https://registry.npmjs.org/tslib/-/tslib-2.9.1.tgz 24556ms (cache miss)
+735 timing reifyNode:node_modules/tslib Completed in 25840ms
+736 http fetch GET 200 https://registry.npmjs.org/yargs-parser/-/yargs-parser-21.1.1.tgz 25144ms (cache miss)
+737 timing reifyNode:node_modules/yargs-parser Completed in 25862ms
+738 http fetch GET 200 https://registry.npmjs.org/smart-buffer/-/smart-buffer-4.2.0.tgz 25370ms (cache miss)
+739 timing reifyNode:node_modules/smart-buffer Completed in 26289ms
+740 http fetch GET 200 https://registry.npmjs.org/esprima/-/esprima-4.0.1.tgz 25088ms (cache miss)
+741 timing reifyNode:node_modules/esprima Completed in 26287ms
+742 http fetch GET 200 https://registry.npmjs.org/ws/-/ws-8.23.1.tgz 26239ms (cache miss)
+743 timing reifyNode:node_modules/ws Completed in 28069ms
+744 http fetch GET 200 https://registry.npmjs.org/get-uri/-/get-uri-6.0.5.tgz 27574ms (cache miss)
+745 timing reifyNode:node_modules/get-uri Completed in 29038ms
+746 http fetch GET 200 https://registry.npmjs.org/readable-stream/-/readable-stream-3.6.2.tgz 27453ms (cache miss)
+747 timing reifyNode:node_modules/readable-stream Completed in 29311ms
+748 http fetch GET 200 https://registry.npmjs.org/basic-ftp/-/basic-ftp-5.3.1.tgz 28141ms (cache miss)
+749 timing reifyNode:node_modules/basic-ftp Completed in 30103ms
+750 http fetch GET 200 https://registry.npmjs.org/@derhuerst/http-basic/-/http-basic-8.2.4.tgz 28486ms (cache miss)
+751 timing reifyNode:node_modules/@derhuerst/http-basic Completed in 30587ms
+752 http fetch GET 200 https://registry.npmjs.org/socks/-/socks-2.8.11.tgz 29673ms (cache miss)
+753 timing reifyNode:node_modules/socks Completed in 30730ms
+754 http fetch GET 200 https://registry.npmjs.org/ip-address/-/ip-address-10.7.7.tgz 30166ms (cache miss)
+755 timing reifyNode:node_modules/ip-address Completed in 31190ms
+756 http fetch GET 200 https://registry.npmjs.org/source-map/-/source-map-0.6.1.tgz 30359ms (cache miss)
+757 timing reifyNode:node_modules/source-map Completed in 31551ms
+758 http fetch GET 200 https://registry.npmjs.org/bare-path/-/bare-path-3.1.3.tgz 31161ms (cache miss)
+759 timing reifyNode:node_modules/bare-path Completed in 32186ms
+760 http fetch GET 200 https://registry.npmjs.org/semver/-/semver-7.8.6.tgz 31179ms (cache miss)
+761 timing reifyNode:node_modules/semver Completed in 33026ms
+762 http fetch GET 200 https://registry.npmjs.org/@types/node/-/node-10.17.60.tgz 31178ms (cache miss)
+763 timing reifyNode:node_modules/@types/node Completed in 33115ms
+764 http fetch GET 200 https://registry.npmjs.org/pac-resolver/-/pac-resolver-7.0.1.tgz 31935ms (cache miss)
+765 timing reifyNode:node_modules/pac-resolver Completed in 33213ms
+766 http fetch GET 200 https://registry.npmjs.org/bare-fs/-/bare-fs-4.8.8.tgz 32556ms (cache miss)
+767 timing reifyNode:node_modules/bare-fs Completed in 33485ms
+768 http fetch GET 200 https://registry.npmjs.org/ast-types/-/ast-types-0.13.4.tgz 32696ms (cache miss)
+769 http fetch GET 200 https://registry.npmjs.org/bare-buffer/-/bare-buffer-3.7.4.tgz 33026ms (cache miss)
+770 timing reifyNode:node_modules/ast-types Completed in 33967ms
+771 timing reifyNode:node_modules/bare-buffer Completed in 34051ms
+772 http fetch GET 200 https://registry.npmjs.org/zod/-/zod-3.23.8.tgz 32645ms (cache miss)
+773 timing reifyNode:node_modules/zod Completed in 34059ms
+774 http fetch GET 200 https://registry.npmjs.org/devtools-protocol/-/devtools-protocol-0.0.1367902.tgz 32222ms (cache miss)
+775 timing reifyNode:node_modules/devtools-protocol Completed in 34058ms
+776 http fetch GET 200 https://registry.npmjs.org/yargs/-/yargs-17.7.3.tgz 32771ms (cache miss)
+777 timing reifyNode:node_modules/yargs Completed in 34193ms
+778 http fetch GET 200 https://registry.npmjs.org/@tootallnate/quickjs-emscripten/-/quickjs-emscripten-0.23.0.tgz 34215ms (cache miss)
+779 timing reifyNode:node_modules/@tootallnate/quickjs-emscripten Completed in 35465ms
+780 http fetch GET 200 https://registry.npmjs.org/bare-url/-/bare-url-2.5.8.tgz 35791ms (cache miss)
+781 timing reifyNode:node_modules/bare-url Completed in 36654ms
+782 http fetch GET 200 https://registry.npmjs.org/@puppeteer/browsers/-/browsers-2.6.1.tgz 36019ms (cache miss)
+783 timing reifyNode:node_modules/@puppeteer/browsers Completed in 37964ms
+784 http fetch GET 200 https://registry.npmjs.org/chromium-bidi/-/chromium-bidi-0.11.0.tgz 47994ms (cache miss)
+785 timing reifyNode:node_modules/chromium-bidi Completed in 49851ms
+786 http fetch GET 200 https://registry.npmjs.org/puppeteer-core/-/puppeteer-core-23.11.1.tgz 64442ms (cache miss)
+787 timing reifyNode:node_modules/puppeteer-core Completed in 66516ms
+788 timing reify:unpack Completed in 66541ms
+789 timing reify:unretire Completed in 0ms
+790 timing build:queue Completed in 25ms
+791 timing build:link:node_modules/@puppeteer/browsers Completed in 277ms
+792 timing build:link:node_modules/escodegen Completed in 276ms
+793 timing build:link:node_modules/extract-zip Completed in 277ms
+794 timing build:link:node_modules/esprima Completed in 278ms
+795 timing build:link:node_modules/semver Completed in 277ms
+796 timing build:link Completed in 283ms
+797 info run ffmpeg-static@5.3.0 install node_modules/ffmpeg-static node install.js
+798 info run ffmpeg-static@5.3.0 install { code: 0, signal: null }
+799 timing build:run:install:node_modules/ffmpeg-static Completed in 15509ms
+800 timing build:run:install Completed in 15510ms
+801 timing build:deps Completed in 15819ms
+802 timing build Completed in 15821ms
+803 timing reify:build Completed in 15822ms
+804 timing reify:trash Completed in 0ms
+805 timing reify:save Completed in 590ms
+806 timing reify Completed in 116064ms
+807 silly ADD node_modules/pend
+808 silly ADD node_modules/fd-slicer
+809 silly ADD node_modules/buffer-crc32
+810 silly ADD node_modules/color-name
+811 silly ADD node_modules/color-convert
+812 silly ADD node_modules/ansi-styles
+813 silly ADD node_modules/ansi-regex
+814 silly ADD node_modules/is-fullwidth-code-point
+815 silly ADD node_modules/emoji-regex
+816 silly ADD node_modules/wrap-ansi
+817 silly ADD node_modules/strip-ansi
+818 silly ADD node_modules/yargs-parser
+819 silly ADD node_modules/y18n
+820 silly ADD node_modules/string-width
+821 silly ADD node_modules/require-directory
+822 silly ADD node_modules/get-caller-file
+823 silly ADD node_modules/escalade
+824 silly ADD node_modules/cliui
+825 silly ADD node_modules/ieee754
+826 silly ADD node_modules/base64-js
+827 silly ADD node_modules/through
+828 silly ADD node_modules/buffer
+829 silly ADD node_modules/text-decoder
+830 silly ADD node_modules/fast-fifo
+831 silly ADD node_modules/events-universal
+832 silly ADD node_modules/bare-buffer
+833 silly ADD node_modules/teex
+834 silly ADD node_modules/streamx
+835 silly ADD node_modules/b4a
+836 silly ADD node_modules/bare-url
+837 silly ADD node_modules/bare-stream
+838 silly ADD node_modules/bare-events
+839 silly ADD node_modules/tar-stream
+840 silly ADD node_modules/bare-path
+841 silly ADD node_modules/bare-fs
+842 silly ADD node_modules/safe-buffer
+843 silly ADD node_modules/smart-buffer
+844 silly ADD node_modules/ip-address
+845 silly ADD node_modules/socks
+846 silly ADD node_modules/util-deprecate
+847 silly ADD node_modules/string_decoder
+848 silly ADD node_modules/wrappy
+849 silly ADD node_modules/once
+850 silly ADD node_modules/end-of-stream
+851 silly ADD node_modules/source-map
+852 silly ADD node_modules/esutils
+853 silly ADD node_modules/estraverse
+854 silly ADD node_modules/tslib
+855 silly ADD node_modules/esprima
+856 silly ADD node_modules/escodegen
+857 silly ADD node_modules/ast-types
+858 silly ADD node_modules/netmask
+859 silly ADD node_modules/degenerator
+860 silly ADD node_modules/data-uri-to-buffer
+861 silly ADD node_modules/basic-ftp
+862 silly ADD node_modules/pac-resolver
+863 silly ADD node_modules/get-uri
+864 silly ADD node_modules/@tootallnate/quickjs-emscripten
+865 silly ADD node_modules/socks-proxy-agent
+866 silly ADD node_modules/socks-proxy-agent/node_modules/agent-base
+867 silly ADD node_modules/proxy-from-env
+868 silly ADD node_modules/pac-proxy-agent
+869 silly ADD node_modules/pac-proxy-agent/node_modules/https-proxy-agent
+870 silly ADD node_modules/pac-proxy-agent/node_modules/agent-base
+871 silly ADD node_modules/lru-cache
+872 silly ADD node_modules/http-proxy-agent
+873 silly ADD node_modules/http-proxy-agent/node_modules/agent-base
+874 silly ADD node_modules/pump
+875 silly ADD node_modules/yauzl
+876 silly ADD node_modules/get-stream
+877 silly ADD node_modules/@types/yauzl
+878 silly ADD node_modules/zod
+879 silly ADD node_modules/mitt
+880 silly ADD node_modules/yargs
+881 silly ADD node_modules/unbzip2-stream
+882 silly ADD node_modules/tar-fs
+883 silly ADD node_modules/semver
+884 silly ADD node_modules/proxy-agent
+885 silly ADD node_modules/proxy-agent/node_modules/https-proxy-agent
+886 silly ADD node_modules/proxy-agent/node_modules/agent-base
+887 silly ADD node_modules/extract-zip
+888 silly ADD node_modules/ws
+889 silly ADD node_modules/typed-query-selector
+890 silly ADD node_modules/devtools-protocol
+891 silly ADD node_modules/chromium-bidi
+892 silly ADD node_modules/@puppeteer/browsers
+893 silly ADD node_modules/ms
+894 silly ADD node_modules/debug
+895 silly ADD node_modules/agent-base
+896 silly ADD node_modules/@types/node
+897 silly ADD node_modules/typedarray
+898 silly ADD node_modules/readable-stream
+899 silly ADD node_modules/inherits
+900 silly ADD node_modules/buffer-from
+901 silly ADD node_modules/parse-cache-control
+902 silly ADD node_modules/http-response-object
+903 silly ADD node_modules/concat-stream
+904 silly ADD node_modules/caseless
+905 silly ADD node_modules/progress
+906 silly ADD node_modules/https-proxy-agent
+907 silly ADD node_modules/env-paths
+908 silly ADD node_modules/@derhuerst/http-basic
+909 silly ADD node_modules/puppeteer-core
+910 silly ADD node_modules/ffmpeg-static
+911 timing command:i Completed in 116213ms
+912 notice
+912 notice New major version of npm available! 10.5.0 -> 12.2.3
+912 notice Changelog: <https://github.com/npm/cli/releases/tag/v12.2.3>
+912 notice Run `npm install -g npm@12.2.3` to update!
+912 notice
+913 verbose exit 0
+914 timing npm Completed in 123164ms
+915 info ok
