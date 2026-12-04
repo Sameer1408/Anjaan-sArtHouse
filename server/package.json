@@ -8,7 +8,9 @@
     "dev": "tsx watch src/index.ts",
     "build": "tsc",
     "start": "node build/index.js",
-    "test": "tsx test/smoke.ts"
+    "test": "tsx test/smoke.ts",
+    "db:import": "tsx src/import-files.ts",
+    "db:reset-test": "tsx test/reset-db.ts"
   },
   "engines": {
     "node": ">=18"
@@ -16,10 +18,14 @@
   "license": "UNLICENSED",
   "dependencies": {
     "@colyseus/core": "^0.16.26",
-    "@colyseus/ws-transport": "^0.16.5"
+    "@colyseus/ws-transport": "^0.16.5",
+    "nodemailer": "^10.6.2",
+    "pg": "^8.23.1"
   },
   "devDependencies": {
     "@types/node": "^26.6.11",
+    "@types/nodemailer": "^8.0.2",
+    "@types/pg": "^8.23.1",
     "colyseus.js": "^0.16.22",
     "tsx": "^4.23.15",
     "typescript": "^7.0.2"

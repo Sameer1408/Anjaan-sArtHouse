@@ -1,18 +1,32 @@
 // Live-visitors server for Anjaan's Art House.
 // Run locally:  npm run dev   (listens on http://localhost:2567)
 // In production (Railway): npm run build, then npm start; PORT and ALLOWED_ORIGINS come from the environment.
+import "./env"; // first: the settings in server/.env (on this computer)
 import http from "node:http";
 import { Server } from "@colyseus/core";
 import { WebSocketTransport } from "@colyseus/ws-transport";
 import { GalleryRoom } from "./GalleryRoom";
+import { handle as enquiry } from "./enquiry";
+import { handle as advisor } from "./advisor";
+import { handle as artists } from "./artists";
+import { handle as trust } from "./trust";
+import { dbOn, migrate } from "./db";
 
 const port = Number(process.env.PORT) || 2567;
 
 // a plain "ok" on / and /health so the host can check the server is alive; everything else is Colyseus matchmaking
+// and the buyer services: the enquiry form (enquiry.ts), Speak to an Advisor (advisor.ts), artists applying to exhibit (artists.ts),
+// certificates, their verification and deposits (trust.ts)
 const httpServer = http.createServer((req, res) => {
   if (req.url === "/" || req.url === "/health") { res.writeHead(200, { "Content-Type": "text/plain" }); res.end("ok"); return }
+  // without a database the buyer services answer "not set up" (live visitors, /matchmake, work without it)
+  if (!dbOn() && req.method !== "OPTIONS" && !String(req.url).startsWith("/matchmake")) { res.writeHead(503, { "Content-Type": "application/json", "Access-Control-Allow-Origin": "*" }); res.end(JSON.stringify({ ok: false, error: "The gallery’s records are not set up yet (DATABASE_URL)." })); return }
+  enquiry(req, res).then(async done => done || advisor(req, res)).then(async done => done || artists(req, res)).then(async done => done || trust(req, res)).then(done => { if (!done && !res.headersSent) { res.writeHead(404); res.end() } }) // anything else: not found
+    .catch(err => { console.error("enquiry:", err); if (!res.headersSent) { res.writeHead(500); res.end() } });
 });
 
 const gameServer = new Server({ transport: new WebSocketTransport({ server: httpServer, pingInterval: 5000, pingMaxRetries: 3 }) });
 gameServer.define("gallery", GalleryRoom);
-gameServer.listen(port).then(() => console.log(`Art House live visitors: listening on port ${port}`));
+// the database is brought up to date first; then the server opens
+migrate().then(() => gameServer.listen(port)).then(() => console.log(`Art House live visitors: listening on port ${port}`))
+  .catch(e => { console.error("could not start:", e.message); process.exit(1) });

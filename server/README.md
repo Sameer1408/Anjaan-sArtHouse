@@ -35,6 +35,112 @@ To join from your phone on the same Wi-Fi, open the Live Server address with you
 
 Check it is up: opening the Railway address in a browser shows `ok`.
 
+## Buying: "Speak to an Advisor"
+
+Every painting's story panel has a **Speak to an Advisor** section:
+
+- **View price & reserve** — a buyer registers once as a *collector* (name, email, mobile; a 6-digit code is emailed to confirm).
+  From then on they see prices across the collection and can **reserve** a work: it is held for them for 48 hours, shown
+  as *Reserved* in the gallery, and the advisor calls to arrange payment and delivery.
+- **Request a call back** — name, phone, and when (as soon as possible, this evening, tomorrow morning…).
+- **Book a private viewing** — at the Art House or by video call, in a free slot (the next 10 days); a video call gets its
+  own meeting link (Jitsi, free, nothing to install), and the buyer gets a confirmation email.
+- **Send an enquiry** — the written form.
+
+Every request is **saved** in the PostgreSQL database (see *The database* below) and the manager hears **at once**:
+
+- **Telegram** (instant, free): create a bot with @BotFather, send it a message from the manager's phone, then set
+  `TELEGRAM_BOT_TOKEN` and `TELEGRAM_CHAT_ID` (the chat id: open `https://api.telegram.org/bot<token>/getUpdates`).
+- **Email** as the written record (settings below). Replies go straight to the buyer.
+
+**Prices** are kept only on the server, never in the public page. Set them on the **manager's page** (section *Prices*), by each work's link name
+(the end of its share link), for example *bal-hanuman* → *₹ 4,50,000*. A work without a price is shown to collectors as
+*"On request · your advisor will share it"*.
+
+**The manager's page:** `https://<server>/manager?key=<ADMIN_KEY>` lists every request (reservations, call backs,
+viewings, enquiries, new collectors), newest first, with one tap to call or email. `/enquiries?key=…` gives the same as JSON.
+It also shows:
+
+- **What visitors love** (last 30 days, per painting): how often its story was opened, how many people stood before it
+  for 4 seconds or more (and for how long on average), how many saved it as a favourite, tried it *on their wall*, or
+  listened to the artist's voice. This is anonymous: a random number per visit, no names, no addresses.
+- **Collectors following a series**: registered collectors who asked *"Tell me first about new works in …"*
+  Write to them first when a new painting joins that series.
+
+A call-back request also lists the paintings the visitor saved as favourites ("Also saved: …").
+
+**Visitors abroad.** Prices stay in rupees; a visitor outside India also sees roughly what that is in their own
+currency (guessed from where they are, and they can change it), e.g. *₹ 4,50,000 · ≈ US$4,860*. The rates come from
+ExchangeRate-API's free daily rates through `GET /rates` (fetched at most twice a day, kept in the database). Times are
+shown in the visitor's own time zone with India time beside them, and every request tells the advisor the visitor's time zone
+("Their time now: Tue 1:30 am (America/New_York)"), so a call back for "this evening" means *their* evening.
+
+| Variable             | Default            | What it does                                                    |
+|----------------------|--------------------|-----------------------------------------------------------------|
+| `MANAGER_EMAIL`      |                    | Who receives the requests by email                              |
+| `SMTP_HOST` `SMTP_PORT` `SMTP_USER` `SMTP_PASS` `MAIL_FROM` | | The mailbox that sends them (and the collectors' codes)      |
+| `TELEGRAM_BOT_TOKEN` `TELEGRAM_CHAT_ID` |    | Instant alerts on the manager's phone                           |
+| `ADMIN_KEY`          |                    | Opens the manager's page (use a long random word)               |
+| `ADVISOR_HOURS`      | 10 am – 7 pm IST   | Shown to buyers ("Your advisor answers …")                      |
+| `VIEWING_TIMES`      | 11:00,13:00,15:00,17:00 | Private-viewing times (India time)                         |
+| `VIEWING_DAYS`       | 1,2,3,4,5,6        | Days with viewings (0 = Sunday)                                  |
+| `RESERVE_HOURS`      | 48                 | How long a reservation holds a work                             |
+| `DATABASE_URL`       | (from `.env` here) | The PostgreSQL database (on Railway: from its PostgreSQL service) |
+| `DATA_DIR`           | `./data`           | Where artists' application photos are kept (until Cloudinary is connected) |
+| `RAZORPAY_KEY_ID` `RAZORPAY_KEY_SECRET` |    | Turns on the online 20% deposit (from your Razorpay dashboard → API keys) |
+| `DEPOSIT_PERCENT`    | 20                 | The deposit that secures a reserved work                        |
+| `SITE_URL`           |                    | The gallery's address, printed on certificates (e.g. https://anjaansarthouse.com) |
+| `PUBLIC_URL`         | (this server's address) | The address artists' photos are served from in exhibition entries |
+
+## The local database (this computer)
+
+PostgreSQL 17 is installed as a Windows service (`postgresql-x64-17`, port 5432, starts with Windows). Its tools
+(`psql`, `pg_dump`) are on the PATH.
+
+- Database **`arthouse`**: the gallery server's data on this computer. Database **`arthouse_test`**: for automated tests only.
+- Both are owned by the account **`arthouse`**; both use UTC (as the live server will), with the `btree_gist` extension.
+- The passwords are in `server/.env` (never committed): `DATABASE_URL` for the server, and `PG_SUPERUSER_PASSWORD` for the
+  `postgres` superuser (maintenance only).
+- Look inside: `psql "<DATABASE_URL from .env>"`, then e.g. `\dt` to list tables.
+- An old, empty-looking `C:\Program Files\PostgreSQL\15\data` folder from a 2024 install was left untouched.
+
+## Artists apply to exhibit
+
+The gallery's menu has **Exhibit with us**: an artist anywhere fills in their details, a statement and up to 8 photos (made
+web-sized in their browser). Share the link `https://<gallery>/?apply` to invite artists directly. Each application is saved
+(in the database; photos in `data/applications/<id>/`), the manager is alerted, and the artist gets a confirmation.
+On the manager's page, **Accept** (choose a hall and dates) or **Decline**; the artist is emailed either way. An accepted show
+gets its ready-made entry for `EXHIBITIONS` in `index.html` (photos served from `/art/<id>/<n>.jpg`, public only once accepted).
+
+## Certificates, the registry and deposits
+
+- **Registry:** every painting shows a registry number (`AAH-` + six characters, worked out from its link name).
+- **Certificates of Authenticity:** on the manager's page, *Issue certificate* when a work sells. It gets a number
+  (`AAH-C-2026-0001`) and a private check code; open it, print it on good paper, and have the artist sign it.
+- **Verify a certificate:** anyone can check a certificate in the gallery's menu (or the link
+  `https://<gallery>/?verify=AAH-C-2026-0001&code=XXXXXXXX`). It shows the work, never the buyer's name.
+- **Deposit:** with Razorpay keys set, a collector who has reserved a work sees **Pay the 20% deposit**; it opens Razorpay's
+  own secure window (Indian and international cards, UPI, net banking). Payments are confirmed by checking Razorpay's
+  signature with your secret, then the manager is alerted and the buyer gets a receipt. Without keys, the advisor sends bank
+  details with the invoice.
+
+Protections: robots that fill a hidden field are ignored; limits per visitor (5 enquiries or call backs in 15 minutes,
+codes 3 per email in 15 minutes, 5 tries per code, a code lasts 10 minutes); the manager's page needs the key.
+
+## The database
+
+All records live in **PostgreSQL**: collectors, requests, reservations, prices, payments, certificates, artists' applications and
+the visitor statistics. The tables are created and upgraded automatically when the server starts (the numbered steps in
+`src/db.ts`), so a new database needs nothing but `DATABASE_URL`. The database itself refuses a second hold on a painting at
+the same time, a second booking of a viewing slot, and a payment recorded twice.
+
+- `npm run db:import` copies records kept in files before the database (`data/*.jsonl`, `prices.json`) into it. Safe to run
+  again; the files are left as a backup.
+- `npm run db:reset-test` empties the **test** database (`arthouse_test`) for the automated tests; it refuses any other database.
+
+Note: artists' application photos are still kept as files in `data/applications/` until Cloudinary is connected; on Railway,
+attach a **Volume** at `/app/data` for them until then.
+
 ## Settings (environment variables)
 
 | Variable          | Default | What it does                                                        |
@@ -54,5 +160,8 @@ a second copy, and 100 visitors walking at once.
 
 - `src/index.ts` — starts the server (and answers `ok` on `/` and `/health`)
 - `src/GalleryRoom.ts` — one shared copy of the gallery: who is where, sent out 10 times a second
+- `src/enquiry.ts` — written enquiries
+- `src/advisor.ts` — collectors, prices, reservations, call backs, private viewings, the manager's page
+- `src/util.ts` — shared checks, records, email and Telegram alerts
 - `src/names.ts` — cleans visitor names and blocks rude ones (extend the list as needed)
 - `test/smoke.ts` — the tests above
