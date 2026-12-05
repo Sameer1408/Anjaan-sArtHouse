@@ -95,6 +95,15 @@ CREATE TABLE payments (
   collector_id text NOT NULL REFERENCES collectors(id), amount_paise bigint NOT NULL CHECK (amount_paise > 0),
   status text NOT NULL DEFAULT 'created' CHECK (status IN ('created','paid')), payment_id text, paid_at timestamptz);
 ` },
+  { id: 2, name: "find your painting", sql: `
+-- the gallery advisor's "find your painting" conversations (anonymous: a random number per visit) and what was suggested
+CREATE TABLE matches (
+  id text PRIMARY KEY, created_at timestamptz NOT NULL DEFAULT now(), session text NOT NULL DEFAULT '', lang text NOT NULL DEFAULT 'en',
+  convo jsonb NOT NULL, picks jsonb NOT NULL DEFAULT '[]', message text NOT NULL DEFAULT '', source text NOT NULL CHECK (source IN ('ai','page')));
+CREATE INDEX matches_at ON matches (created_at);
+-- a call back asked for after such a conversation
+ALTER TABLE callbacks ADD COLUMN match_id text REFERENCES matches(id) ON DELETE SET NULL;
+` },
 ];
 
 // bring the database up to date (one server at a time: an advisory lock)

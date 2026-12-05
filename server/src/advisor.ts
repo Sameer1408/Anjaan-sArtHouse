@@ -18,7 +18,8 @@
 // shown "on request" (the advisor shares it). Everything is kept in the database (db.ts).
 import type { IncomingMessage, ServerResponse } from "node:http";
 import crypto from "node:crypto";
-import { tzOf, theirTime, abroadTz, clean, isEmail, isPhone, ipOf, newId, cors, send, readBody, allow, notifyManager, mail, canMail, indiaTime, ADMIN_KEY } from "./util";
+import { tzOf, theirTime, abroadTz, clean, isEmail, isPhone, ipOf, newId, cors, send, readBody, allow, notifyManager, mail, canMail, indiaTime, ADMIN_KEY, esc } from "./util";
+import { matchesHtml, matchExists } from "./match";
 import { q, one, isConflict } from "./db";
 import { workOf, list as enquiries } from "./enquiry";
 import { applicationsHtml, baseOf } from "./artists";
@@ -29,7 +30,6 @@ const HOURS = process.env.ADVISOR_HOURS || "10 am – 7 pm IST"; // when the adv
 const SLOT_TIMES = (process.env.VIEWING_TIMES || "11:00,13:00,15:00,17:00").split(",").map(s => s.trim()); // India time
 const SLOT_DAYS = (process.env.VIEWING_DAYS || "1,2,3,4,5,6").split(",").map(Number); // 0 = Sunday … 6 = Saturday
 const hash = (s: string) => crypto.createHash("sha256").update(s).digest("hex");
-const esc = (s: unknown) => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c] as string));
 
 // ---- registered collectors ----
 export type Collector = { id: string; name: string; email: string; phone: string };
@@ -90,7 +90,7 @@ export async function handle(req: IncomingMessage, res: ServerResponse): Promise
   if (p === "/manager" || p === "/enquiries") {
     if (!ADMIN_KEY || url.searchParams.get("key") !== ADMIN_KEY) { send(res, 403, { ok: false, error: "not allowed" }); return true }
     const [enq, cbs, vws, rsv, cols] = await Promise.all([enquiries(),
-      q(`SELECT id, created_at AS at, name, phone, when_text AS "when", work, likes, tz FROM callbacks`),
+      q(`SELECT id, created_at AS at, name, phone, when_text AS "when", work, likes, tz, match_id FROM callbacks`),
       q(`SELECT id, created_at AS at, name, phone, email, mode, slot, link, work, tz FROM viewings`),
       q(`SELECT r.id, r.created_at AS at, r.until, r.slug, r.title, c.name, c.email, c.phone FROM reservations r JOIN collectors c ON c.id = r.collector_id`),
       q(`SELECT id, created_at AS at, name, email, phone FROM collectors`)]);
@@ -111,7 +111,7 @@ export async function handle(req: IncomingMessage, res: ServerResponse): Promise
     const statRows = loved.map(v => `<tr><td>${esc(named(v.slug))}</td><td>${v.opens}</td><td>${v.looks}${v.looks ? ` <small>(${Math.round(v.secs / v.looks)} s each)</small>` : ""}</td><td>${Math.max(0, v.favs)}</td><td>${v.walls}</td><td>${v.voice}</td></tr>`).join("");
     const rows = all.map((e: any) => `<tr><td>${esc(indiaTime(e.at))}</td><td><b>${esc(e.kind)}</b></td><td>${esc(e.work?.title || e.title || e.topic || "")}</td><td>${esc(e.name)}</td>
       <td>${e.phone ? `<a href="tel:${esc(e.phone)}">${esc(e.phone)}</a>` : ""}${e.email ? `<br><a href="mailto:${esc(e.email)}">${esc(e.email)}</a>` : ""}</td>
-      <td>${esc(e.when || (e.slot ? indiaTime(e.slot) + (e.mode === "video" ? " · video call" : " · at the Art House") : "") || (e.until ? "held until " + indiaTime(e.until) : "") || e.message || "")}${e.likes?.length ? `<br><small>Also saved: ${esc(e.likes.join(", "))}</small>` : ""}${abroadTz(e.tz) ? `<br><small>Their time zone: ${esc(e.tz)}</small>` : ""}${e.link ? `<br><a href="${esc(e.link)}">${esc(e.link)}</a>` : ""}</td></tr>`).join("");
+      <td>${esc(e.when || (e.slot ? indiaTime(e.slot) + (e.mode === "video" ? " · video call" : " · at the Art House") : "") || (e.until ? "held until " + indiaTime(e.until) : "") || e.message || "")}${e.likes?.length ? `<br><small>Also saved: ${esc(e.likes.join(", "))}</small>` : ""}${abroadTz(e.tz) ? `<br><small>Their time zone: ${esc(e.tz)}</small>` : ""}${e.link ? `<br><a href="${esc(e.link)}">${esc(e.link)}</a>` : ""}${e.match_id ? `<br><a href="#m-${esc(e.match_id)}">What they told the advisor</a>` : ""}</td></tr>`).join("");
     const K = JSON.stringify(ADMIN_KEY);
     res.writeHead(200, { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-store", "X-Robots-Tag": "noindex" });
     res.end(`<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Requests · Anjaan’s Art House</title>
@@ -127,6 +127,7 @@ ${prices.length ? `<table><tr><th>Work</th><th>Price</th><th>Changed</th><th></t
 <script>const setPrice=async(slug,price)=>{const r=await fetch('/prices/set',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({key:${K},slug,price})}),j=await r.json().catch(()=>({}));if(j.ok)location.reload();else alert(j.error||'Could not save that.')};
  document.getElementById('price').onsubmit=e=>{e.preventDefault();setPrice(e.target.slug.value.trim().toLowerCase(),e.target.price.value.trim())};
  document.querySelectorAll('button.rm[data-slug]').forEach(b=>b.onclick=()=>{if(confirm('Remove the price of '+b.dataset.slug+'? It will show “on request”.'))setPrice(b.dataset.slug,'')})</script>
+${await matchesHtml()}
 ${await applicationsHtml(ADMIN_KEY, baseOf(req))}
 ${await trustHtml(ADMIN_KEY)}`);
     return true;
@@ -169,8 +170,10 @@ ${await trustHtml(ADMIN_KEY)}`);
     if (name.length < 2) return bad("Please write your name.");
     if (!isPhone(phone)) return bad("Please give a phone number we can call you on.");
     const likes = (Array.isArray(b.likes) ? b.likes : []).slice(0, 20).map((x: unknown) => clean(x, 120)).filter(Boolean);
-    await q(`INSERT INTO callbacks (id, name, phone, when_text, work, likes, tz, ip) VALUES ($1,$2,$3,$4,$5,$6,$7,$8)`, [newId(), name, phone, when, w, JSON.stringify(likes), tz, ip]);
-    await notifyManager(`📞 Call back requested — ${name}`, [`Call:    ${phone}`, `When:    ${when}${abroadTz(tz) ? " (their time)" : ""}`, abroadTz(tz) ? `Their time now: ${theirTime(Date.now(), tz)}` : "", w ? `About:   ${W(w)}` : "", w?.url ? `Link:    ${w.url}` : "", likes.length ? `Also saved: ${likes.join(", ")}` : ""].filter(Boolean));
+    const matchId = clean(b.match, 40), talked = await matchExists(matchId).catch(() => false); // they first talked with the advisor about what they are looking for
+    await q(`INSERT INTO callbacks (id, name, phone, when_text, work, likes, tz, ip, match_id) VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9)`, [newId(), name, phone, when, w, JSON.stringify(likes), tz, ip, talked ? matchId : null]);
+    await notifyManager(`📞 Call back requested — ${name}`, [`Call:    ${phone}`, `When:    ${when}${abroadTz(tz) ? " (their time)" : ""}`, abroadTz(tz) ? `Their time now: ${theirTime(Date.now(), tz)}` : "", w ? `About:   ${W(w)}` : "", w?.url ? `Link:    ${w.url}` : "", likes.length ? `Also saved: ${likes.join(", ")}` : "",
+      talked ? `They told the online advisor what they are looking for: see “What visitors are looking for” on the manager page.` : ""].filter(Boolean));
     send(res, 200, { ok: true, hours: HOURS }); return true;
   }
 

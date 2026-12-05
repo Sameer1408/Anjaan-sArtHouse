@@ -12,6 +12,7 @@ export const ADMIN_KEY = process.env.ADMIN_KEY || "";
 
 // text from a form: a string, no control characters, trimmed, cut to a sensible length
 export const clean = (v: unknown, max: number) => (typeof v === "string" ? v : "").replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f]/g, "").trim().slice(0, max);
+export const esc = (s: unknown) => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c] as string));
 export const isEmail = (s: string) => /^[^@\s]{1,64}@[^@\s]{1,190}\.[^@\s]{2,}$/.test(s);
 export const isPhone = (s: string) => /^\+?[\d\s()-]{7,20}$/.test(s) && s.replace(/\D/g, "").length >= 7;
 export const ipOf = (req: IncomingMessage) => (String(req.headers["x-forwarded-for"] || "").split(",")[0].trim() || req.socket.remoteAddress || "?");

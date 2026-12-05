@@ -17,6 +17,7 @@
   },
   "license": "UNLICENSED",
   "dependencies": {
+    "@anthropic-ai/sdk": "^1.17.0",
     "@colyseus/core": "^0.16.26",
     "@colyseus/ws-transport": "^0.16.5",
     "nodemailer": "^10.6.2",

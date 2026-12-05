@@ -91,6 +91,10 @@ shown in the visitor's own time zone with India time beside them, and every requ
 | `DEPOSIT_PERCENT`    | 20                 | The deposit that secures a reserved work                        |
 | `SITE_URL`           |                    | The gallery's address, printed on certificates (e.g. https://anjaansarthouse.com) |
 | `PUBLIC_URL`         | (this server's address) | The address artists' photos are served from in exhibition entries |
+| `ANTHROPIC_API_KEY`  |                    | Turns on the AI picks in "Find your painting" (from console.anthropic.com → API keys). Without it the page picks by itself; conversations are kept either way |
+| `MATCH_MODEL`        | claude-opus-5-5    | The Claude model that reads the conversation                    |
+| `MATCH_EFFORT`       | low                | How long it thinks (low keeps the answer quick; medium or high for more care) |
+| `MATCH_DAILY_MAX`    | 400                | The most AI answers a day (a ceiling on the cost); past it, the page picks by itself |
 
 ## The local database (this computer)
 
