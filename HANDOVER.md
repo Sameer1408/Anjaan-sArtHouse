@@ -1,0 +1,144 @@
+# Handover: Anjaan's Art House
+
+You are taking over an ongoing project. Read this whole brief before doing anything, then read the memory notes and code it points to. The person you are working with is the artist's son. He is not a programmer: explain things in plain English, keep replies short, and ask before big changes.
+
+## 1. What this is
+
+**Anjaan's Art House** is a walkable 3D virtual art gallery on the web, for the painter **Anjaan Vivek** (Bhopal, India; born 1972; his concept is the *Pictorial Biography in a Single Frame*). It is the user's father's gallery. Visitors walk real exhibitions in the browser and buy original paintings from home.
+
+**Master plan (the yardstick for every decision):** an international virtual gallery and art fair. Ordinary collectors anywhere can walk exhibitions and buy real art; artists anywhere can exhibit. Anjaan Vivek is the flagship, guest artists come next, and private sales and auctions come later, once there is a documented sales record. Everything must feel professional, trustworthy and world-class to a collector in London, Dubai or New York.
+
+## 2. Where things are
+
+- **Repo:** GitHub `Sameer1408/Anjaan-sArtHouse`; local path on the original PC: `D:\Anjaan's Art House`.
+- **`index.html`:** the whole site (three.js r128, one large file, about 585 KB, no build step). Open it with VS Code Live Server.
+- **`server/`:** Node 20, TypeScript, Colyseus 0.16 (live visitors) and PostgreSQL through node-postgres. Plain SQL migrations live in `server/src/db.ts` (MIGRATIONS, applied at startup; never edit a step that has run, add a new one). Run it with `cd server && npm install && npm run dev` (port 2567). Read `server/README.md`.
+- **Server modules:** `advisor.ts` (Speak to an Advisor, collectors, prices, reservations, the manager page), `enquiry.ts`, `artists.ts` (artist applications), `trust.ts` (certificates, Razorpay deposits), `match.ts` ("Find your painting" AI), `GalleryRoom.ts` (live visitors).
+- **`server/.env`** holds secrets (DATABASE_URL and others). It is gitignored and must never be committed or shown. Create your own on a new machine. Local Postgres: databases `arthouse` and `arthouse_test`, role `arthouse`, with the btree_gist extension.
+- **`index-v2.html`:** an alternative floor plan, PARKED. Don't extend it unless asked.
+- **`marketing/`:** an Instagram reel and its build scripts.
+- **`assets/`:** logos (the user's original calligraphic mark, always use these), the advisor model `manager.glb`, `plant.glb` and the globe.
+- **Paintings:** hosted on Cloudinary. The catalogue is the `ART` array near the top of the script in index.html: 27 works in series (World Frames, Udaan, Prahar, Mythological, Rani Kamlapati, Abstract & Contemporary, Mother & Child, Golden Frames). 3 are sold.
+
+## 3. Standing rules from the user (follow them strictly)
+
+- **Painting colours are sacred.** Painting surfaces use an unlit MeshBasicMaterial with `toneMapped:false` and `fog:false`, and no overlays. Never use a painting as a dimmed background.
+- **Plan first** for any larger or layout change. Show the plan and wait for "go ahead". Small fixes can go ahead directly.
+- **Test in a real browser.** The original PC used Puppeteer with real-GPU flags (`--use-angle=d3d11 --enable-gpu --ignore-gpu-blocklist`). Take screenshots and look at them before saying something works. Report failures honestly.
+- **Look and feel:** dark, luxurious and restrained. The user rejected ornate decoration as "cheap" and prefers plain surfaces. Walls are white in both themes.
+- **Sound:** calm piano music only. No footsteps, no auto-tour.
+- **Phone controls:** "a display, not a game", so no joystick. Swipe up or down to glide; drag and hold keeps walking. On laptops, arrow keys and the mouse wheel.
+- **Series hanging:** each series hangs whole on one wall, with the same gap between series as inside them, and titles above.
+- **Visitors never see placeholders.** Hide anything not yet real. Prices are never in the public page; they are shown only to registered collectors through the server.
+- **Fairness:** guest artists get equal treatment (equal bays, names only).
+- **Never** put the user's private details in requests to outside services. Don't commit unless asked.
+- **Watch for this bug:** a `//` comment added in the middle of a minified line silently comments out the code after it. This has happened several times.
+
+## 4. What is built (as of 6 Dec 2026)
+
+**The gallery**
+- A curved main hall: plain barrel vault, beige stone floor, heritage round arches.
+- Two dark rotundas: The World Frames and The Golden Frames.
+- A Sketches room, an upstairs Salon (private viewing and auctions) with a staircase and glass lift, a glass entrance onto a blurred garden, plants, and a 3D advisor at the reception.
+- Live visitors (see each other walking), "View as list", Hindi and English, currency display for visitors abroad, and time zones.
+
+**Two phases**
+- **Launch** (now): the founder's inaugural exhibition fills the main hall.
+- **Artists** (from GRAND_FROM = 2027-02-01, a DRAFT date; preview with `?phase=artists`): guest artists get equal bays in the main hall, each starting with an intro panel. A welcome wall carries the logo, raised in plaster. Anjaan's works move to the Founder's Collection through the first archway on the right:
+  - a walkway with the reception desk and advisor
+  - About the Artist on the wall facing the desk
+  - behind the desk, an "Udaan" relief frieze generated from his three Udaan paintings
+  - a curved hall with the World Frames and Golden Frames rotundas facing each other
+  - Custom Work ("Commission a Painting") on the far end wall
+
+**The opening film**
+- Plays on the first visit; scroll to play it, with Skip always available.
+- Default is illustrated ivory line art (`storyMake`); a 3D version is at `?story=3d` (`storyMake3D`). The user has not yet chosen between them.
+- The story of Udaan – 1 Red: painted in the studio, signed and given its certificate, photographed and hung online, visitors arrive.
+- Then a buying chapter (`buyMake`): found from home, then "View price & reserve" (held 48 h), then a private viewing by video call, then the 20% deposit with the balance before shipping.
+- Then the red sold dot, crated, flown, and delivered to a home.
+- Scroll position P maps to film time p through `inner()` / `outer()` in the STORY controller.
+
+**Front page:** light and editorial, showing The Surya framed with a museum label.
+
+**Buying (server):**
+- Register once as a collector (email code) to see prices.
+- Reserve a work for 48 h, request a call back, book a private viewing (in Bhopal or by video call), or send an enquiry.
+- The manager is alerted by Telegram and email.
+- The manager page is at `/manager?key=ADMIN_KEY`: prices, requests, visitor stats, artist applications, certificates.
+- Other parts: favourites, search and filters, "See it on your wall", brushstroke zoom, the registry (AAH numbers), certificates of authenticity with public verification, a "How buying works" sheet, and a Razorpay 20% deposit (hidden until keys are set).
+- Artists apply at `?apply`.
+
+**"Find your painting":** about 5 s after the gallery finishes appearing, an advisor card offers 7 personality questions and then 2–3 picks with reasons. The AI is Claude (`claude-opus-5-5`, effort low, with server-side fallbacks) in `server/src/match.ts`. It needs `ANTHROPIC_API_KEY`, which is NOT set yet, so the page's built-in tag matcher answers for now. The conversations are saved for the manager, and a call back links to them.
+
+**Performance work already done:** merged static meshes (`freeze`), shadow maps that update only on change, meshopt and WebP models, lazy sample paintings, shaders warmed before Enter.
+
+## 5. Not done / waiting on the user
+
+**Information needed from the user**
+- a real EMAIL (the placeholder is hidden)
+- WhatsApp (optional)
+- the advisor's name, phone, hours and viewing slots
+- prices per work, entered on the manager page
+
+**Wording marked DRAFT, awaiting approval**
+- the certificate and shipping text (TRUST)
+- the "How buying works" steps and the 14-day returns policy
+- GOLD_TEXT
+- the Shivaji Maharaj plaque, plus that painting's photo, medium and orientation
+- the Covid-years paragraph in the bio
+- all Hindi text, which needs a native reviewer
+
+**Deployment**
+- not deployed yet: Railway (server plus Postgres, with a volume), a domain, SMTP, Razorpay keys, Cloudinary keys, a Telegram bot, ADMIN_KEY and ANTHROPIC_API_KEY
+- set SITE_URL, ALLOWED_ORIGINS and LIVE_URL
+- host the static site on a CDN
+
+**Decisions**
+- the illustrated or 3D opening film
+- the real GRAND_FROM date
+- whether to mention insured shipping
+- whether the front page should also show Udaan – 1 Red
+
+**Other**
+- a privacy policy and terms of sale (none exist; needed because the site collects contact details and takes deposits)
+- a security review before launch
+- testing on a real iPhone/Safari (so far only Chrome in emulation)
+
+## 6. Business: decisions so far and the current plan
+
+**Decided**
+- Payment by Razorpay plus bank transfer: a 20% deposit, and the balance before shipping.
+- Returns within 14 days of delivery; the buyer pays return shipping.
+- Works ship framed, in a made-to-fit crate, worldwide, with a certificate of authenticity.
+- Guest artists: free to apply, commission only on sales. The percentage is NOT set yet (suggested 25–35%).
+
+**Pricing (proposed, awaiting the family's choice)**
+- Price = square inches × a base rate × a series factor:
+  - World Frames and Golden Frames ×1.3
+  - Mythological ×1.1
+  - everything else ×1.0
+  - small works +15%
+- Three base-rate options, ₹75, ₹125 or ₹200 per sq in, put the whole available collection at about ₹37 L, ₹62 L or ₹99 L. ₹125 was suggested as the start, with rises of 10–15% after early sales.
+- Never cut prices publicly. Keep the first World Frame (Elon Musk) "Not for sale – from the artist's collection". Price The Surya and The Eravat as the flagships.
+- Pictorial Biography commissions as a premium service: 50% advance, 8–12 weeks.
+- Still needed from the user: past sale prices, which rate level, a marketing budget, who runs Instagram, and a launch date.
+
+**Getting buyers and artists (the user's own plan, with very little money)**
+1. Make the site live first.
+2. Post a launch video: "We're launching Anjaan's Art House, a virtual living gallery with real exhibitions; selecting artists."
+3. Invite about 4–6 artists for an inaugural show: 2 from abroad, the rest Indian. Stress "no fee to exhibit".
+4. Each accepted artist sends a short video, posted as an Instagram Collab, so their followers see it too.
+5. Hold one opening date for everyone, so all the artists bring their own audiences.
+6. Then a little advertising for collectors, boosting only the reels that already work.
+
+Also suggested: presenting a World Frames portrait to its subject (for example Sonu Sood or Sudha Murty) as a press story; a trade programme for interior designers (10% finder's fee); diaspora targeting (UAE, US, UK, Canada); signed limited prints, corporate leasing, and auctions only later. A sensible first step for auctions is to consign one work to an established Indian auction house to create a public price record. Never suggest shill bidding or price manipulation.
+
+**Outreach:** the assistant can research artists and draft personal messages, but must NOT send DMs or emails itself. The user sends 5–10 personal messages a day from the gallery account. The user was asked which style of artists to look for (close to his father's figurative, story-driven work, or a wider mix) and which countries for the two foreign artists. Waiting on that answer.
+
+## 7. How to work with this user
+
+- Short, plain answers. No jargon. Say what changed and how to see it (for example "reload with Ctrl+F5, add `?phase=artists`").
+- He makes decisions quickly when given 2–3 clear options with a recommendation.
+- Keep the Hindi translations (the I18N dictionary in index.html) in step with any new visible English text, marked as a draft for review.
+- For anything legal or tax-related (GST, export, company type), give the outline and say a chartered accountant or lawyer must confirm.
