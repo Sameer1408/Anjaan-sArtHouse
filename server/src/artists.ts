@@ -106,7 +106,7 @@ export async function handle(req: IncomingMessage, res: ServerResponse): Promise
       [a.id, i + 1, w.t, w.y, w.mat, w.w, w.h, w.price, w.cur, w.file]);
   });
   await notifyManager(`🎨 Exhibition application — ${a.name} (${a.country})`, [`Exhibition: ${a.title}`, `Email:   ${a.email}`, a.phone ? `Phone:   ${a.phone}` : "", a.web ? `Online:  ${a.web}` : "",
-    `Works:   ${a.works.length}`, a.dates ? `Dates:   ${a.dates}` : "", "", "Review it on the manager's page."].filter(Boolean), a.email);
+    `Works:   ${a.works.length}`, a.dates ? `Dates:   ${a.dates}` : "", "", "Review it in the admin panel (Artists)."].filter(Boolean), a.email);
   try { await mail(a.email, "We have your application · Anjaan’s Art House", [`Dear ${a.name.split(" ")[0]},`, "", `Thank you for applying to exhibit “${a.title}” at Anjaan’s Art House.`,
     "", "Our curators look at every application and will reply by email, usually within two weeks.", "", "With warm regards,", "Anjaan’s Art House"].join("\n"), process.env.MANAGER_EMAIL || undefined) } catch (e) { console.error("email:", (e as Error).message) }
   send(res, 200, { ok: true, id: a.id }); return true;

@@ -10,7 +10,7 @@
 //   POST /reserve             {key, work}                            hold a work for a registered collector for 48 hours
 //   POST /follow              {key, series}                         a collector asks to hear first about new works in a series
 //   POST /stats               {s, e:[[work, kind, value]…]}         anonymous visitor statistics (no names, no addresses kept)
-//   GET  /manager?key=ADMIN_KEY                                     the manager's page: prices, what visitors love, every request
+//   (the manager's page, /admin?key=ADMIN_KEY, is the admin panel: admin.ts)
 //   GET  /enquiries?key=ADMIN_KEY                                   the requests, as JSON
 //   POST /prices/set          {key: ADMIN_KEY, slug, price}          set a work's price ("" removes it: "on request")
 //
@@ -18,12 +18,12 @@
 // shown "on request" (the advisor shares it). Everything is kept in the database (db.ts).
 import type { IncomingMessage, ServerResponse } from "node:http";
 import crypto from "node:crypto";
-import { tzOf, theirTime, abroadTz, clean, isEmail, isPhone, ipOf, newId, cors, send, readBody, allow, notifyManager, mail, canMail, indiaTime, ADMIN_KEY, esc } from "./util";
-import { matchesHtml, matchExists } from "./match";
+import { tzOf, theirTime, abroadTz, clean, isEmail, isPhone, ipOf, newId, cors, send, readBody, allow, notifyManager, mail, canMail, indiaTime, ADMIN_KEY } from "./util";
+import { matchExists } from "./match";
 import { q, one, isConflict } from "./db";
 import { workOf, list as enquiries } from "./enquiry";
-import { applicationsHtml, baseOf } from "./artists";
-import { trustHtml, paymentsOn, DEPOSIT } from "./trust";
+import { paymentsOn, DEPOSIT } from "./trust";
+import { visitSeen } from "./admin";
 
 const HOLD_HOURS = Number(process.env.RESERVE_HOURS) || 48;
 const HOURS = process.env.ADVISOR_HOURS || "10 am – 7 pm IST"; // when the advisor answers (shown to buyers)
@@ -75,7 +75,7 @@ const W = (w: ReturnType<typeof workOf>) => (w ? `${w.title}${w.series ? ` (${w.
 
 export async function handle(req: IncomingMessage, res: ServerResponse): Promise<boolean> {
   const url = new URL(req.url || "/", "http://x"), p = url.pathname;
-  const routes = ["/rates", "/callback", "/slots", "/viewing", "/collector/start", "/collector/verify", "/prices", "/prices/set", "/status", "/reserve", "/manager", "/enquiries", "/follow", "/stats"];
+  const routes = ["/rates", "/callback", "/slots", "/viewing", "/collector/start", "/collector/verify", "/prices", "/prices/set", "/status", "/reserve", "/enquiries", "/follow", "/stats"];
   if (!routes.includes(p)) return false;
   const okOrigin = cors(req, res);
   if (req.method === "OPTIONS") { res.writeHead(204); res.end(); return true }
@@ -86,8 +86,8 @@ export async function handle(req: IncomingMessage, res: ServerResponse): Promise
   if (p === "/rates" && req.method === "GET") { const f = await rates(); send(res, f ? 200 : 503, f ? { ok: true, base: "INR", at: f.at, rates: f.rates, source: "ExchangeRate-API" } : { ok: false }); return true }
   if (p === "/slots" && req.method === "GET") { send(res, 200, { ok: true, slots: await slots() }); return true }
 
-  // ---- the manager ----
-  if (p === "/manager" || p === "/enquiries") {
+  // ---- the requests, as JSON (the manager's own page is the admin panel, admin.ts) ----
+  if (p === "/enquiries") {
     if (!ADMIN_KEY || url.searchParams.get("key") !== ADMIN_KEY) { send(res, 403, { ok: false, error: "not allowed" }); return true }
     const [enq, cbs, vws, rsv, cols] = await Promise.all([enquiries(),
       q(`SELECT id, created_at AS at, name, phone, when_text AS "when", work, likes, tz, match_id FROM callbacks`),
@@ -96,41 +96,7 @@ export async function handle(req: IncomingMessage, res: ServerResponse): Promise
       q(`SELECT id, created_at AS at, name, email, phone FROM collectors`)]);
     const all = [...enq.map(e => ({ kind: "Enquiry", ...e })), ...cbs.map(e => ({ kind: "Call back", ...e })), ...vws.map(e => ({ kind: "Private viewing", ...e })),
       ...rsv.map(e => ({ kind: "Reservation", ...e })), ...cols.map(e => ({ kind: "New collector", ...e }))].sort((a: any, b: any) => +new Date(b.at) - +new Date(a.at));
-    if (p === "/enquiries") { send(res, 200, { ok: true, enquiries: all }); return true }
-    // what visitors love, the last 30 days: from the anonymous statistics
-    const [loved, visits] = await Promise.all([
-      q<{ slug: string; opens: number; looks: number; secs: number; favs: number; walls: number; voice: number }>(`SELECT slug,
-        count(*) FILTER (WHERE kind = 'open') AS opens, count(*) FILTER (WHERE kind = 'look') AS looks, coalesce(sum(value) FILTER (WHERE kind = 'look'), 0) AS secs,
-        coalesce(sum(CASE WHEN value > 0 THEN 1 ELSE -1 END) FILTER (WHERE kind = 'fav'), 0) AS favs, count(*) FILTER (WHERE kind = 'wall') AS walls, count(*) FILTER (WHERE kind = 'voice') AS voice
-        FROM visit_events WHERE at > now() - interval '30 days' GROUP BY slug`),
-      one<{ n: number }>(`SELECT count(DISTINCT session) AS n FROM visit_events WHERE at > now() - interval '30 days'`)]);
-    loved.sort((a, b) => (b.opens * 3 + b.looks + b.favs * 5 + b.walls * 4) - (a.opens * 3 + a.looks + a.favs * 5 + a.walls * 4)).splice(30);
-    const follows = await q(`SELECT f.created_at AS at, c.name, c.email, f.series FROM follows f JOIN collectors c ON c.id = f.collector_id ORDER BY f.created_at DESC`);
-    const prices = await q<{ slug: string; price: string; updated_at: Date }>(`SELECT slug, price, updated_at FROM prices ORDER BY slug`);
-    const nVisits = visits?.n || 0, named = (w: string) => w.split("-").map(x => x.charAt(0).toUpperCase() + x.slice(1)).join(" "); // a work's link name, read as its title
-    const statRows = loved.map(v => `<tr><td>${esc(named(v.slug))}</td><td>${v.opens}</td><td>${v.looks}${v.looks ? ` <small>(${Math.round(v.secs / v.looks)} s each)</small>` : ""}</td><td>${Math.max(0, v.favs)}</td><td>${v.walls}</td><td>${v.voice}</td></tr>`).join("");
-    const rows = all.map((e: any) => `<tr><td>${esc(indiaTime(e.at))}</td><td><b>${esc(e.kind)}</b></td><td>${esc(e.work?.title || e.title || e.topic || "")}</td><td>${esc(e.name)}</td>
-      <td>${e.phone ? `<a href="tel:${esc(e.phone)}">${esc(e.phone)}</a>` : ""}${e.email ? `<br><a href="mailto:${esc(e.email)}">${esc(e.email)}</a>` : ""}</td>
-      <td>${esc(e.when || (e.slot ? indiaTime(e.slot) + (e.mode === "video" ? " · video call" : " · at the Art House") : "") || (e.until ? "held until " + indiaTime(e.until) : "") || e.message || "")}${e.likes?.length ? `<br><small>Also saved: ${esc(e.likes.join(", "))}</small>` : ""}${abroadTz(e.tz) ? `<br><small>Their time zone: ${esc(e.tz)}</small>` : ""}${e.link ? `<br><a href="${esc(e.link)}">${esc(e.link)}</a>` : ""}${e.match_id ? `<br><a href="#m-${esc(e.match_id)}">What they told the advisor</a>` : ""}</td></tr>`).join("");
-    const K = JSON.stringify(ADMIN_KEY);
-    res.writeHead(200, { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-store", "X-Robots-Tag": "noindex" });
-    res.end(`<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Requests · Anjaan’s Art House</title>
-<style>body{font:15px Georgia,serif;margin:24px;color:#1c1c1c;background:#f6f4ef}h1{font-weight:400}table{border-collapse:collapse;width:100%;background:#fff}td,th{border-bottom:1px solid #e3ded4;padding:10px;text-align:left;vertical-align:top}th{font:11px sans-serif;letter-spacing:.15em;text-transform:uppercase;color:#7a6a4a}a{color:#7a5a20}
-.decide{display:flex;flex-wrap:wrap;gap:10px;align-items:end;margin:10px 0 16px}.decide input{font:14px Georgia,serif;padding:6px}.decide button{padding:8px 18px;background:#1c1c1c;color:#fff;border:0;cursor:pointer}td button.rm{background:none;border:0;color:#a33;cursor:pointer;text-decoration:underline}</style>
-<h1>What visitors love</h1><p>The last 30 days: ${nVisits} ${nVisits === 1 ? "visit" : "visits"}. Opened = story panel opened; looked = stood before it 4 s or more; saved = in favourites; on a wall = tried on a wall; listened = played the artist's voice.</p>
-<table><tr><th>Work</th><th>Opened</th><th>Looked</th><th>Saved</th><th>On a wall</th><th>Listened</th></tr>${statRows || '<tr><td colspan="6">No visits yet.</td></tr>'}</table>
-${follows.length ? `<h1>Collectors following a series</h1><table><tr><th>When</th><th>Name</th><th>Email</th><th>Series</th></tr>${follows.map((f: any) => `<tr><td>${esc(indiaTime(f.at))}</td><td>${esc(f.name)}</td><td><a href="mailto:${esc(f.email)}">${esc(f.email)}</a></td><td>${esc(f.series)}</td></tr>`).join("")}</table>` : ""}
-<h1>Requests from the gallery</h1><p>${all.length} in all, newest first.</p><table><tr><th>When</th><th>What</th><th>Work</th><th>Name</th><th>Contact</th><th>Details</th></tr>${rows}</table>
-<h1>Prices</h1><p>Shown only to registered collectors. Use each work’s link name (the end of its share link, e.g. <i>bal-hanuman</i>). A work without a price is shown “on request”.</p>
-<form id="price" class="decide"><label>Link name <input name="slug" required placeholder="bal-hanuman"></label><label>Price <input name="price" required placeholder="₹ 4,50,000"></label><button>Save price</button></form>
-${prices.length ? `<table><tr><th>Work</th><th>Price</th><th>Changed</th><th></th></tr>${prices.map(r => `<tr><td>${esc(r.slug)}</td><td>${esc(r.price)}</td><td>${esc(indiaTime(r.updated_at))}</td><td><button class="rm" data-slug="${esc(r.slug)}">Remove</button></td></tr>`).join("")}</table>` : ""}
-<script>const setPrice=async(slug,price)=>{const r=await fetch('/prices/set',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({key:${K},slug,price})}),j=await r.json().catch(()=>({}));if(j.ok)location.reload();else alert(j.error||'Could not save that.')};
- document.getElementById('price').onsubmit=e=>{e.preventDefault();setPrice(e.target.slug.value.trim().toLowerCase(),e.target.price.value.trim())};
- document.querySelectorAll('button.rm[data-slug]').forEach(b=>b.onclick=()=>{if(confirm('Remove the price of '+b.dataset.slug+'? It will show “on request”.'))setPrice(b.dataset.slug,'')})</script>
-${await matchesHtml()}
-${await applicationsHtml(ADMIN_KEY, baseOf(req))}
-${await trustHtml(ADMIN_KEY)}`);
-    return true;
+    send(res, 200, { ok: true, enquiries: all }); return true;
   }
 
   if (req.method !== "POST") { send(res, 405, { ok: false }); return true }
@@ -159,6 +125,7 @@ ${await trustHtml(ADMIN_KEY)}`);
       if (typeof w !== "string" || !/^[a-z0-9-]{1,80}$/.test(w) || !kinds.has(k)) continue;
       ev.push([w, k, Math.max(-1, Math.min(3600, Math.round(Number(v) || 0)))]);
     }
+    if (/^[a-z0-9]{6,24}$/.test(sid)) await visitSeen(sid, b.v); // the visit itself: arrived (once), and still here
     if (ev.length) await q(`INSERT INTO visit_events (session, slug, kind, value) SELECT $1, * FROM unnest($2::text[], $3::text[], $4::int[])`, [sid, ev.map(e => e[0]), ev.map(e => e[1]), ev.map(e => e[2])]);
     send(res, 200, { ok: true }); return true;
   }
@@ -173,7 +140,7 @@ ${await trustHtml(ADMIN_KEY)}`);
     const matchId = clean(b.match, 40), talked = await matchExists(matchId).catch(() => false); // they first talked with the advisor about what they are looking for
     await q(`INSERT INTO callbacks (id, name, phone, when_text, work, likes, tz, ip, match_id) VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9)`, [newId(), name, phone, when, w, JSON.stringify(likes), tz, ip, talked ? matchId : null]);
     await notifyManager(`📞 Call back requested — ${name}`, [`Call:    ${phone}`, `When:    ${when}${abroadTz(tz) ? " (their time)" : ""}`, abroadTz(tz) ? `Their time now: ${theirTime(Date.now(), tz)}` : "", w ? `About:   ${W(w)}` : "", w?.url ? `Link:    ${w.url}` : "", likes.length ? `Also saved: ${likes.join(", ")}` : "",
-      talked ? `They told the online advisor what they are looking for: see “What visitors are looking for” on the manager page.` : ""].filter(Boolean));
+      talked ? `They told the online advisor what they are looking for: see Visitors → “What visitors are looking for” in the admin panel.` : ""].filter(Boolean));
     send(res, 200, { ok: true, hours: HOURS }); return true;
   }
 

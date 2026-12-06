@@ -59,13 +59,13 @@ You are taking over an ongoing project. Read this whole brief before doing anyth
 - Then the red sold dot, crated, flown, and delivered to a home.
 - Scroll position P maps to film time p through `inner()` / `outer()` in the STORY controller.
 
-**Front page:** light and editorial, showing The Surya framed with a museum label.
+**Front page:** (redesigned Dec 2026, "Curtain reveal") a dark gallery wall: the white logo and tagline appear first, then a brass picture light comes up and The Surya fades in, centred, in a gold frame with a museum label beside it; then the Enter button and the links. Any tap, key or scroll hurries the reveal; it is quick on a reload and for reduced motion. The live-visitor name box moved off the front page: a small card asks once, after entering (`nameAsk`).
 
 **Buying (server):**
 - Register once as a collector (email code) to see prices.
 - Reserve a work for 48 h, request a call back, book a private viewing (in Bhopal or by video call), or send an enquiry.
 - The manager is alerted by Telegram and email.
-- The manager page is at `/manager?key=ADMIN_KEY`: prices, requests, visitor stats, artist applications, certificates.
+- The admin panel is at `/admin?key=ADMIN_KEY` (`server/src/admin.ts`; `/manager` redirects there). Tabs: Today (live visitor count, Needs you, live activity feed), Requests (new → contacted → done, with notes), Visitors (visits per day, country from time zone, source such as Instagram, device, paintings people love), Collectors, Prices, Artists, Certificates. It refreshes every 20 s. Visits are anonymous: the page sends one "arrived" note per visit (time zone, source, device, language), then a heartbeat every 30 s.
 - Other parts: favourites, search and filters, "See it on your wall", brushstroke zoom, the registry (AAH numbers), certificates of authenticity with public verification, a "How buying works" sheet, and a Razorpay 20% deposit (hidden until keys are set).
 - Artists apply at `?apply`.
 
@@ -90,9 +90,10 @@ You are taking over an ongoing project. Read this whole brief before doing anyth
 - all Hindi text, which needs a native reviewer
 
 **Deployment**
-- not deployed yet: Railway (server plus Postgres, with a volume), a domain, SMTP, Razorpay keys, Cloudinary keys, a Telegram bot, ADMIN_KEY and ANTHROPIC_API_KEY
-- set SITE_URL, ALLOWED_ORIGINS and LIVE_URL
-- host the static site on a CDN
+- Dec 2026: first test deployment on Railway with friends, no payments yet. One Railway service runs the server **and** serves the website (server/src/site.ts serves only index.html, assets/, w/ and catalogue.json; the page is told to use its own address as LIVE_URL), plus a Railway Postgres. Root `package.json` and `railway.json` hold the build/start commands and the /health check.
+- Railway settings: DATABASE_URL (from the Postgres service), ADMIN_KEY, ALLOWED_ORIGINS and SITE_URL (the Railway address), DEV_CODES=1 while there is no SMTP (codes show on screen: testing only), DATA_DIR=/data on a volume
+- still to do: SMTP, Razorpay (test keys first; start Razorpay's business verification early), Telegram bot, ANTHROPIC_API_KEY, the real Art House email and phone (index.html has DUMMY values), a domain
+- going public on Hostinger needs a VPS plan for the server (normal web hosting can only serve the page); or keep Railway and point the domain at it
 
 **Decisions**
 - the illustrated or 3D opening film

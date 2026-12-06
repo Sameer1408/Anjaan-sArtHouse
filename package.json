@@ -1,0 +1,10 @@
+{
+  "name": "anjaans-art-house",
+  "private": true,
+  "description": "Anjaan's Art House: the website and its server, deployed together (the server in server/ also serves the page).",
+  "scripts": {
+    "build": "cd server && npm ci --include=dev && npm run build",
+    "start": "cd server && npm start"
+  },
+  "engines": { "node": "20.x" }
+}

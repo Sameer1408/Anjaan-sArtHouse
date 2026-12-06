@@ -57,9 +57,20 @@ Every request is **saved** in the PostgreSQL database (see *The database* below)
 (the end of its share link), for example *bal-hanuman* → *₹ 4,50,000*. A work without a price is shown to collectors as
 *"On request · your advisor will share it"*.
 
-**The manager's page:** `https://<server>/manager?key=<ADMIN_KEY>` lists every request (reservations, call backs,
-viewings, enquiries, new collectors), newest first, with one tap to call or email. `/enquiries?key=…` gives the same as JSON.
-It also shows:
+**The admin panel:** `https://<server>/admin?key=<ADMIN_KEY>` (or open `/admin` and type the key; the old `/manager` address
+opens it too). It refreshes itself every 20 seconds and works on a phone. Tabs:
+
+- **Today**: how many people are in the gallery right now, visits today (on a phone, from abroad, average length), new requests,
+  works reserved (with the time left), viewings coming up, artists waiting; a *Needs you* list and a *Live activity* feed
+  (visitors arriving, opening, saving and standing before paintings, and every request as it comes in).
+- **Requests**: every reservation, call back, viewing, enquiry and new collector, with one tap to call or email. Mark each one
+  *New → Contacted → Done* and add a short note.
+- **Visitors**: visits per day (30 days), where visitors are (the country guessed from their time zone), how they found the
+  gallery (Instagram, Google, WhatsApp…; add `?utm_source=instagram` to links you post), phone or computer, the paintings people
+  love, and what they told the *find your painting* advisor.
+- **Collectors**, **Prices**, **Artists** (applications, accept or decline) and **Certificates**.
+
+`/enquiries?key=…` gives the requests as JSON. The panel also shows:
 
 - **What visitors love** (last 30 days, per painting): how often its story was opened, how many people stood before it
   for 4 seconds or more (and for how long on average), how many saved it as a favourite, tried it *on their wall*, or

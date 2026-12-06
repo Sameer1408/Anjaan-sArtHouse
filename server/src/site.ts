@@ -1,0 +1,49 @@
+// The website itself, served by this server, so the gallery and its services share one address (on Railway, for example).
+// Only the public files are served: the page (index.html), assets/ and the share pages in w/ (plus catalogue.json if there is
+// one). Nothing else in the project folder (notes, marketing, the server's own code) can be reached.
+// The page is told to use this same server for live visitors and the buyer services (LIVE_URL becomes the page's own address).
+// SITE_DIR can point elsewhere; by default it is the project folder, one level above server/.
+import type { IncomingMessage, ServerResponse } from "node:http";
+import fs from "node:fs";
+import path from "node:path";
+
+const ROOT = path.resolve(process.env.SITE_DIR || path.join(__dirname, "..", ".."));
+const TYPES: Record<string, string> = {
+  ".html": "text/html; charset=utf-8", ".json": "application/json; charset=utf-8", ".js": "text/javascript; charset=utf-8", ".css": "text/css; charset=utf-8",
+  ".png": "image/png", ".jpg": "image/jpeg", ".jpeg": "image/jpeg", ".webp": "image/webp", ".svg": "image/svg+xml", ".ico": "image/x-icon",
+  ".glb": "model/gltf-binary", ".mp3": "audio/mpeg", ".txt": "text/plain; charset=utf-8",
+};
+let page: Buffer | null = null, pageAt = 0;
+
+function indexHtml(): Buffer | null {
+  const f = path.join(ROOT, "index.html");
+  try {
+    const t = fs.statSync(f).mtimeMs;
+    if (!page || t !== pageAt) {
+      const html = fs.readFileSync(f, "utf8").replace("const LIVE_URL='';", "const LIVE_URL=location.origin;");
+      page = Buffer.from(html); pageAt = t;
+    }
+    return page;
+  } catch { return null }
+}
+
+// answers true if it served the request (a page or file of the website)
+export function site(req: IncomingMessage, res: ServerResponse): boolean {
+  if (req.method !== "GET" && req.method !== "HEAD") return false;
+  let p: string;
+  try { p = decodeURIComponent(new URL(req.url || "/", "http://x").pathname) } catch { return false }
+  if (p === "/" || p === "/index.html") {
+    const b = indexHtml(); if (!b) return false;
+    res.writeHead(200, { "Content-Type": TYPES[".html"], "Cache-Control": "no-cache" }); res.end(req.method === "HEAD" ? undefined : b); return true;
+  }
+  if (p === "/favicon.ico") p = "/assets/favicon.png";
+  const ok = /^\/assets\/[\w.-]+$/.test(p) || /^\/w\/[\w.-]+\.html$/.test(p) || p === "/catalogue.json";
+  if (!ok || p.includes("..")) return false;
+  const f = path.join(ROOT, p);
+  if (!f.startsWith(ROOT + path.sep)) return false;
+  let st: fs.Stats; try { st = fs.statSync(f) } catch { return false }
+  if (!st.isFile()) return false;
+  res.writeHead(200, { "Content-Type": TYPES[path.extname(f).toLowerCase()] || "application/octet-stream", "Content-Length": st.size, "Cache-Control": p.startsWith("/assets/") ? "public, max-age=86400" : "no-cache" });
+  if (req.method === "HEAD") { res.end(); return true }
+  fs.createReadStream(f).pipe(res); return true;
+}

@@ -104,6 +104,19 @@ CREATE INDEX matches_at ON matches (created_at);
 -- a call back asked for after such a conversation
 ALTER TABLE callbacks ADD COLUMN match_id text REFERENCES matches(id) ON DELETE SET NULL;
 ` },
+  { id: 3, name: "the admin panel", sql: `
+-- one row per visit to the gallery (anonymous: the same random number as visit_events; no names, no addresses): when they arrived,
+-- when they were last seen, the country guessed from their time zone, where they came from (Instagram, Google, a link…), phone or computer
+CREATE TABLE visits (
+  session text PRIMARY KEY, at timestamptz NOT NULL DEFAULT now(), last_at timestamptz NOT NULL DEFAULT now(),
+  tz text NOT NULL DEFAULT '', country text NOT NULL DEFAULT '', source text NOT NULL DEFAULT '', device text NOT NULL DEFAULT '', lang text NOT NULL DEFAULT '');
+CREATE INDEX visits_at ON visits (at);
+-- the manager's progress on each request: new → contacted → done, with a short note
+CREATE TABLE request_status (
+  kind text NOT NULL CHECK (kind IN ('enquiry','callback','viewing','reservation','collector')), id text NOT NULL,
+  status text NOT NULL DEFAULT 'new' CHECK (status IN ('new','contacted','done')), note text NOT NULL DEFAULT '', updated_at timestamptz NOT NULL DEFAULT now(),
+  PRIMARY KEY (kind, id));
+` },
 ];
 
 // bring the database up to date (one server at a time: an advisory lock)

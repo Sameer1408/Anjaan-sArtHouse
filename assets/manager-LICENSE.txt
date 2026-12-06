@@ -1,6 +1,6 @@
 assets/manager.glb and assets/manager-portrait.jpg are made from "Business_Male_05" of the
 Microsoft Rocketbox avatar library (https://github.com/microsoft/Microsoft-Rocketbox), posed, recoloured
-and packed for this website. The library is shared under this licence:
+(skin, beard, hair and suit repainted) and packed for this website. The library is shared under this licence:
 
 MIT License
 

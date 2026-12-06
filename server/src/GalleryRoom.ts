@@ -18,6 +18,9 @@ type Visitor = { name: string; x: number; z: number; y: number; yaw: number; dir
 
 // connections per address, across every copy of the room in this process
 const perIp = new Map<string, number>();
+// everyone walking in the gallery now, across every copy of the room (for the admin panel: how many, which floor, since when; no addresses)
+const here = new Map<string, { name: string; y: number; since: number }>();
+export const liveNow = () => [...here.values()];
 const ipOf = (ctx: AuthContext) => {
   const fwd = ctx.headers["x-forwarded-for"]; // set by Railway's proxy
   const first = (Array.isArray(fwd) ? fwd[0] : fwd || "").split(",")[0].trim();
@@ -43,6 +46,7 @@ export class GalleryRoom extends Room {
       const x = num(m[0], WORLD), z = num(m[1], WORLD), yaw = num(m[2], 1e4), y = num(m[3], HIGH);
       if (x === null || z === null || yaw === null) return;
       v.x = x; v.z = z; v.yaw = yaw; v.y = y === null ? 0 : Math.max(0, y); v.dirty = true; // (an older page sends no height: the ground floor)
+      const h = here.get(client.sessionId); if (h) h.y = v.y;
     });
     this.onMessage("*", () => {}); // ignore anything else
     // one batch of everyone who moved since the last one
@@ -73,12 +77,14 @@ export class GalleryRoom extends Room {
     client.send("hello", { id: client.sessionId, all });
     this.broadcast("join", [...pack(client.sessionId, v), v.name], { except: client });
     this.visitors.set(client.sessionId, v);
+    here.set(client.sessionId, { name: v.name, y: v.y, since: Date.now() });
     const ip = client.userData?.ip;
     if (ip) perIp.set(ip, (perIp.get(ip) || 0) + 1);
   }
 
   onLeave(client: Client) {
     this.visitors.delete(client.sessionId);
+    here.delete(client.sessionId);
     this.broadcast("leave", client.sessionId);
     const ip = client.userData?.ip;
     if (ip) { const n = (perIp.get(ip) || 1) - 1; if (n > 0) perIp.set(ip, n); else perIp.delete(ip) }
