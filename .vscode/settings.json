@@ -1,0 +1,13 @@
+{
+  // Live Server reloads the page whenever a file in this folder changes. The gallery's server keeps its records
+  // (collectors, visitor statistics, enquiries…) as files in server/data, so without this every save would reload the page.
+  "liveServer.settings.ignoreFiles": [
+    ".vscode/**",
+    "**/*.scss",
+    "**/*.sass",
+    "**/*.ts",
+    "server/**",
+    "**/*.jsonl"
+  ],
+  "python.terminal.useEnvFile": true
+}
