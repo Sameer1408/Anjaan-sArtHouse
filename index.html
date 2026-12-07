@@ -17,7 +17,7 @@
 #fmp .pk .go{align-self:flex-start;padding:7px 15px;border-radius:999px;font:600 12px var(--sans);cursor:pointer}
 #fmp .ft{display:flex;flex-direction:column;align-items:flex-start;gap:9px;border-top:1px solid rgba(201,164,106,.18);padding-top:13px;margin-top:4px}#fmp .ft button{background:none;border:0;padding:2px 0;color:#d8c7a6;text-decoration:underline;text-underline-offset:3px;text-decoration-color:rgba(201,164,106,.5);font:12.5px/1.4 var(--sans);text-align:left;cursor:pointer}
 #fmpB{position:fixed;left:20px;bottom:calc(env(safe-area-inset-bottom,0px) + 168px);z-index:2;display:flex;align-items:center;gap:10px;padding:5px 16px 5px 5px;background:rgba(18,15,12,.9);color:#f1ebe0;border:1px solid rgba(201,164,106,.45);border-radius:999px;font:500 10px var(--sans);letter-spacing:.2em;text-transform:uppercase;cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.35)}#fmpB:hover{border-color:#c9a46a}
-#fmpB img{width:30px;height:30px;border-radius:50%;object-fit:cover;object-position:50% 16%}html.st3 #fmp,html.st3 #fmpB{visibility:hidden!important}body.introseq #fmpB{opacity:0;pointer-events:none}
+#fmpB img{width:30px;height:30px;border-radius:50%;object-fit:cover;object-position:50% 16%}html.st3 #fmp,html.st3 #fmpB{visibility:hidden!important}body.introseq #fmpB{opacity:0;pointer-events:none}body:has(#colP.on) :is(#fmpB,#fmp),body:has(#houseP.on) :is(#fmpB,#fmp){visibility:hidden!important} /* never over an open menu */
 @media (max-width:640px){#fmp{left:10px;right:10px;width:auto;bottom:calc(env(safe-area-inset-bottom,0px) + 100px);max-height:min(72vh,calc(100vh - 190px))}#fmp .say{font-size:17.5px}#fmpB{left:12px;bottom:calc(env(safe-area-inset-bottom,0px) + 100px)}}
 @media (prefers-reduced-motion:reduce){#fmp{transition:opacity .2s;transform:none}}
 </style></head><body>
@@ -43,7 +43,9 @@ canvas{display:block;width:100%;height:100%}
 #shc span{font-family:var(--serif);font-style:italic;font-size:18px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#shc button{background:none;border:1px solid var(--ink);color:var(--ink);font:11px var(--sans);letter-spacing:.16em;text-transform:uppercase;padding:9px 12px;cursor:pointer;white-space:nowrap}
 #coach{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 118px);transform:translate(-50%,10px);display:flex;flex-direction:column;align-items:center;gap:12px;z-index:2;pointer-events:none;opacity:0;transition:opacity .9s ease,transform .9s ease}
 #coach.on{opacity:1;transform:translate(-50%,0)}#ttl{transition:opacity .6s ease}body.coaching #ttl,body.welcoming #ttl{opacity:0}
-#pn,#pad,#joy,#who{transition:opacity .9s ease}body.introseq #ttl,body.introseq #pn,body.introseq #pad,body.introseq #joy,body.introseq #who{opacity:0!important;pointer-events:none} /* coming in: names and buttons wait for the welcome and the walking hint */#coach[hidden]{display:none}
+#pn,#pad,#tj{position:fixed;left:0;top:0;width:128px;height:128px;margin:-64px 0 0 -64px;border-radius:50%;border:1px solid rgba(243,236,224,.42);background:radial-gradient(closest-side,rgba(18,15,12,.08),rgba(18,15,12,.26));pointer-events:none;z-index:3;opacity:0;transform:scale(.85);transition:opacity .25s ease,transform .25s ease}
+#tj.on{opacity:1;transform:scale(1)}#tj i{position:absolute;left:50%;top:50%;width:46px;height:46px;margin:-23px 0 0 -23px;border-radius:50%;background:rgba(243,236,224,.82);box-shadow:0 2px 10px rgba(0,0,0,.35)}
+#joy,#who{transition:opacity .9s ease}body.introseq #ttl,body.introseq #pn,body.introseq #pad,body.introseq #joy,body.introseq #who{opacity:0!important;pointer-events:none} /* coming in: names and buttons wait for the welcome and the walking hint */#coach[hidden]{display:none}
 #coach .cg{display:flex;align-items:center;gap:16px;padding:16px 22px;border-radius:999px;background:rgba(14,12,11,.5);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:#f3ece0}
 #coach p{margin:0;padding:7px 16px;border-radius:999px;background:rgba(14,12,11,.5);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:#f3ece0;font:italic 17px var(--serif);letter-spacing:.02em;text-align:center;white-space:nowrap}
 .swp{position:relative;width:34px;height:64px}.swp::before{content:'';position:absolute;left:50%;top:6px;bottom:6px;width:1px;background:currentColor;opacity:.3}
@@ -203,15 +205,33 @@ button.pri:disabled{opacity:.5;cursor:default}button.pri:disabled:hover{backgrou
 #voice small{display:block;font:500 10px var(--sans);letter-spacing:.22em;text-transform:uppercase;color:var(--mute)}#voice b{display:block;font:400 18px var(--serif)}#vBar{display:block;height:2px;background:var(--ln);margin-top:7px;width:220px;max-width:100%}#vBar i{display:block;height:100%;width:0;background:var(--gold)}#voice[hidden]{display:none}
 #det.ph #imgbox{padding:0;overflow:hidden;cursor:default}#det.ph #imgbox img#im{width:100%;height:100%;max-width:none;max-height:none;object-fit:cover;object-position:45% 50%;box-shadow:none;transform:none!important}#det.ph #zh,#det.ph #th{display:none} /* the advisor photo fills its side (a photograph, not a painting: cropping it is fine) */
 #imgbox{touch-action:pan-y}#imgbox.zoomed{touch-action:none;cursor:grab}#im{transition:transform .25s ease;will-change:transform}#imgbox.drag #im{transition:none}
+#det{overflow-x:hidden}
+#swH{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);background:rgba(15,13,12,.74);color:#efe9dd;font:11px var(--sans);letter-spacing:.16em;text-transform:uppercase;padding:9px 16px;border-radius:20px;pointer-events:none;opacity:0;white-space:nowrap;z-index:2}
+#th:not(:empty)~#swH{bottom:86px}#swH.go{animation:swH 3.4s ease forwards}
+@keyframes swH{0%{opacity:0;transform:translateX(-38%)}12%{opacity:1;transform:translateX(-50%)}28%{transform:translateX(-58%)}42%{transform:translateX(-50%)}82%{opacity:1}100%{opacity:0;transform:translateX(-50%)}}
+@media (max-width:760px){#dpv,#dnx{display:none}#dpos{border:0!important;min-width:0}#dpos::before{content:'‹\00a0\00a0';opacity:.55}#dpos::after{content:'\00a0\00a0›';opacity:.55}}
+#no3d{background:#1c1814;color:#efe9dd;padding:14px 18px;font:14px/1.5 var(--sans);display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center}#no3d[hidden]{display:none}#no3d p{margin:0;flex:1 1 240px}
+#no3d button{background:none;border:1px solid #d6b67a;color:#d6b67a;font:11px var(--sans);letter-spacing:.16em;text-transform:uppercase;padding:9px 14px;cursor:pointer}#no3d button[hidden]{display:none}
+#slowT{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom,0px) + 96px);z-index:3;background:rgba(15,13,12,.92);color:#efe9dd;font:13px var(--sans);padding:8px 8px 8px 16px;display:flex;gap:10px;align-items:center;width:max-content;max-width:calc(100vw - 24px)}
+#slowT .go{background:#d6b67a;border:0;color:#14110e;font:600 10px var(--sans);letter-spacing:.16em;text-transform:uppercase;padding:9px 12px;cursor:pointer;white-space:nowrap}#slowT .x{background:none;border:0;color:#efe9dd;font-size:22px;line-height:1;padding:0 6px;cursor:pointer}
 #zh{position:absolute;left:50%;top:16px;transform:translateX(-50%);font:12px var(--sans);letter-spacing:.06em;color:var(--mute);background:var(--ivory);padding:6px 12px;opacity:.85;pointer-events:none;transition:opacity .4s;white-space:nowrap}#imgbox.zoomed #zh{opacity:0}
 #wall{position:fixed;inset:0;z-index:6;background:#0f0d0c;color:#efe9dd;display:flex;flex-direction:column}#wall[hidden]{display:none}#wall header{display:flex;align-items:center;gap:16px;padding:calc(env(safe-area-inset-top,0px) + 12px) 18px 12px;border-bottom:1px solid rgba(255,255,255,.12)}
 #wT{font:400 20px var(--serif);flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.wtabs{display:flex;gap:4px}.wtabs button,#wall footer button{background:none;border:1px solid rgba(255,255,255,.3);color:#efe9dd;font:11px var(--sans);letter-spacing:.18em;text-transform:uppercase;padding:9px 14px;cursor:pointer}.wtabs button.on{border-color:#d6b67a;color:#d6b67a}
 #wX{background:none;border:0;color:#efe9dd;font-size:30px;cursor:pointer;line-height:1}#wStage{flex:1;position:relative;display:grid;place-items:center;overflow:hidden;touch-action:none}#wC{max-width:100%;max-height:100%;display:block}
-#wPick{position:absolute;background:#efe9dd;color:#1c1c1c;border:0;padding:16px 26px;font:600 11px var(--sans);letter-spacing:.22em;text-transform:uppercase;cursor:pointer}
+#wStart{position:absolute;display:flex;flex-direction:column;gap:12px;align-items:stretch;width:min(320px,82vw)}#wStart[hidden],#wStart [hidden]{display:none}
+#wPick,#wCam{background:#efe9dd;color:#1c1c1c;border:0;padding:16px 22px;font:600 11px var(--sans);letter-spacing:.2em;text-transform:uppercase;cursor:pointer}#wCam~#wPick{background:none;color:#efe9dd;border:1px solid rgba(255,255,255,.4)}
+#wV{position:absolute;width:2px;height:2px;opacity:0;pointer-events:none}
+#wShot{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);width:68px;height:68px;border-radius:50%;border:3px solid #efe9dd;background:rgba(0,0,0,.2);padding:5px;cursor:pointer}#wShot[hidden]{display:none}#wShot i{display:block;width:100%;height:100%;border-radius:50%;background:#efe9dd}#wShot:active i{background:#d6b67a}
+#wDist{display:inline-flex;gap:6px}#wDist button{padding:7px 11px!important}#wDist button.on{border-color:#d6b67a!important;color:#d6b67a!important}
 #wall footer{padding:12px 18px calc(env(safe-area-inset-bottom,0px) + 14px);border-top:1px solid rgba(255,255,255,.12);display:flex;flex-wrap:wrap;align-items:center;gap:10px 22px;font:13px var(--sans)}.wctl{display:flex;flex-wrap:wrap;align-items:center;gap:8px}.wctl[hidden]{display:none}#wSw button{width:26px;height:26px;border-radius:50%;border:2px solid transparent;padding:0;margin-right:4px;cursor:pointer}#wSw button.on{border-color:#d6b67a}
 #wCm{width:80px;background:none;border:0;border-bottom:1px solid rgba(255,255,255,.4);color:#efe9dd;font:16px var(--serif);padding:3px}#wNote{margin:0;flex:1 1 260px;color:#b9ad97;font:italic 15px var(--serif)}.wbtn{display:flex;gap:8px}#wAsk{border-color:#d6b67a!important;color:#d6b67a!important}
 #lbar{position:sticky;top:57px;z-index:1;background:var(--ivory);padding:14px 0 12px;border-bottom:1px solid var(--ln);display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center}#lq{flex:1 1 240px;background:none;border:0;border-bottom:1px solid var(--ln);color:var(--ink);font:19px var(--serif);padding:6px 2px;outline:none}#lq:focus{border-bottom-color:var(--gold)}
 #lbar select{background:var(--ivory);color:var(--ink);border:1px solid var(--ln);font:12px var(--sans);padding:7px 8px}#lbar .chip{background:none;border:1px solid var(--ln);color:var(--ink);font:11px var(--sans);letter-spacing:.14em;text-transform:uppercase;padding:7px 12px;cursor:pointer}#lbar .chip.on{border-color:var(--gold);color:var(--gold)}
+#lfb{display:none}#lfx{display:contents}
+@media (max-width:760px){#lbar{flex-wrap:wrap;gap:10px}#lq{flex:1 1 0;min-width:0;font-size:17px}
+ #lfb{display:inline-flex;align-items:center;gap:8px;background:none;border:1px solid var(--ln);color:var(--ink);font:11px var(--sans);letter-spacing:.14em;text-transform:uppercase;padding:9px 13px;cursor:pointer}
+ #lfb svg{width:15px;height:12px}#lfb b{font-weight:600;color:var(--gold)}#lfb b:empty{display:none}#lfb.on,#lbar.fo #lfb{border-color:var(--gold)}
+ #lfx{display:none;width:100%;flex-wrap:wrap;gap:10px}#lbar.fo #lfx{display:flex}#lfx select{flex:1 1 calc(50% - 5px);min-width:0}}
 #lcount{width:100%;font:12px var(--sans);color:var(--mute);letter-spacing:.06em}#lcount button{background:none;border:0;color:var(--gold);font:inherit;cursor:pointer;text-decoration:underline;margin-left:8px}#list .card[hidden]{display:none}
 #list .card{position:relative}#list .card .fh{position:absolute;top:8px;right:8px;width:32px;height:32px;border-radius:50%;background:rgba(15,13,12,.55);color:#f3ece0;display:grid;place-items:center;font-size:16px;line-height:1}
 #advF{display:block;margin-top:14px;background:none;border:0;padding:0;color:var(--mute);font:italic 16px var(--serif);text-decoration:underline;cursor:pointer;text-align:left}#advF[hidden]{display:none}
@@ -343,8 +363,8 @@ button.pri:disabled{opacity:.5;cursor:default}button.pri:disabled:hover{backgrou
 <div id="hint">Scroll, the arrow keys or a click on the floor to walk · Drag to look around · Click a work to see its story</div>
 <div id="pad"><button class="u" data-k="f" aria-label="Walk forward">▲</button><button class="l" data-k="tl" aria-label="Turn left">◀</button><button class="d" data-k="b" aria-label="Walk back">▼</button><button class="r" data-k="tr" aria-label="Turn right">▶</button></div>
 <div id="joy" aria-label="Walk: push up or down to walk, left or right to turn"><i class="u">▲</i><i class="d">▼</i><i class="l">◀</i><i class="r">▶</i><div id="knob"></div></div>
-<div id="det"><button id="x" aria-label="Close">×</button><div class="wrap"><div id="imgbox"><img id="im" alt="" draggable="false"><div id="zh">Scroll or pinch to zoom · drag to look closer</div><div id="th"></div></div><div id="txt"><div id="dnav" hidden><button id="dpv" type="button">‹ Previous</button><span id="dpos"></span><button id="dnx" type="button">Next ›</button></div><div class="s" id="ds"></div><h2 id="dt"></h2><div class="m" id="dm"></div><div id="voice" hidden><button id="vBtn" type="button" aria-label="Listen"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></button><div><small>Listen</small><b id="vT">Anjaan Vivek on this painting</b><span id="vBar"><i></i></span></div><audio id="vAud" preload="none"></audio></div><div id="dd"></div><p id="dn"></p><a id="dq" href="#" target="_blank" rel="noopener">Enquire About Artwork</a><a id="wa" href="#" target="_blank" rel="noopener" hidden>WhatsApp</a><section id="adv" hidden aria-label="Speak to an Advisor"><h4>Speak to an Advisor</h4><p id="advP"></p><button type="button" id="advMain"></button><button type="button" id="advPay" hidden></button><div class="alt"><button type="button" data-f="cb">Request a call back</button><button type="button" data-f="pv">Book a private viewing</button><button type="button" data-f="enq">Send an enquiry</button></div><form id="cb" class="af" hidden novalidate><h5>Request a call back</h5><label><span>Your name</span><input id="cbN" autocomplete="name" maxlength="80"></label><label><span>Phone number</span><input id="cbP" type="tel" autocomplete="tel" maxlength="30"></label><label><span>When should we call? <i id="cbTz"></i></span><select id="cbW"><option>As soon as possible</option><option>This evening</option><option>Tomorrow morning</option><option>Tomorrow afternoon</option></select></label><button type="submit">Request call back</button><p class="ar" role="status"></p></form><form id="pv" class="af" hidden novalidate><h5>Book a private viewing</h5><div class="mode"><label><input type="radio" name="pvm" value="visit" checked> At the Art House, Bhopal</label><label><input type="radio" name="pvm" value="video"> By video call</label></div><label><span>Choose a time</span><select id="pvS"></select></label><label><span>Your name</span><input id="pvN" autocomplete="name" maxlength="80"></label><label><span>Phone number</span><input id="pvP" type="tel" autocomplete="tel" maxlength="30"></label><label><span>Email <i id="pvEo">(optional)</i></span><input id="pvE" type="email" autocomplete="email" maxlength="120"></label><button type="submit">Book viewing</button><p class="ar" role="status"></p></form><form id="col" class="af" hidden novalidate><h5>Registered collectors</h5><p class="ci">Register once to view prices across the collection, reserve works, and receive private previews of new paintings.</p><div id="colS1"><label><span>Your name</span><input id="colN" autocomplete="name" maxlength="80"></label><label><span>Email</span><input id="colE" type="email" autocomplete="email" maxlength="120"></label><label><span>Mobile number</span><input id="colM" type="tel" autocomplete="tel" maxlength="30"></label><button type="submit" id="colGo">Send my code</button></div><div id="colS2" hidden><label><span>The 6-digit code we emailed you</span><input id="colC" inputmode="numeric" autocomplete="one-time-code" maxlength="6"></label><button type="submit">Confirm</button> <a href="#" id="colAgain">Send a new code</a></div><p class="ar" role="status"></p></form><button type="button" id="advF" hidden></button><p id="advH"></p></section><form id="enq" hidden novalidate><h4>Enquire about this work</h4><p class="ea" id="enqA"></p><label><span>Your name</span><input id="enqN" autocomplete="name" maxlength="80" required></label><label><span>Email or phone number</span><input id="enqC" autocomplete="email" inputmode="email" maxlength="120" required></label><label><span>Message</span><textarea id="enqM" rows="3" maxlength="2000"></textarea></label><input id="enqW" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true"><button type="submit" id="enqS">Send enquiry</button><p id="enqR" role="status"></p><p class="en">Your details go only to Anjaan’s Art House, to reply to you.</p></form><button id="shr" type="button" hidden>Share</button><button id="fav" class="pb" type="button" hidden aria-pressed="false">♡ Save</button><button id="wallB" class="pb" type="button" hidden>See it on your wall</button><p id="favN" hidden>Saved on this device. Your saved works are always under <b class="nw">Collections</b><b class="nn">the menu ☰</b> → <b>Your favourites</b>. <button type="button" id="favGo">See them now</button></p><div id="trust"></div><div id="cp"><span>Or write to</span><span id="em"></span><button id="cpb" type="button">COPY</button></div></div></div></div>
-<div id="wall" hidden role="dialog" aria-label="See it on your wall"><header><b id="wT"></b><nav class="wtabs"><button type="button" data-m="room" class="on">In a living room</button><button type="button" data-m="photo">On your wall</button></nav><button id="wX" type="button" aria-label="Close">×</button></header><div id="wStage"><canvas id="wC"></canvas><button id="wPick" type="button" hidden>Take or choose a photo of your wall</button></div><footer><div id="wRoom" class="wctl"><span>Wall colour</span><span id="wSw"></span></div><div id="wPhoto" class="wctl" hidden><span>Drag the two gold markers to the ends of something you know, then enter its width:</span><input id="wCm" type="number" min="10" max="2000" value="90" inputmode="numeric"> cm <small>(a door is about 90 cm wide)</small> <button id="wNew" type="button">New photo</button></div><p id="wNote"></p><div class="wbtn"><button id="wSave" type="button">Save image</button><button id="wAsk" type="button">Speak to an advisor</button></div></footer><input id="wFile" type="file" accept="image/*" capture="environment" hidden></div>
+<div id="det"><button id="x" aria-label="Close">×</button><div class="wrap"><div id="imgbox"><img id="im" alt="" draggable="false"><div id="zh">Scroll or pinch to zoom · drag to look closer</div><div id="th"></div><div id="swH">Swipe for the next painting</div></div><div id="txt"><div id="dnav" hidden><button id="dpv" type="button">‹ Previous</button><span id="dpos"></span><button id="dnx" type="button">Next ›</button></div><div class="s" id="ds"></div><h2 id="dt"></h2><div class="m" id="dm"></div><div id="voice" hidden><button id="vBtn" type="button" aria-label="Listen"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></button><div><small>Listen</small><b id="vT">Anjaan Vivek on this painting</b><span id="vBar"><i></i></span></div><audio id="vAud" preload="none"></audio></div><div id="dd"></div><p id="dn"></p><a id="dq" href="#" target="_blank" rel="noopener">Enquire About Artwork</a><a id="wa" href="#" target="_blank" rel="noopener" hidden>WhatsApp</a><section id="adv" hidden aria-label="Speak to an Advisor"><h4>Speak to an Advisor</h4><p id="advP"></p><button type="button" id="advMain"></button><button type="button" id="advPay" hidden></button><div class="alt"><button type="button" data-f="cb">Request a call back</button><button type="button" data-f="pv">Book a private viewing</button><button type="button" data-f="enq">Send an enquiry</button></div><form id="cb" class="af" hidden novalidate><h5>Request a call back</h5><label><span>Your name</span><input id="cbN" autocomplete="name" maxlength="80"></label><label><span>Phone number</span><input id="cbP" type="tel" autocomplete="tel" maxlength="30"></label><label><span>When should we call? <i id="cbTz"></i></span><select id="cbW"><option>As soon as possible</option><option>This evening</option><option>Tomorrow morning</option><option>Tomorrow afternoon</option></select></label><button type="submit">Request call back</button><p class="ar" role="status"></p></form><form id="pv" class="af" hidden novalidate><h5>Book a private viewing</h5><div class="mode"><label><input type="radio" name="pvm" value="visit" checked> At the Art House, Bhopal</label><label><input type="radio" name="pvm" value="video"> By video call</label></div><label><span>Choose a time</span><select id="pvS"></select></label><label><span>Your name</span><input id="pvN" autocomplete="name" maxlength="80"></label><label><span>Phone number</span><input id="pvP" type="tel" autocomplete="tel" maxlength="30"></label><label><span>Email <i id="pvEo">(optional)</i></span><input id="pvE" type="email" autocomplete="email" maxlength="120"></label><button type="submit">Book viewing</button><p class="ar" role="status"></p></form><form id="col" class="af" hidden novalidate><h5>Registered collectors</h5><p class="ci">Register once to view prices across the collection, reserve works, and receive private previews of new paintings.</p><div id="colS1"><label><span>Your name</span><input id="colN" autocomplete="name" maxlength="80"></label><label><span>Email</span><input id="colE" type="email" autocomplete="email" maxlength="120"></label><label><span>Mobile number</span><input id="colM" type="tel" autocomplete="tel" maxlength="30"></label><button type="submit" id="colGo">Send my code</button></div><div id="colS2" hidden><label><span>The 6-digit code we emailed you</span><input id="colC" inputmode="numeric" autocomplete="one-time-code" maxlength="6"></label><button type="submit">Confirm</button> <a href="#" id="colAgain">Send a new code</a></div><p class="ar" role="status"></p></form><button type="button" id="advF" hidden></button><p id="advH"></p></section><form id="enq" hidden novalidate><h4>Enquire about this work</h4><p class="ea" id="enqA"></p><label><span>Your name</span><input id="enqN" autocomplete="name" maxlength="80" required></label><label><span>Email or phone number</span><input id="enqC" autocomplete="email" inputmode="email" maxlength="120" required></label><label><span>Message</span><textarea id="enqM" rows="3" maxlength="2000"></textarea></label><input id="enqW" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true"><button type="submit" id="enqS">Send enquiry</button><p id="enqR" role="status"></p><p class="en">Your details go only to Anjaan’s Art House, to reply to you.</p></form><button id="shr" type="button" hidden>Share</button><button id="fav" class="pb" type="button" hidden aria-pressed="false">♡ Save</button><button id="wallB" class="pb" type="button" hidden>See it on your wall</button><p id="favN" hidden>Saved on this device. Your saved works are always under <b class="nw">Collections</b><b class="nn">the menu ☰</b> → <b>Your favourites</b>. <button type="button" id="favGo">See them now</button></p><div id="trust"></div><div id="cp"><span>Or write to</span><span id="em"></span><button id="cpb" type="button">COPY</button></div></div></div></div>
+<div id="wall" hidden role="dialog" aria-label="See it on your wall"><header><b id="wT"></b><nav class="wtabs"><button type="button" data-m="room" class="on">In a living room</button><button type="button" data-m="photo">On your wall</button></nav><button id="wX" type="button" aria-label="Close">×</button></header><div id="wStage"><canvas id="wC"></canvas><video id="wV" playsinline muted autoplay></video><div id="wStart" hidden><button id="wCam" type="button" hidden>Use the live camera</button><button id="wPick" type="button">Take or choose a photo of your wall</button></div><button id="wShot" type="button" hidden aria-label="Capture"><i></i></button></div><footer><div id="wRoom" class="wctl"><span>Wall colour</span><span id="wSw"></span></div><div id="wLive" class="wctl" hidden><span>Distance from the wall:</span><span id="wDist"><button type="button" data-d="1.5">1.5 m</button><button type="button" data-d="2" class="on">2 m</button><button type="button" data-d="3">3 m</button></span></div><div id="wPhoto" class="wctl" hidden><span>Drag the two gold markers to the ends of something you know, then enter its width:</span><input id="wCm" type="number" min="10" max="2000" value="90" inputmode="numeric"> cm <small>(a door is about 90 cm wide)</small> <button id="wNew" type="button">New photo</button><button id="wRe" type="button" hidden>Live camera</button></div><p id="wNote"></p><div class="wbtn"><button id="wSave" type="button">Save image</button><button id="wAsk" type="button">Speak to an advisor</button></div></footer><input id="wFile" type="file" accept="image/*" capture="environment" hidden></div>
 <div id="apply" class="sheet" hidden role="dialog" aria-label="Exhibit with us"><button class="shx" type="button" aria-label="Close">×</button><div class="in">
 <p class="kick">For artists, anywhere in the world</p><h2>Exhibit at Anjaan’s Art House</h2>
 <p class="lead">Our Exhibition Halls bring artists from India and around the world to collectors everywhere: walked in 3D from any country, with real works sold and delivered. Tell us about yourself and the exhibition you have in mind.</p>
@@ -376,7 +396,7 @@ button.pri:disabled{opacity:.5;cursor:default}button.pri:disabled:hover{backgrou
 <button type="submit" class="go">Check</button></form><div id="vfR" role="status"></div></div></div>
 <div id="buying" class="sheet" hidden role="dialog" aria-label="How buying works"><button class="shx" type="button" aria-label="Close">×</button><div class="in narrow">
 <p class="kick">From anywhere in the world</p><h2>How buying works</h2><ol id="buyL" class="steps"></ol><h3>Delivery</h3><div id="buyD" class="dl"></div><p class="lead" id="buyA"></p></div></div>
-<div id="list" hidden><header><span>ANJAAN’S ART HOUSE</span><button id="walk3d" type="button">Walk the gallery</button></header><main id="lmain"></main></div>
+<div id="list" hidden><header><span>ANJAAN’S ART HOUSE</span><button id="walk3d" type="button">Walk the gallery</button></header><div id="no3d" hidden><p></p><button type="button" hidden>Try the 3D gallery again</button></div><main id="lmain"></main></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/objects/Reflector.js"></script>
 <script>
@@ -515,13 +535,22 @@ const I18N={hi:{w:{
  'Private viewing':'निजी अवलोकन','Secure payment':'सुरक्षित भुगतान','Gallery advisor':'गैलरी सलाहकार','LIVE':'लाइव','Held for you while you decide':'आपके निर्णय तक आपके लिए रोकी गई','20% deposit':'20% अग्रिम',
  'Balance before it ships':'शेष राशि भेजने से पहले','Secured · it is yours':'सुरक्षित · अब यह आपकी है','Anjaan Vivek · Certificate of authenticity':'Anjaan Vivek · प्रामाणिकता प्रमाणपत्र','48 h':'48 घं.',
  'Welcome to':'आपका स्वागत है','Welcome to Anjaan’s Art House':'Anjaan’s Art House में आपका स्वागत है','Shared with you':'आपके साथ साझा की गई',
- 'Collections':'संग्रह','View as list':'सूची में देखें','Sound':'ध्वनि','Sound: on':'ध्वनि: चालू','Sound: off':'ध्वनि: बंद','Light / dark':'उजला / गहरा','Switch to light':'उजले रूप में देखें','Switch to dark':'गहरे रूप में देखें','Menu':'मेनू',
+ 'Collections':'संग्रह','View as list':'सूची में देखें','View the collection':'संग्रह देखें','Try the 3D gallery again':'3D गैलरी फिर से आज़माएँ',
+ 'This device can’t show the 3D gallery, so here is the whole collection as a list.':'यह डिवाइस 3D गैलरी नहीं दिखा सकता, इसलिए पूरा संग्रह यहाँ सूची के रूप में है।',
+ 'The 3D gallery stopped because this phone ran short of memory. Here is the collection as a list.':'3D गैलरी रुक गई क्योंकि इस फ़ोन की मेमोरी कम पड़ गई। संग्रह यहाँ सूची के रूप में है।',
+ 'This phone is finding the 3D gallery heavy.':'यह फ़ोन 3D गैलरी को भारी पा रहा है।','Swipe for the next painting':'अगली पेंटिंग के लिए स्वाइप करें','Pinch or tap to zoom':'ज़ूम के लिए पिंच या टैप करें',
+ 'Use the live camera':'लाइव कैमरा इस्तेमाल करें','Live camera':'लाइव कैमरा','Distance from the wall:':'दीवार से दूरी:','Starting the camera…':'कैमरा शुरू हो रहा है…',
+ 'The camera was not allowed. You can take a photo of your wall instead.':'कैमरे की अनुमति नहीं मिली। आप इसकी जगह अपनी दीवार की फ़ोटो ले सकते हैं।',
+ 'The live camera is not available here. You can take a photo of your wall instead.':'यहाँ लाइव कैमरा उपलब्ध नहीं है। आप इसकी जगह अपनी दीवार की फ़ोटो ले सकते हैं।',
+ 'Point at your wall from about {d} m away. Drag the painting to move it; pinch if it looks too big or too small.':'दीवार से लगभग {d} मीटर दूर से कैमरा दीवार की ओर करें। पेंटिंग खिसकाने के लिए खींचें; बहुत बड़ी या छोटी लगे तो पिंच करें।',
+ 'Size estimated from the camera. For an exact size, drag the gold markers to the ends of something you know and enter its width.':'आकार कैमरे से अनुमानित है। सटीक आकार के लिए सुनहरे निशानों को किसी ज्ञात चीज़ के दोनों सिरों पर खींचें और उसकी चौड़ाई लिखें।',
+ 'Touch and drag anywhere to walk · sideways to turn · Tap a work to see its story':'चलने के लिए कहीं भी छूकर खींचें · मुड़ने के लिए बगल में · कहानी देखने के लिए किसी कृति पर टैप करें','Sound':'ध्वनि','Sound: on':'ध्वनि: चालू','Sound: off':'ध्वनि: बंद','Light / dark':'उजला / गहरा','Switch to light':'उजले रूप में देखें','Switch to dark':'गहरे रूप में देखें','Menu':'मेनू',
  'Jump to a collection':'किसी संग्रह पर जाएँ','Anjaan’s Art House: back to the start':'Anjaan’s Art House: शुरुआत पर लौटें','Gallery':'गैलरी','Walk the gallery':'गैलरी में घूमें',
  'Previous':'पिछली','Next':'अगली','‹ Previous':'‹ पिछली','Next ›':'अगली ›','Previous painting':'पिछली पेंटिंग','Next painting':'अगली पेंटिंग',
  'Walk forward':'आगे चलें','Walk back':'पीछे चलें','Turn left':'बाएँ मुड़ें','Turn right':'दाएँ मुड़ें','Walk: push up or down to walk, left or right to turn':'चलना: ऊपर-नीचे से चलें, बाएँ-दाएँ से मुड़ें',
  'Scroll, the arrow keys or a click on the floor to walk · Drag to look around · Click a work to see its story':'चलने के लिए स्क्रॉल करें, तीर वाली कुंजियाँ दबाएँ या फ़र्श पर क्लिक करें · चारों ओर देखने के लिए खींचें · किसी कृति की कहानी के लिए उस पर क्लिक करें',
  'Swipe up or down to walk, or drag and hold to keep walking · Swipe sideways to look around · Tap a work to see its story':'चलने के लिए ऊपर या नीचे स्वाइप करें, या चलते रहने के लिए खींचकर रोके रखें · चारों ओर देखने के लिए बगल में स्वाइप करें · किसी कृति की कहानी के लिए उसे छुएँ',
- 'Swipe up to walk, hold to keep going · sideways to look around':'चलने के लिए ऊपर स्वाइप करें, चलते रहने के लिए रोके रखें · चारों ओर देखने के लिए बगल में','Scroll or press ↑ to walk · drag to look around':'चलने के लिए स्क्रॉल करें या ↑ दबाएँ · चारों ओर देखने के लिए खींचें','or':'या',
+ 'Swipe up to walk, hold to keep going · sideways to look around':'चलने के लिए ऊपर स्वाइप करें, चलते रहने के लिए रोके रखें · चारों ओर देखने के लिए बगल में','Touch and drag anywhere to walk · sideways to turn':'चलने के लिए कहीं भी छूकर खींचें · मुड़ने के लिए बगल में','Scroll or press ↑ to walk · drag to look around':'चलने के लिए स्क्रॉल करें या ↑ दबाएँ · चारों ओर देखने के लिए खींचें','or':'या',
  'Other visitors see it when they point at you':'दूसरे दर्शक आप पर पॉइंटर रखने पर इसे देखते हैं','Your first name, shown to other visitors (optional)':'आपका पहला नाम, जो दूसरे दर्शकों को दिखेगा (वैकल्पिक)','Your first name (optional)':'आपका पहला नाम (वैकल्पिक)',
  // the menu
  'The Artist':'कलाकार','About the Artist':'कलाकार के बारे में','About the artist':'कलाकार के बारे में','Rooms & Commissions':'कक्ष और कमीशन','Sketches':'रेखाचित्र','Custom Work':'आपके लिए बनी कृति','The Salon':'सैलॉन','The Salon (upstairs)':'सैलॉन (ऊपर)',
@@ -532,7 +561,7 @@ const I18N={hi:{w:{
  'Search by title, series, year, medium…':'शीर्षक, शृंखला, वर्ष या माध्यम से खोजें…','Search the collection':'संग्रह में खोजें','♥ Favourites':'♥ पसंदीदा','Available':'उपलब्ध','All series':'सभी शृंखलाएँ',
  'Any size':'कोई भी आकार','Small (up to 60 cm)':'छोटी (60 सेमी तक)','Medium (60–120 cm)':'मध्यम (60–120 सेमी)','Large (over 120 cm)':'बड़ी (120 सेमी से अधिक)','Any shape':'कोई भी आकृति','Portrait':'खड़ी','Landscape':'आड़ी','Square':'चौकोर',
  'Any colour':'कोई भी रंग','Reds & oranges':'लाल और नारंगी','Yellows & golds':'पीले और सुनहरे','Greens':'हरे','Blues':'नीले','Purples & pinks':'बैंगनी और गुलाबी','Earth tones':'मिट्टी के रंग','Dark':'गहरे','Light':'हल्के',
- 'Any price':'कोई भी मूल्य','On request':'अनुरोध पर','Clear':'हटाएँ','No works match. Try fewer filters.':'कोई कृति मेल नहीं खाती। कम फ़िल्टर आज़माएँ।','Your favourites':'आपकी पसंदीदा',
+ 'Any price':'कोई भी मूल्य','Filters':'फ़िल्टर','On request':'अनुरोध पर','Clear':'हटाएँ','No works match. Try fewer filters.':'कोई कृति मेल नहीं खाती। कम फ़िल्टर आज़माएँ।','Your favourites':'आपकी पसंदीदा',
  // a painting's panel
  'Price on request':'मूल्य अनुरोध पर','Sold':'बिक चुकी','Reserved':'आरक्षित','Share':'साझा करें','♡ Save':'♡ सहेजें','♥ Saved':'♥ सहेजी गई','See it on your wall':'अपनी दीवार पर देखें','See them now':'अभी देखें','the menu ☰':'मेनू ☰',
  'Saved on this device. Your saved works are always under':'इस डिवाइस पर सहेजी गई। आपकी सहेजी कृतियाँ हमेशा यहाँ मिलती हैं:','Scroll or pinch to zoom · drag to look closer':'ज़ूम के लिए स्क्रॉल या पिंच करें · पास से देखने के लिए खींचें',
@@ -638,6 +667,10 @@ function langSet(l,save){if(!LANGS[l])return;LANG=l;if(save)try{localStorage.set
 langSet(LANG);$('lng').onclick=$('lngI').onclick=()=>langSet(LANG==='en'?'hi':'en',true);
 const opt=(u,w)=>u.replace('/upload/','/upload/w_'+w+',q_auto,f_auto/'); // f_auto: WebP/AVIF where the browser takes it (same picture, smaller file)
 const QS=new URLSearchParams(location.search),COARSE=matchMedia('(pointer:coarse)').matches;
+// the connection, where the browser tells (Chrome and Android do; iPhones don't): with Data Saver on, or on a slow (2G/3G) connection,
+// the paintings come a little smaller so they still arrive quickly; otherwise as sharp as usual
+const NET=(()=>{const c=navigator.connection||{};return {slow:!!c.saveData||/2g|3g/.test(c.effectiveType||''),save:!!c.saveData}})(),
+ IMG_BIG=NET.slow?1200:2000,IMG_SHARP=NET.slow?700:1100; // the open panel's picture; a painting on the wall seen up close
 const LIVE=(()=>{const q=QS.get('live');if(q==='off')return '';if(q)return q;if(LIVE_URL)return LIVE_URL;
  return /^(localhost|127\.0\.0\.1)$/.test(location.hostname)?'http://'+location.hostname+':2567':''})();
 // a Golden Frames work only appears once it has a photo
@@ -1006,7 +1039,25 @@ const cam=new THREE.PerspectiveCamera(64,innerWidth/innerHeight,.1,90);cam.rotat
 // layer NR: small details you see, but the polished floor doesn't mirror (labels, light heads, trims...). The floor's reflection
 // camera only draws layer 0, so it skips them: about half the reflection's work, with no visible difference in a soft reflection.
 const NR=1,noRefl=o=>{if(o)o.traverse(q=>q.layers.set(NR));return o};cam.layers.enable(NR);
-const ren=new THREE.WebGLRenderer({antialias:true,powerPreference:'high-performance'});
+// no 3D on this device (WebGL missing or switched off, or refused): a stand-in renderer keeps the rest of the page working, and the
+// collection opens as the list instead of the walk (see Enter). If a phone later runs out of graphics memory, the same happens (see lost3D).
+let NO3D=false;
+const ren=(()=>{try{const r=new THREE.WebGLRenderer({antialias:true,powerPreference:'high-performance'});if(!r.getContext())throw 0;return r}
+ catch(e){NO3D=true;const f=()=>{};return {domElement:document.createElement('canvas'),shadowMap:{},capabilities:{getMaxAnisotropy:()=>1},info:{render:{}},
+  setPixelRatio:f,setSize:f,render:f,compile:f,getContext:()=>null,setRenderTarget:f,getRenderTarget:()=>null,outputEncoding:0,toneMapping:0,toneMappingExposure:1}}})();
+// how capable this phone is (a computer is always 2). 2: it starts with everything on, the floor reflection too; 1: it starts a step lower and
+// climbs back after a few smooth seconds; 0 (an older phone, little memory, or Data Saver): lower still. Either way the automatic quality
+// (see Q) then follows how it really runs, easing off if it lags. ?tier=0|1|2 tries one.
+const TIER=(()=>{const q=QS.get('tier');if(/^[012]$/.test(q||''))return +q;if(!COARSE)return 2;if(NO3D||NET.save)return 0;
+ const n=navigator,mem=n.deviceMemory||0,cores=n.hardwareConcurrency||0;let gpu='';
+ try{const gl=ren.getContext(),x=gl.getExtension('WEBGL_debug_renderer_info');gpu=String(x?gl.getParameter(x.UNMASKED_RENDERER_WEBGL):gl.getParameter(gl.RENDERER))}catch(e){}
+ if(/Apple/i.test(gpu))return Math.min(screen.width,screen.height)>=390?2:1; // an iPhone: the 12 and later (and every Plus / Pro Max) are 390 points wide or more
+ if(mem&&mem<=2||cores&&cores<=4)return 0;
+ const ad=gpu.match(/Adreno\D*(\d{3})/i),ma=gpu.match(/Mali-G(\d+)/i);let t=1;
+ if(ad)t=+ad[1]>=640?2:+ad[1]>=610?1:0; // Snapdragon: Adreno 640 (2019) and later
+ else if(ma)t=+ma[1]>=710||/G7[6-8]\b/.test(gpu)?2:+ma[1]>=52?1:0; // Exynos, Dimensity, Tensor: Mali-G76 to G78, G710 and later
+ else if(/Xclipse|Immortalis/i.test(gpu))t=2;else if(/Mali-T|Mali-4|PowerVR|SGX/i.test(gpu))t=0;
+ return t===2&&mem&&mem<4?1:t})();
 let PR=Math.min(devicePixelRatio,COARSE?1.5:2);ren.setPixelRatio(PR);ren.setSize(innerWidth,innerHeight);
 ren.outputEncoding=THREE.sRGBEncoding;ren.toneMapping=THREE.ACESFilmicToneMapping;
 ren.shadowMap.enabled=true;ren.shadowMap.type=THREE.PCFSoftShadowMap;ren.shadowMap.autoUpdate=false;ren.shadowMap.needsUpdate=true; // shadows are redrawn only when needed (see tick), not every frame: the gallery hardly moves
@@ -1224,9 +1275,9 @@ if(hasSk){const skG=new THREE.Group();skG.position.set(SF.ox,0,SF.oz);skG.rotati
   if(s.img)new THREE.TextureLoader().setCrossOrigin('anonymous').load(opt(s.img,800),t=>{t.encoding=THREE.sRGBEncoding;t.anisotropy=AN;s.m.map=t;s.m.needsUpdate=true;
    const asp=t.image.width/t.image.height;if(asp>IW/IH)pic.scale.y=IW/asp/IH;else pic.scale.x=IH*asp/IW},undefined,()=>{})}}} // fit inside the mount
  const tm=at(M(new THREE.PlaneGeometry(4.4,1),new THREE.MeshBasicMaterial({map:skTitleT,transparent:true,depthWrite:false})),0,4.15,SKCZ+SKAP-.015);tm.rotation.y=Math.PI}
-// polished floor: real planar reflection under a translucent stone layer (auto-disabled on slow machines)
+// polished floor: real planar reflection under a translucent stone layer (phones too, except older ones; eased off automatically when slow, see Q)
 let refl=null;
-if(THREE.Reflector&&!COARSE&&QS.get('q')!=='low'){const k=Math.min(PR,1.5)*.7;
+if(THREE.Reflector&&!NO3D&&TIER>0&&QS.get('q')!=='low'){const k=Math.min(PR,1.5)*(COARSE?.6:.7);
  refl=new THREE.Reflector(floorGeo(),{color:0x909090,textureWidth:Math.round(innerWidth*k),textureHeight:Math.round(innerHeight*k),clipBias:.003});
  refl.rotation.x=-Math.PI/2;refl.position.y=-.005;scene.add(refl)}else{floorM.opacity=1;floorM.transparent=false}
 // ceiling track and light strip
@@ -1994,7 +2045,7 @@ function setArt(a,tx){tx.encoding=THREE.sRGBEncoding;tx.anisotropy=AN;const old=
  // match the photo's shape by adjusting the height only, so the width (and the even spacing) stays as laid out
  const asp=tx.image.width/tx.image.height;if(Math.abs(asp*a.h/a.w-1)>.02){a.h=a.w/asp;a.cy=a.fcl?Math.max(a.fcl,a.h/2+.6):Math.max(1.75,a.h/2+.9);a.pg.position.y=a.cy+(a.fy||0);build(a,a.w)}}
 function loadImg(a){if(a.req||!a.img.length)return;a.req=1;
- new THREE.TextureLoader().setCrossOrigin('anonymous').load(opt(a.img[0],1100),tx=>{a.full=true;setArt(a,tx)},undefined,()=>{})}
+ new THREE.TextureLoader().setCrossOrigin('anonymous').load(opt(a.img[0],TIER?IMG_SHARP:Math.min(IMG_SHARP,800)),tx=>{a.full=true;setArt(a,tx)},undefined,()=>{})}
 // far away again (past 45 m): back to the small preview, so a long visit on a phone never holds every sharp picture at once
 function unloadImg(a){a.full=false;a.req=0;new THREE.TextureLoader().setCrossOrigin('anonymous').load(opt(a.img[0],220),tx=>{if(a.full)tx.dispose();else setArt(a,tx)},undefined,()=>{})}
 
@@ -2088,7 +2139,7 @@ function drawEnd(){const T=TH.light,c=endTxt.c,g=c.getContext('2d'),cx=c.width/2
 
 // ---- artwork detail ----
 let zoom=false;
-function setImg(u,a){if(typeof zReset==='function')zReset();$('det').classList.toggle('ph',!!u&&(u===ADVISOR.photo||u===ADVISOR.mgr));$('im').style.objectPosition=u===ADVISOR.mgr?'50% 22%':'';const im=$('im');im.onerror=()=>{im.onerror=null;im.src=a.ph.toDataURL('image/jpeg',.9)};im.src=u?opt(u,2000):a.ph.toDataURL('image/jpeg',.9)}
+function setImg(u,a){if(typeof zReset==='function')zReset();$('det').classList.toggle('ph',!!u&&(u===ADVISOR.photo||u===ADVISOR.mgr));$('im').style.objectPosition=u===ADVISOR.mgr?'50% 22%':'';const im=$('im');im.onerror=()=>{im.onerror=null;im.src=a.ph.toDataURL('image/jpeg',.9)};im.src=u?opt(u,IMG_BIG):a.ph.toDataURL('image/jpeg',.9)}
 // a story arrives as HTML: keep only simple text formatting (no scripts, styles, links, images or attributes)
 const KEEP={P:'P',BR:'BR',EM:'EM',I:'I',STRONG:'STRONG',B:'B',H1:'H3',H2:'H3',H3:'H3',H4:'H4',H5:'H4',H6:'H4',UL:'UL',OL:'OL',LI:'LI',BLOCKQUOTE:'BLOCKQUOTE',DIV:'P',SPAN:'SPAN'};
 function safeHTML(html,into){const copy=(n,to)=>{for(const c of n.childNodes){if(c.nodeType===3)to.appendChild(document.createTextNode(c.textContent));
@@ -2101,7 +2152,7 @@ fetch(CATALOGUE_URL).then(r=>r.ok?r.json():null).then(j=>{if(!j)return;const lis
   a=ART.find(a=>imgs.some(u=>a.img.some(v=>imgKey(v)===imgKey(u))))||ART.find(a=>normT(a.t)===normT(p.title||p.t||p.name));
   if(a&&(p.story||p.description))a.story=p.story||p.description;
   if(a&&p.price!=null&&p.price!=='')a.price=typeof p.price==='number'?'₹'+p.price.toLocaleString('en-IN'):String(p.price)}}).catch(()=>{}); // no catalogue (or opened without a server): keep the blurbs
-function openDet(){coachHide();SCR.d=0;zoom=false;zReset();$('det').scrollTop=0;$('det').style.display='block';open=true;Object.keys(K).forEach(k=>K[k]=0)}
+function openDet(){const was=open;coachHide();SCR.d=0;zoom=false;zReset();$('det').scrollTop=0;$('det').style.display='block';open=true;Object.keys(K).forEach(k=>K[k]=0);if(!was)swipeHint()}
 // the panel's contact buttons (email, and WhatsApp once a number is set), buying details, and a closing note
 // the enquiry form: where it sends (see ENQUIRY_URL), and what the open panel is about
 const ENQ=QS.get('enq')||ENQUIRY_URL||(LIVE_URL?LIVE_URL.replace(/\/$/,'')+'/enquiry':/^(localhost|127\.0\.0\.1)$/.test(location.hostname)?'http://'+location.hostname+':2567/enquiry':'');
@@ -2145,11 +2196,11 @@ const WV={a:null,img:null,mode:'room',wall:WALLS[0][0],photo:null,ppc:null,m:[{x
 const realCm=a=>[a.wi*2.54,a.hi*2.54*(a.h&&a.w?(a.h/a.w)/(a.hi/a.wi):1)]; // its true size (its height follows the photo's shape)
 function wallOpen(){const a=ART[navCur];if(!a||!a.img.length)return;WV.a=a;WV.img=null;$('wall').hidden=false;$('wT').textContent=a.t+' · '+sizeTxt(a);stat(a.slug,'wall');
  const im=new Image();im.crossOrigin='anonymous';im.onload=()=>{WV.img=im;wallDraw()};im.src=opt(a.img[0],1600);wallMode(WV.mode)}
-function wallMode(m){WV.mode=m;document.querySelectorAll('.wtabs button').forEach(b=>b.classList.toggle('on',b.dataset.m===m));$('wRoom').hidden=m!=='room';$('wPhoto').hidden=m!=='photo'||!WV.photo;$('wPick').hidden=m!=='photo'||!!WV.photo;wallDraw()}
+function wallMode(m){WV.mode=m;document.querySelectorAll('.wtabs button').forEach(b=>b.classList.toggle('on',b.dataset.m===m));$('wRoom').hidden=m!=='room';if(m!=='photo'&&WV.live)camStop();$('wPhoto').hidden=m!=='photo'||!WV.photo||!!WV.live;$('wStart').hidden=m!=='photo'||!!WV.photo||!!WV.live;$('wCam').hidden=$('wRe').hidden=!CAM_OK;wallDraw()}
 function wallDraw(){wallDraw0();wallFit()}
 // the picture fills the space between the bars, whole, never cropped
 function wallFit(){const C=$('wC'),st=$('wStage').getBoundingClientRect(),k=Math.min((st.width-16)/C.width,(st.height-16)/C.height);C.style.width=Math.round(C.width*k)+'px';C.style.height=Math.round(C.height*k)+'px'}
-function wallDraw0(){const C=$('wC'),g=C.getContext('2d'),a=WV.a,st=$('wStage').getBoundingClientRect();if(!a)return;
+function wallDraw0(){const C=$('wC'),g=C.getContext('2d'),a=WV.a,st=$('wStage').getBoundingClientRect();if(!a||WV.live)return; // (the live camera draws itself, see camLoop)
  if(WV.mode==='photo'&&WV.photo){const ph=WV.photo,k=Math.min(1,2000/Math.max(ph.width,ph.height));C.width=ph.width*k;C.height=ph.height*k;g.drawImage(ph,0,0,C.width,C.height);
   const [m1,m2]=WV.m.map(p=>({x:p.x*C.width,y:p.y*C.height})),cm=Math.max(10,+$('wCm').value||90),ppc=Math.hypot(m2.x-m1.x,m2.y-m1.y)/cm;WV.ppc=ppc;
   const [w,h]=realCm(a);wallPaint(g,WV.pos.x*C.width,WV.pos.y*C.height,w*ppc,h*ppc,ppc);
@@ -2179,8 +2230,38 @@ function wallPaint(g,cx,cy,w,h,ppc){const f=Math.max(2,1.6*ppc);g.save();g.shado
 (()=>{const sw=$('wSw');WALLS.forEach(([c,nm],i)=>{const b=document.createElement('button');b.type='button';b.style.background=c;b.title=nm;b.setAttribute('aria-label',nm);if(!i)b.classList.add('on');
   b.onclick=()=>{WV.wall=c;sw.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));wallDraw()};sw.append(b)})})();
 document.querySelectorAll('.wtabs button').forEach(b=>b.onclick=()=>wallMode(b.dataset.m));
-$('wallB').onclick=wallOpen;$('wX').onclick=()=>{$('wall').hidden=true};addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('wall').hidden){$('wall').hidden=true;e.stopPropagation()}},true);
+$('wallB').onclick=wallOpen;$('wX').onclick=()=>{camStop();$('wall').hidden=true};addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('wall').hidden){camStop();$('wall').hidden=true;e.stopPropagation()}},true);
 $('wPick').onclick=$('wNew').onclick=()=>$('wFile').click();
+// ---- the live camera (phones): the painting over what the camera sees, at about its real size, worked out from how far from the wall you say
+// you stand and a phone camera's usual field of view. Drag to move it; pinch if it looks too big or small (that changes the distance).
+// Capture keeps the picture with the same scale, and the gold markers can then make the size exact. Where the browser gives no camera
+// (inside some apps), or it is refused, taking a photo works as before.
+const CAM={s:null,D:2,raf:0,pinch:null},CAM_OK=COARSE&&!!(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia)&&isSecureContext;
+const camPPC=(W,H)=>Math.max(W,H)/(1.33*CAM.D*100); // pixels per cm: a phone's main camera takes in about 1.33 × the distance along its long side
+function camStop(){cancelAnimationFrame(CAM.raf);if(CAM.s)CAM.s.getTracks().forEach(t=>t.stop());CAM.s=null;const was=WV.live;WV.live=false;$('wShot').hidden=$('wLive').hidden=true;if(was&&!$('wall').hidden)wallMode(WV.mode)}
+async function camStart(){const v=$('wV');WV.photo=null;$('wStart').hidden=$('wPhoto').hidden=true;$('wNote').textContent=T('Starting the camera…');
+ try{CAM.s=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'},width:{ideal:1920},height:{ideal:1080}},audio:false});
+  v.srcObject=CAM.s;await v.play();WV.live=true;WV.pos={x:.5,y:.42};$('wShot').hidden=$('wLive').hidden=false;camDist(CAM.D);camLoop()}
+ catch(e){if(CAM.s)CAM.s.getTracks().forEach(t=>t.stop());CAM.s=null;WV.live=false;wallMode('photo');
+  $('wNote').textContent=T(e&&e.name==='NotAllowedError'?'The camera was not allowed. You can take a photo of your wall instead.':'The live camera is not available here. You can take a photo of your wall instead.')}}
+function camLoop(){if(!WV.live)return;CAM.raf=requestAnimationFrame(camLoop);const v=$('wV'),C=$('wC');if(!v.videoWidth||!WV.a)return;
+ if(C.width!==v.videoWidth||C.height!==v.videoHeight){C.width=v.videoWidth;C.height=v.videoHeight;wallFit()}
+ const g=C.getContext('2d'),ppc=camPPC(C.width,C.height),[w,h]=realCm(WV.a);g.drawImage(v,0,0,C.width,C.height);wallPaint(g,WV.pos.x*C.width,WV.pos.y*C.height,w*ppc,h*ppc,ppc)}
+function camDist(d){CAM.D=Math.max(.6,Math.min(6,d));document.querySelectorAll('#wDist button').forEach(b=>b.classList.toggle('on',Math.abs(+b.dataset.d-CAM.D)<.13));
+ $('wNote').textContent=T('Point at your wall from about {d} m away. Drag the painting to move it; pinch if it looks too big or too small.').replace('{d}',CAM.D.toFixed(1).replace(/\.0$/,''))}
+function camShot(){const v=$('wV');if(!WV.live||!v.videoWidth)return;const c=document.createElement('canvas');c.width=v.videoWidth;c.height=v.videoHeight;c.getContext('2d').drawImage(v,0,0);
+ const ppc=camPPC(c.width,c.height);let cm=100;while(cm>12&&ppc*cm/c.width>.8)cm/=2;const half=ppc*cm/c.width/2; // markers a known length apart at the same scale
+ camStop();WV.photo=c;WV.m=[{x:.5-half,y:.9},{x:.5+half,y:.9}];$('wCm').value=Math.round(cm);wallMode('photo');
+ $('wNote').textContent=T('Size estimated from the camera. For an exact size, drag the gold markers to the ends of something you know and enter its width.')}
+$('wCam').onclick=$('wRe').onclick=camStart;$('wShot').onclick=camShot;document.querySelectorAll('#wDist button').forEach(b=>b.onclick=()=>camDist(+b.dataset.d));
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&WV.live)camStop()}); // (the camera never stays on in the background)
+(()=>{const C=$('wC'),P=new Map();let drag=null; // the live view: one finger moves the painting, two pinch its size
+ C.addEventListener('pointerdown',e=>{if(!WV.live)return;P.set(e.pointerId,{x:e.clientX,y:e.clientY});C.setPointerCapture(e.pointerId);
+  if(P.size===2){const [a,b]=[...P.values()];CAM.pinch={d:Math.hypot(a.x-b.x,a.y-b.y),D:CAM.D};drag=null}else{const r=C.getBoundingClientRect();drag={x:e.clientX,y:e.clientY,px:WV.pos.x,py:WV.pos.y,w:r.width,h:r.height}}});
+ C.addEventListener('pointermove',e=>{if(!WV.live||!P.has(e.pointerId))return;P.set(e.pointerId,{x:e.clientX,y:e.clientY});
+  if(P.size===2&&CAM.pinch){const [a,b]=[...P.values()];camDist(CAM.pinch.D*CAM.pinch.d/Math.max(20,Math.hypot(a.x-b.x,a.y-b.y)))}
+  else if(drag)WV.pos={x:Math.max(.05,Math.min(.95,drag.px+(e.clientX-drag.x)/drag.w)),y:Math.max(.05,Math.min(.95,drag.py+(e.clientY-drag.y)/drag.h))}});
+ const up=e=>{P.delete(e.pointerId);if(P.size<2)CAM.pinch=null;if(!P.size)drag=null};C.addEventListener('pointerup',up);C.addEventListener('pointercancel',up)})();
 $('wFile').onchange=()=>{const f=$('wFile').files[0];if(!f)return;const im=new Image();im.onload=()=>{WV.photo=im;WV.pos={x:.5,y:.42};WV.m=[{x:.35,y:.78},{x:.65,y:.78}];wallMode('photo');URL.revokeObjectURL(im.src)};im.src=URL.createObjectURL(f);$('wFile').value=''};
 $('wCm').oninput=wallDraw;addEventListener('resize',()=>{if(!$('wall').hidden)wallDraw()});
 // dragging on the photo: a marker, or the painting
@@ -2189,7 +2270,9 @@ $('wCm').oninput=wallDraw;addEventListener('resize',()=>{if(!$('wall').hidden)wa
   const R=WV.rect,inP=R&&p.x*C.width>R.x&&p.x*C.width<R.x+R.w&&p.y*C.height>R.y&&p.y*C.height<R.y+R.h;WV.drag=near>=0?{m:near}:inP?{p:true,dx:p.x-WV.pos.x,dy:p.y-WV.pos.y}:null;if(WV.drag)C.setPointerCapture(e.pointerId)});
  C.addEventListener('pointermove',e=>{if(!WV.drag)return;const p=at(e);if(WV.drag.m!=null)WV.m[WV.drag.m]={x:Math.max(0,Math.min(1,p.x)),y:Math.max(0,Math.min(1,p.y))};else{WV.pos={x:p.x-WV.drag.dx,y:p.y-WV.drag.dy}}wallDraw()});
  const up=()=>{WV.drag=null};C.addEventListener('pointerup',up);C.addEventListener('pointercancel',up)})();
-$('wSave').onclick=()=>{try{const l=document.createElement('a');l.download=(WV.a?WV.a.slug:'painting')+'-on-the-wall.jpg';l.href=$('wC').toDataURL('image/jpeg',.92);l.click()}catch(e){$('wNote').textContent='This picture could not be saved on this device.'}};
+$('wSave').onclick=async()=>{const C=$('wC'),name=(WV.a?WV.a.slug:'painting')+'-on-the-wall.jpg';
+ if(COARSE&&navigator.canShare)try{const b=await new Promise(r=>C.toBlob(r,'image/jpeg',.92)),f=new File([b],name,{type:'image/jpeg'});if(navigator.canShare({files:[f]})){await navigator.share({files:[f],title:WV.a?WV.a.t:''});return}}catch(e){if(e&&e.name==='AbortError')return} // (on a phone: the share sheet, to save it or send it)
+ try{const l=document.createElement('a');l.download=name;l.href=C.toDataURL('image/jpeg',.92);l.click()}catch(e){$('wNote').textContent='This picture could not be saved on this device.'}};
 $('wAsk').onclick=()=>{$('wall').hidden=true;if(typeof advOpen==='function'&&!$('adv').hidden)advOpen('cb')};
 // ---- favourites: a heart on each painting; the list is kept on this device (and shared with the advisor when you ask for one) ----
 const FAV=new Set((()=>{try{return JSON.parse(localStorage.getItem('ahFav')||'[]')}catch(e){return []}})());
@@ -2540,33 +2623,39 @@ const pick=(x,y,occ)=>{ray.setFromCamera({x:x/innerWidth*2-1,y:-y/innerHeight*2+
 // (a faded figure lets the click through to the work behind it)
 const peerHits=[],peerAt=()=>{const h=ray.intersectObjects(peerHits.filter(m=>m.userData.p.a>.5&&!m.userData.p.block))[0];return h&&h.distance<pickD?h.object.userData.p:null};
 let tipT=0;const tipAt=(s,x,y,ms)=>{clearTimeout(tipT);tip.textContent=s;tip.style.left=Math.min(x+14,innerWidth-160)+'px';tip.style.top=y+14+'px';tip.style.display='block';if(ms)tipT=setTimeout(()=>tip.style.display='none',ms)};
-// ---- walking by scrolling: on a phone, swipe up to glide forward and down to glide back, like scrolling a page (it carries on
-// a little and eases to a stop when you let go, and swiping sideways looks around. On a laptop the mouse wheel or a trackpad does the same.
-// SCR.d: the distance still to glide (metres), taken up smoothly frame by frame; SCR.v: how fast the finger was moving
-const SCR={d:0,v:0,t:0,yv:0},SWIPE_M=()=>4.5/innerHeight; // a swipe the full height of the screen walks about 4.5 m
+// ---- walking by scrolling, on a laptop: the mouse wheel or a trackpad glides forward and back, like scrolling a page.
+// (On a phone, touching and dragging works as a thumb stick instead: see the pointer handlers below.)
+// SCR.d: the distance still to glide (metres), taken up smoothly frame by frame
+const SCR={d:0};
+const TJ=document.createElement('div');TJ.id='tj';TJ.innerHTML='<i></i>';document.body.append(TJ);
+const TJ_R=()=>Math.max(56,Math.min(84,innerWidth*.19)); // how far the thumb goes for full speed (px)
+const tjOn=(x,y)=>{TJ.style.left=x+'px';TJ.style.top=y+'px';TJ.firstChild.style.transform='';TJ.classList.add('on')};
+const tjKnob=(x,y)=>{TJ.firstChild.style.transform='translate('+x+'px,'+y+'px)'};
+const tjOff=()=>TJ.classList.remove('on');
 const scrollBy=m=>{if(open||listOpen||glide&&glide.lock)return;coachDone();if(glide)glide=null;stopAt=-1;SCR.d=Math.max(-5,Math.min(5,SCR.d+m))};
 dom.addEventListener('wheel',e=>{e.preventDefault();const dy=e.deltaMode===1?e.deltaY*16:e.deltaMode===2?e.deltaY*innerHeight:e.deltaY;scrollBy(-dy*.006)},{passive:false});
-dom.addEventListener('pointerdown',e=>{dr={x:e.clientX,y:e.clientY,sx:e.clientX,sy:e.clientY,touch:e.pointerType!=='mouse',mode:null};SCR.v=SCR.yv=0;SCR.t=performance.now();if(e.pointerType!=='mouse')SCR.d=0;dom.style.cursor='grabbing';tip.style.display='none'});
+dom.addEventListener('pointerdown',e=>{if(dr&&dr.touch&&e.pointerType!=='mouse')return; // a second finger: the first one keeps the controls
+ dr={id:e.pointerId,x:e.clientX,y:e.clientY,sx:e.clientX,sy:e.clientY,touch:e.pointerType!=='mouse',mode:null};if(e.pointerType!=='mouse')SCR.d=0;dom.style.cursor='grabbing';tip.style.display='none'});
 dom.addEventListener('pointermove',e=>{
- if(dr&&dr.touch){const dx=e.clientX-dr.x,dy=e.clientY-dr.y,now=performance.now(),st=Math.max(.008,(now-SCR.t)/1000);SCR.t=now;
-  if(!dr.mode&&Math.hypot(e.clientX-dr.sx,e.clientY-dr.sy)>8)dr.mode=Math.abs(e.clientY-dr.sy)>Math.abs(e.clientX-dr.sx)?'walk':'look';
-  if(dr.mode==='walk'){const m=-dy*SWIPE_M();scrollBy(m);SCR.v=SCR.v*.7+m/st*.3}
-  else if(dr.mode==='look'){const a=dx*.0042;tyaw-=a;SCR.yv=SCR.yv*.7+a/st*.3}
+ // phone: touch anywhere and drag, and hold: a thumb stick wherever the thumb lands. Up walks forward, down walks back, sideways
+ // turns (a diagonal does both); the further from where it touched, the faster. A ring under the thumb shows it. A tap still opens a work.
+ if(dr&&dr.touch){if(e.pointerId!==dr.id)return;const ox=e.clientX-dr.sx,oy=e.clientY-dr.sy;
+  if(!dr.mode&&Math.hypot(ox,oy)>10&&!open&&!listOpen){dr.mode='joy';coachDone();if(glide&&!glide.lock)glide=null;stopAt=-1;SCR.d=0;tjOn(dr.sx,dr.sy)}
+  if(dr.mode==='joy'){const R=TJ_R(),d=Math.hypot(ox,oy),k=d>R?R/d:1;tjKnob(ox*k,oy*k);J.t=true;J.x=joyAxis(ox*k/R)*.8;J.y=joyAxis(oy*k/R)}
   dr.x=e.clientX;dr.y=e.clientY;return}
  if(dr){tyaw-=(e.clientX-dr.x)*.0045;tpitch=Math.max(-.5,Math.min(.5,tpitch-(e.clientY-dr.y)*.0045));dr.x=e.clientX;dr.y=e.clientY;return}
  if(e.pointerType!=='mouse')return;const i=pick(e.clientX,e.clientY),pp=peerAt();
  if(pp){hov=-2;dom.style.cursor='default';tipAt(pp.name||'Visitor',e.clientX,e.clientY);return} // a visitor's name shows while you point at them
  if(i!==hov){hov=i;dom.style.cursor=i>=0?'pointer':'grab'}
  if(i>=0){tip.textContent=i===MID?(ADVISOR.name||'Your gallery advisor')+' · ask anything':i===SID?(AUCTION?'Forthcoming auction':'Private viewing'):i===AID?'About the Artist':i===CID?CUSTOM.title:i===BID?'Pictorial Biography':i>=SKID?SKETCHES[i-SKID].t:ART[i].t;tip.style.left=e.clientX+14+'px';tip.style.top=e.clientY+14+'px';tip.style.display='block'}else tip.style.display='none'});
-dom.addEventListener('pointerup',e=>{dom.style.cursor='grab';
- // let go while moving: it carries on a little and eases to a stop
- if(dr&&dr.mode){const still=performance.now()-SCR.t>90;
-  if(dr.mode==='walk'&&!still)scrollBy(Math.max(-3,Math.min(3,SCR.v*.32)));if(dr.mode==='look'&&!still)tyaw-=Math.max(-.6,Math.min(.6,SCR.yv*.12))}
-if(dr&&Math.hypot(e.clientX-dr.sx,e.clientY-dr.sy)<6){const i=pick(e.clientX,e.clientY,true),pp=peerAt();
+const tjEnd=()=>{if(J.t){J.t=false;J.x=J.y=0}tjOff()};
+dom.addEventListener('pointercancel',e=>{if(dr&&e.pointerId===dr.id){dr=null;tjEnd()}});
+dom.addEventListener('pointerup',e=>{if(dr&&dr.touch&&e.pointerId!==dr.id)return;dom.style.cursor='grab';if(dr&&dr.mode==='joy')tjEnd();
+if(dr&&dr.mode!=='joy'&&Math.hypot(e.clientX-dr.sx,e.clientY-dr.sy)<6){const i=pick(e.clientX,e.clientY,true),pp=peerAt();
  if(pp)tipAt(pp.name||'Visitor',e.clientX,e.clientY,2200);else if(i>=0)goSee(i);else{const q=floorAt(e.clientX,e.clientY);if(q)walkTo(q)}}dr=null}); // a tap on a visitor shows their name for a moment
 // phone: a thumb stick. Push up/down to walk, left/right to turn (diagonal does both); the further you push, the faster.
 // The rest of the screen still drags to look around, and a tap on a work still opens it.
-const J={x:0,y:0,id:null},joy=$('joy'),knob=$('knob');
+const J={x:0,y:0,id:null,t:false},joy=$('joy'),knob=$('knob');
 const joyEnd=()=>{J.id=null;J.x=J.y=0;joy.classList.remove('on');knob.style.transform=''};
 const joyAxis=v=>{const a=Math.abs(v);return a<.15?0:Math.sign(v)*Math.pow((a-.15)/.85,1.4)}; // dead zone so a straight push doesn't drift, gentle near the centre
 const joyMove=e=>{const r=joy.getBoundingClientRect(),R=r.width*.32;let dx=e.clientX-(r.left+r.width/2),dy=e.clientY-(r.top+r.height/2);const d=Math.hypot(dx,dy);if(d>R){dx*=R/d;dy*=R/d}
@@ -2800,15 +2889,35 @@ $('shr').onclick=()=>{const a=ART[navCur];if(!a)return;const url=shareUrl(a),don
 // ---- 5. previous / next in the story panel (also ← →, and Esc to close); the gallery moves along behind it ----
 let navCur=-1;
 function navSet(i){navCur=i<ART.length||i>=SKID?i:-1;{const a=i>=0&&i<ART.length?ART[i]:null;$('fav').hidden=!a||!!a.demo;$('wallB').hidden=!a||!a.img.length;if(a){favPaint(a);stat(a.slug,'open')}if(!a||!VOICE[a.slug])voiceSet(i===AID&&VOICE.artist?VOICE.artist:'',i===AID?'Anjaan Vivek, in his own words':'');else voiceSet(VOICE[a.slug],'Anjaan Vivek on this painting')}const NL=navList(i),k=NL?NL.indexOf(i):-1;$('dnav').hidden=k<0;$('shr').hidden=!(i>=0&&i<ART.length)||!!ART[i].demo;
- if(k>=0){$('dpos').textContent=(k+1)+' / '+NL.length;$('dpv').disabled=k===0;$('dnx').disabled=k===NL.length-1}workParam(i>=0&&i<ART.length?ART[i]:null)}
+ if(k>=0){$('dpos').textContent=(k+1)+' / '+NL.length;$('dpv').disabled=k===0;$('dnx').disabled=k===NL.length-1;setTimeout(navAhead,600)}workParam(i>=0&&i<ART.length?ART[i]:null)}
 function navStep(d){const NL=navList(navCur),k=NL?NL.indexOf(navCur):-1;if(k<0)return;const n=NL[k+d];if(n==null)return;jumpTo(n);stopL=NL===ORDER?STOPS:WING_ORDER;stopAt=stopL.indexOf(n);show(n)}
 $('dpv').onclick=()=>navStep(-1);$('dnx').onclick=()=>navStep(1);
+// on a touch screen: swipe the open panel sideways for the next or previous painting, like a feed (the panel follows the finger; a short
+// or slow swipe springs back). Not while the picture is zoomed in (then a drag looks around it). The neighbours' pictures are fetched ahead
+// so the next one is already there. On a phone the Previous / Next buttons give way to this (see the CSS); on a computer they stay.
+const navNb=d=>{const NL=navList(navCur),k=NL?NL.indexOf(navCur):-1;return k<0?null:NL[k+d]};
+function navAhead(){if(NET.slow)return;for(const d of [1,-1]){const n=navNb(d),a=n!=null&&n<ART.length?ART[n]:null;if(a&&a.img&&a.img.length&&!a.pre){a.pre=1;new Image().src=opt(a.img[0],IMG_BIG)}}}
+(()=>{const D=$('det'),Wr=D.querySelector('.wrap');let sw=null;
+ const can=()=>open&&!$('dnav').hidden&&Z.s<=1.001&&!D.classList.contains('ph');
+ D.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse'||sw||!can()||e.target.closest('input,textarea,select,button,a,audio,form,#th'))return;sw={id:e.pointerId,x:e.clientX,y:e.clientY,t:performance.now(),dx:0,on:false}});
+ D.addEventListener('pointermove',e=>{if(!sw||e.pointerId!==sw.id)return;const dx=e.clientX-sw.x,dy=e.clientY-sw.y;
+  if(!sw.on){if(Math.abs(dy)>12&&Math.abs(dy)>Math.abs(dx)){sw=null;return}if(Math.abs(dx)<12||Math.abs(dx)<Math.abs(dy)*1.3)return;sw.on=true;sw.t=performance.now();sw.x0=dx;Wr.style.transition='none'}
+  sw.dx=navNb(dx<0?1:-1)==null?dx*.3:dx;Wr.style.transform='translateX('+sw.dx+'px)'}); // at either end it only gives a little
+ const end=e=>{if(!sw||e.pointerId!==sw.id)return;const s=sw;sw=null;if(!s.on)return;const W=innerWidth,d=s.dx<0?1:-1,v=Math.abs(s.dx-s.x0)/Math.max(1,performance.now()-s.t);
+  if(navNb(d)!=null&&(Math.abs(s.dx)>W*.22||v>.45&&Math.abs(s.dx)>40)){Wr.style.transition='transform .2s ease-in';Wr.style.transform='translateX('+(-d*W)+'px)';
+   setTimeout(()=>{navStep(d);D.scrollTop=0;const im=$('im');if(!im.complete){im.style.opacity=0;const on=()=>{im.style.opacity=''};im.addEventListener('load',on,{once:true});setTimeout(on,4000)}
+    Wr.style.transition='none';Wr.style.transform='translateX('+(d*W)+'px)';void Wr.offsetWidth;Wr.style.transition='transform .3s cubic-bezier(.2,.7,.2,1)';Wr.style.transform=''},200)}
+  else{Wr.style.transition='transform .25s ease';Wr.style.transform=''}};
+ D.addEventListener('pointerup',end);D.addEventListener('pointercancel',end)})();
+// the first two times a painting opens on a touch screen, a small note says it can be swiped
+function swipeHint(){if(!COARSE||$('dnav').hidden)return;let n=0;try{n=+localStorage.getItem('ahSwipe')||0;if(n<2)localStorage.setItem('ahSwipe',n+1)}catch(e){}if(n>=2)return;
+ const h=$('swH');h.classList.remove('go');void h.offsetWidth;h.classList.add('go')}
 addEventListener('keydown',e=>{if(!open||e.target.closest&&e.target.closest('input,textarea,select'))return;
  if(e.key==='ArrowLeft'||e.key==='ArrowRight'){navStep(e.key==='ArrowLeft'?-1:1);e.preventDefault()}else if(e.key==='Escape')$('x').click()});
 // ---- 3. loading: a small preview of every work first (nearest first), the sharp version as you come near; Enter waits for the nearest few ----
 let pvDone=0,ready=false;const PVN=ART.filter(a=>!a.wing).length,PV_READY=Math.min(8,PVN);
 function setReady(){if(ready)return;if(MODW>0){setReady.t0=setReady.t0||performance.now();if(performance.now()-setReady.t0<4000){setTimeout(setReady,150);return}} // (models: at most 4 s more)
- ready=true;setTimeout(()=>{loadPlants();loadManager()},600);$('enter').disabled=false;$('enter').textContent=startWork>=0?'See the painting':'Enter Gallery'}
+ ready=true;setTimeout(()=>{loadPlants();loadManager()},600);$('enter').disabled=false;$('enter').textContent=startWork>=0?'See the painting':NO3D?'View the collection':'Enter Gallery'}
 function pvTick(){pvDone++;$('ld').classList.add('p');$('ld').firstChild.style.width=(pvDone/PVN*100)+'%';
  if(pvDone>=PV_READY)setReady();if(pvDone>=PVN)setTimeout(()=>$('ld').classList.add('done'),400)}
 {const c=cam.position;ART.filter(a=>a.img.length&&!a.wing).sort((p,q)=>Math.hypot(p.x-c.x,p.z-c.z)-Math.hypot(q.x-c.x,q.z-c.z))
@@ -2817,14 +2926,15 @@ function pvTick(){pvDone++;$('ld').classList.add('p');$('ld').firstChild.style.w
 
 // leaving the opening screen: into the 3D gallery (the walking hint fades after a few seconds), or straight to the list
 const leaveIntro=()=>{const s=$('intro');s.style.opacity=0;setTimeout(()=>s.style.display='none',1200);started=true};
-if(COARSE)$('hint').textContent='Swipe up or down to walk, or drag and hold to keep walking · Swipe sideways to look around · Tap a work to see its story';
+if(COARSE){$('hint').textContent='Touch and drag anywhere to walk · sideways to turn · Tap a work to see its story';$('zh').textContent='Pinch or tap to zoom'} // (short on a phone, clear of the close button)
 const enterGallery=()=>{audioStart();leaveIntro();setTimeout(()=>$('hint').classList.add('fade'),8000);$('pn').hidden=false;
  if(LIVE){myName=$('vname').value.trim().slice(0,16);liveConnect();setTimeout(nameAsk,4500)}};
 // once inside, a small card asks how other visitors should see you (once; a name chosen after joining reconnects with it)
 function nameAsk(){if(!LIVE||myName)return;try{if(localStorage.getItem('ahNameAsked'))return}catch(e){}const A=$('nameAsk');A.hidden=false;clearTimeout(nameAsk.t);nameAsk.t=setTimeout(()=>{A.hidden=true},30000);
  const done=v=>{A.hidden=true;clearTimeout(nameAsk.t);try{localStorage.setItem('ahNameAsked','1')}catch(e){}const n=(v||'').trim().slice(0,16);if(!n)return;myName=n;$('vname').value=n;try{localStorage.setItem('ahName',n)}catch(e){}if(liveRoom){liveBye();setTimeout(liveConnect,400)}};
  $('naOk').onclick=()=>done($('naIn').value);$('naX').onclick=()=>done('');$('naIn').onkeydown=e=>{if(e.key==='Enter')done($('naIn').value);else if(e.key==='Escape')done('')}}
-$('enter').onclick=()=>{GEN.forEach(a=>{if(a.hlG)a.ph}); // (the corridor's highlights, seen from where you arrive, if not drawn yet; the halls' own follow in the background, long before you can reach them)
+$('enter').onclick=()=>{if(NO3D){leaveIntro();openList();no3dNote();if(startWork>=0)show(startWork);return} // no 3D here: the collection as a list
+ GEN.forEach(a=>{if(a.hlG)a.ph}); // (the corridor's highlights, seen from where you arrive, if not drawn yet; the halls' own follow in the background, long before you can reach them)
  document.body.classList.add('introseq');setTimeout(introDone,20000);enterGallery();if(startWork>=0)arriveAt(startWork);buildStart();if(!BUILD.on)setTimeout(welcomeShow,350)}; // (with the construction, the welcome waits until the gallery is complete)
 // the welcome title, once the gallery is complete, then the walking guide
 function introDone(){document.body.classList.remove('introseq')} // then the series names, Previous / Next and the controls fade in
@@ -2867,7 +2977,7 @@ function buildEnd(){const B=BUILD;if(!B.on)return;B.on=false;setTimeout(welcomeS
 let coachT=0;const coachSeen=()=>{try{return localStorage.getItem('ahWalked')==='1'}catch(e){return false}};
 function coachShow(){if(coachSeen()||open||listOpen)return;const c=$('coach');
  c.querySelector('.cg').innerHTML=COARSE?'<svg class="chev" viewBox="0 0 14 9" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M1 8l6-6 6 6"/></svg><span class="swp"><i></i></span>':'<span class="mouse"><i></i></span><span class="or">or</span><span class="key">↑</span>';
- c.querySelector('p').textContent=COARSE?'Swipe up to walk, hold to keep going · sideways to look around':'Scroll or press ↑ to walk · drag to look around';
+ c.querySelector('p').textContent=COARSE?'Touch and drag anywhere to walk · sideways to turn':'Scroll or press ↑ to walk · drag to look around';
  c.hidden=false;document.body.classList.add('coaching');requestAnimationFrame(()=>c.classList.add('on'));$('hint').classList.add('fade');clearTimeout(coachT);coachT=setTimeout(coachHide,8000)}
 function coachHide(){const c=$('coach');if(c.hidden)return;c.classList.remove('on');document.body.classList.remove('coaching');clearTimeout(coachT);setTimeout(()=>{c.hidden=true;introDone()},900)}
 function coachDone(){try{localStorage.setItem('ahWalked','1')}catch(e){}coachHide()} // they've walked: no need to show it again
@@ -2918,9 +3028,14 @@ function listBar(m,el){const bar=el('div');bar.id='lbar';const q=el('input');q.i
  const chip=(t,k)=>{const b=el('button','chip',t);b.type='button';b.onclick=()=>{LF[k]=!LF[k];b.classList.toggle('on',LF[k]);listFilter()};return b};
  const sel=(lbl,k,opts)=>{const s=el('select');s.setAttribute('aria-label',lbl);[['',lbl],...opts].forEach(([v,t])=>{const o=el('option',null,t);o.value=v;s.append(o)});s.onchange=()=>{LF[k]=s.value;listFilter()};return s};
  const sers=secOrder.filter(s=>secArt[s].some(a=>!a.demo||a.wing)&&!GUESTS.has(s)).map(s=>[String(s),SECS[s]]);
- bar.append(q,chip('♥ Favourites','fav'),chip('Available','avail'),sel('All series','ser',sers),sel('Any size','size',[['s','Small (up to 60 cm)'],['m','Medium (60–120 cm)'],['l','Large (over 120 cm)']]),
+ // on a phone the options fold away behind a Filters button (showing how many are on); on a larger screen they are all in view
+ const fb=el('button','fbtn');fb.type='button';fb.id='lfb';fb.setAttribute('aria-expanded','false');fb.innerHTML='<svg viewBox="0 0 16 12" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M1 2h14M3.5 6h9M6 10h4"/></svg><span>Filters</span><b></b>';
+ fb.onclick=()=>{const o=bar.classList.toggle('fo');fb.setAttribute('aria-expanded',o)};
+ const fx=el('div');fx.id='lfx';
+ fx.append(chip('♥ Favourites','fav'),chip('Available','avail'),sel('All series','ser',sers),sel('Any size','size',[['s','Small (up to 60 cm)'],['m','Medium (60–120 cm)'],['l','Large (over 120 cm)']]),
   sel('Any shape','shape',[['p','Portrait'],['w','Landscape'],['q','Square']]),sel('Any colour','col',COLS));
- if(typeof PRICES!=='undefined'&&PRICES){const ps=sel('Any price','price',[]);ps.id='lprice';priceOpts(ps);bar.append(ps);if(FX)bar.append(curSel())}
+ if(typeof PRICES!=='undefined'&&PRICES){const ps=sel('Any price','price',[]);ps.id='lprice';priceOpts(ps);fx.append(ps);if(FX)fx.append(curSel())}
+ bar.append(q,fb,fx);
  const cnt=el('div');cnt.id='lcount';bar.append(cnt);m.append(bar)}
 function listFilter(){const m=$('lmain');if(!m)return;const on=LF.q||LF.fav||LF.avail||LF.ser||LF.size||LF.shape||LF.col||LF.price;let shown=0,total=0;
  m.querySelectorAll('.card').forEach(c=>{const i=c.dataset.i;if(i==null){c.hidden=!!on;return}const a=ART[+i];total++;const h=c.querySelector('.fh');if(h)h.hidden=!FAV.has(a.slug);
@@ -2931,12 +3046,21 @@ function listFilter(){const m=$('lmain');if(!m)return;const on=LF.q||LF.fav||LF.
   c.hidden=!ok;if(ok)shown++});
  m.querySelectorAll('.grid').forEach(g=>{const any=[...g.children].some(c=>!c.hidden);g.hidden=!any;let p=g.previousElementSibling;if(p&&p.tagName==='P'){p.hidden=!any;p=p.previousElementSibling}if(p&&p.tagName==='H3')p.hidden=!any});
  const intro=m.querySelector('.intro');if(intro)intro.hidden=!!on;
+ {const n=[LF.fav,LF.avail,LF.ser,LF.size,LF.shape,LF.col,LF.price].filter(Boolean).length,fb=$('lfb');if(fb){fb.querySelector('b').textContent=n?String(n):'';fb.classList.toggle('on',!!n)}}
  const cnt=$('lcount');cnt.textContent=on?(shown?'Showing '+shown+' of '+total+' works':'No works match. Try fewer filters.'):'';if(on){const b=document.createElement('button');b.type='button';b.textContent='Clear';b.onclick=()=>{Object.keys(LF).forEach(k=>LF[k]=typeof LF[k]==='boolean'?false:'');const bar=$('lbar');bar.querySelector('#lq').value='';bar.querySelectorAll('select').forEach(s=>s.value='');bar.querySelectorAll('.chip').forEach(c=>c.classList.remove('on'));listFilter()};cnt.append(b)}}
 // the list, showing only the works this visitor saved
 function openFavs(){if(getComputedStyle($('det')).display!=='none')$('x').click();openList();LF.fav=true;const c=$('lbar')&&[...$('lbar').querySelectorAll('.chip')][0];if(c)c.classList.add('on');listFilter()}
 $('favGo').onclick=()=>openFavs();
 function openList(){if(!listBuilt){buildList();listBuilt=true}else listFilter();$('list').hidden=false;$('list').scrollTop=0;listOpen=true;Object.keys(K).forEach(k=>K[k]=0);joyEnd();whoShow()}
-$('lst').onclick=openList;$('walk3d').onclick=()=>{$('list').hidden=true;listOpen=false;whoShow();liveConnect();$('pn').hidden=false};
+$('lst').onclick=openList;
+// without 3D: a note above the list (and no way back into a walk that can't run); after a loss, a way to try again
+function no3dNote(lost){const n=$('no3d');n.hidden=false;n.querySelector('p').textContent=T(lost?'The 3D gallery stopped because this phone ran short of memory. Here is the collection as a list.':'This device can’t show the 3D gallery, so here is the whole collection as a list.');
+ const b=n.querySelector('button');b.hidden=!lost;b.onclick=()=>location.reload();$('walk3d').hidden=true}
+if(!NO3D)ren.domElement.addEventListener('webglcontextlost',e=>{e.preventDefault();if(NO3D)return;NO3D=true;if(started&&!listOpen)openList();no3dNote(true)});
+// at the lowest quality and still very slow: offer the list, once
+function slowOffer(){if(slowOffer.done)return;slowOffer.done=true;const t=document.createElement('div');t.id='slowT';
+ t.innerHTML='<span></span><button type="button" class="go"></button><button type="button" class="x" aria-label="Close">×</button>';t.querySelector('span').textContent=T('This phone is finding the 3D gallery heavy.');t.querySelector('.go').textContent=T('View as list');
+ t.querySelector('.go').onclick=()=>{t.remove();openList()};t.querySelector('.x').onclick=()=>t.remove();document.body.append(t);setTimeout(()=>t.remove(),15000)}$('walk3d').onclick=()=>{$('list').hidden=true;listOpen=false;whoShow();liveConnect();$('pn').hidden=false};
 addEventListener('resize',()=>{cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix();ren.setSize(innerWidth,innerHeight)});
 // ---- sound: a very faint room tone with a little gallery reverb ----
 let AC=null,master=null,verb=null,muted=false,started=false;
@@ -3035,7 +3159,9 @@ function qFrame(raw){if(document.hidden||raw>.5){Q.ft.length=0;return} // back f
  if(m>.034&&Q.lvl<3){if(Q.upAt>=0&&performance.now()-Q.upAt<15000)Q.locked=true; // it had only just come back: leave it off
   Q.lvl++;if(Q.lvl===1&&!refl)Q.lvl=2;qApply(Q.lvl);Q.good=0;Q.upAt=-1}
  else if(m<.022&&Q.lvl>0&&!Q.locked){if(++Q.good>=3){Q.lvl--;if(Q.lvl===1&&!refl)Q.lvl=0;qApply(Q.lvl);Q.good=0;Q.upAt=performance.now()}} // ~6 s of easy frames: one step back
- else Q.good=0}
+ else Q.good=0;
+ if(m>.07&&Q.lvl>=3&&started&&!open&&!listOpen)slowOffer()} // still under ~14 frames a second at the lowest step: offer the list
+if(COARSE&&TIER<2){Q.lvl=TIER===1&&refl?1:2;qApply(Q.lvl)} // a phone that isn't top-end starts a step or two lower (and climbs if it can)
 // ---- the story of a work (the opening, on a first visit): an illustrated film the visitor scrolls, telling the business as it truly goes.
 // In the studio the work is painted by hand, signed, framed and given its certificate of authenticity; it is photographed and hung online,
 // in a gallery visitors walk into from all over the world; when a collector chooses it, it is packed by hand in a crate made to fit, shipped
@@ -3830,7 +3956,8 @@ function buyMake(cv){const g=cv.getContext('2d'),IV='239,230,214',GD='#c9a46a',R
 const STORY_WORK='Udaan - 1 Red'; // the painting that makes the journey (by its title)
 const STORY=(()=>{const I=$('intro'),cv=$('stc'),S={on:false,P:0,p:-1,lastIn:-1e9,mk:null},X={fr:0};
  const work=ART.find(a=>a.t===STORY_WORK&&a.img.length)||ART.find(a=>!a.demo&&!a.guest&&a.img.length&&a.wi>=a.hi)||ART.find(a=>a.img.length);
- const guests=ARTISTS?GRD.slice().sort((p,q)=>(p.bay||99)-(q.bay||99)).map(e=>({e,a:ART.find(a=>a.guest===e&&(a.img.length||a.gen))})).filter(q=>q.a).slice(0,6):[]; // (the artists phase: a work of each guest artist travels too, from their own city)
+ const ONE=Math.min(innerWidth,innerHeight)<=600; // on a phone the film follows one painting alone, so it is shown big (on a larger screen the guest artists' works travel with it, and his other series hang beside it)
+ const guests=ARTISTS&&!ONE?GRD.slice().sort((p,q)=>(p.bay||99)-(q.bay||99)).map(e=>({e,a:ART.find(a=>a.guest===e&&(a.img.length||a.gen))})).filter(q=>q.a).slice(0,6):[]; // (the artists phase: a work of each guest artist travels too, from their own city)
  const CAPS=guests.length?[[.035,.115,'The studios','Every work begins by hand, in its artist’s own studio.'],[.115,.2,'Authenticity','Signed, framed, and given its certificate of authenticity.'],
   [.212,.3,'The gallery','Photographed with care, and hung side by side, where the whole world can walk in.'],[.3,.39,'Visitors','Visitors arrive from every corner of the world.'],
   [.4,.51,'Packing','When a work finds its collector, it is packed by hand, in a crate made to fit.'],[.515,.66,'Worldwide','Shipped with care, from every studio to anywhere in the world,'],
@@ -3854,7 +3981,7 @@ const STORY=(()=>{const I=$('intro'),cv=$('stc'),S={on:false,P:0,p:-1,lastIn:-1e
  const BUY=buyMake($('stB')),bAlpha=P=>P<BA||P>BB?0:(x=>x*x*(3-2*x))(Math.min(1,bOf(P)/.05,(1-bOf(P))/.05));let lastIn=-1,lastB=-1;
  const paint=(force)=>{const P=Math.max(0,S.p),pi=inner(P);if(force||pi!==lastIn){lastIn=pi;S.mk.draw(pi)}const a=bAlpha(P),b=a>0?bOf(P):-1;if(force||b!==lastB){lastB=b;BUY.draw(Math.max(0,b),a,work?work.t:'',work?work.wi/work.hi:.75)}};
  let capI=-1,capL='',need=true,tch=null,raf=0,tl=0,vel=0,fl=0,tv=0,tt0=0;
- const extra=guests.length?[]:(()=>{const o=[],seen=new Set([work&&work.sec]);for(const a of ART){if(o.length>=4)break;if(a===work||a.demo||a.guest||!a.img.length||a.sec===ROOM||a.sec===GOLD||seen.has(a.sec))continue;seen.add(a.sec);o.push(a)}return o})(); // (his other series, beside it in the gallery)
+ const extra=guests.length||ONE?[]:(()=>{const o=[],seen=new Set([work&&work.sec]);for(const a of ART){if(o.length>=4)break;if(a===work||a.demo||a.guest||!a.img.length||a.sec===ROOM||a.sec===GOLD||seen.has(a.sec))continue;seen.add(a.sec);o.push(a)}return o})(); // (his other series, beside it in the gallery)
  const make3=()=>{const k3=S.k3=storyMake3D({work,galleryArt:work,from:()=>T('Bhopal').toUpperCase()});k3.setOverlay($('st3ov'));
   S.mk={draw:()=>{},resize:()=>{},setImg:()=>{},setExtra:()=>{},setGlobe:()=>{},setMark:()=>{}};
   if(work){const im=new Image();im.crossOrigin='anonymous';im.onload=()=>{const ft=new THREE.Texture(im);ft.encoding=THREE.sRGBEncoding;ft.anisotropy=AN;ft.needsUpdate=true;k3.setImg(im,ft);BUY.setImg(im)};im.src=opt(work.img[0],1400)}
@@ -4002,10 +4129,10 @@ const FMP=(()=>{
  function show(){build();pill.hidden=true;card.hidden=false;requestAnimationFrame(()=>card.classList.add('on'));if(stage==='idle'||(!res&&stage==='res'))opening();else if(res&&stage!=='q'&&stage!=='wait')results();shown=true}
  function hide(user){if(!card)return;card.classList.remove('on');setTimeout(()=>{if(!card.classList.contains('on'))card.hidden=true},380);pill.hidden=false;
   if(user&&stage==='open'){later=true;try{sessionStorage.setItem('ahFmp','later')}catch(e){}}}
- // when to offer: 5 s in the gallery (not counting time in a painting's story or the list), once nothing else is open
+ // when to offer: 5 s in the gallery (not counting time in a painting's story or the list), once nothing else is open and the visitor isn't mid-walk on a phone
  const narrow=()=>innerWidth<=640,free=()=>started&&!STORY.on&&!open&&!listOpen&&(!narrow()||(!document.body.classList.contains('introseq')&&$('coach').hidden))&&!document.querySelector('.sheet:not([hidden])')&&$('wall').hidden;
  setInterval(()=>{if(!started||STORY.on)return;build();const f=free();
-  if(!shown&&!later&&!res){if(!open&&!listOpen&&!BUILD.on)acc++;if(acc>=5&&f){show();return}}
+  if(!shown&&!later&&!res){if(!open&&!listOpen&&!BUILD.on)acc++;if(acc>=5&&f&&!J.t){show();return}}
   else if(card.hidden&&pill.hidden&&f)pill.hidden=false},1000);
  return {show,hide,get res(){return res}};
 })();
@@ -4015,7 +4142,7 @@ const FMP=(()=>{
 if(markT<1.4){markT+=dt;mark.material.opacity=.9*Math.max(0,1-markT/1.4)}
  if(glide&&!open&&!listOpen)glideStep(dt);else if(!open&&!listOpen){const fw=Math.max(-1,Math.min(1,K.f-K.b-J.y)),st=K.r-K.l,n=Math.max(1,Math.hypot(fw,st)),a=1-Math.exp(-dt*7);
   tyaw-=Math.max(-1,Math.min(1,K.tr-K.tl+J.x))*TURN*dt; // arrow keys, the on-screen ◀ ▶ and the thumb stick turn
-  vel.x+=(st/n*3.1-vel.x)*a;vel.y+=(fw/n*3.1-vel.y)*a;
+  vel.x+=(st/n*3.1-vel.x)*a;vel.y+=(fw/n*(J.t?4.2:3.1)-vel.y)*a;
   const px=cam.position.x,pz=cam.position.z;
   let x=px+(-Math.sin(yaw)*vel.y+Math.cos(yaw)*vel.x)*dt,z=pz+(-Math.cos(yaw)*vel.y-Math.sin(yaw)*vel.x)*dt;
   if(dr&&dr.touch&&dr.mode==='walk'){const off=dr.sy-dr.y,k=Math.min(1,Math.max(0,(Math.abs(off)-22)/(innerHeight*.2))); // drag and hold: keep walking while the finger stays up (or down) the screen,
