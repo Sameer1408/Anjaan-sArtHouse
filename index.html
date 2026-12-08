@@ -43,11 +43,18 @@ canvas{display:block;width:100%;height:100%}
 #shc span{font-family:var(--serif);font-style:italic;font-size:18px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#shc button{background:none;border:1px solid var(--ink);color:var(--ink);font:11px var(--sans);letter-spacing:.16em;text-transform:uppercase;padding:9px 12px;cursor:pointer;white-space:nowrap}
 #coach{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 118px);transform:translate(-50%,10px);display:flex;flex-direction:column;align-items:center;gap:12px;z-index:2;pointer-events:none;opacity:0;transition:opacity .9s ease,transform .9s ease}
 #coach.on{opacity:1;transform:translate(-50%,0)}#ttl{transition:opacity .6s ease}body.coaching #ttl,body.welcoming #ttl{opacity:0}
-#pn,#pad,#joy,#who{transition:opacity .9s ease}body.introseq #ttl,body.introseq #pn,body.introseq #pad,body.introseq #joy,body.introseq #who{opacity:0!important;pointer-events:none} /* coming in: names and buttons wait for the welcome and the walking hint */#coach[hidden]{display:none}
+#pn,#pad,#tj{position:fixed;left:0;top:0;border-radius:50%;border:1.5px solid rgba(243,236,224,.5);background:radial-gradient(closest-side,rgba(18,15,12,.1),rgba(18,15,12,.3));pointer-events:none;z-index:3;opacity:0;transform:scale(.85);transition:opacity .2s ease,transform .2s ease}
+#tj.on{opacity:1;transform:scale(1)}#tj i{position:absolute;left:50%;top:50%;width:52px;height:52px;margin:-26px 0 0 -26px;border-radius:50%;background:rgba(243,236,224,.85);box-shadow:0 2px 12px rgba(0,0,0,.4)}
+#joy,#who{transition:opacity .9s ease}body.introseq #ttl,body.introseq #pn,body.introseq #pad,body.introseq #joy,body.introseq #who{opacity:0!important;pointer-events:none} /* coming in: names and buttons wait for the welcome and the walking hint */#coach[hidden]{display:none}
 #coach .cg{display:flex;align-items:center;gap:16px;padding:16px 22px;border-radius:999px;background:rgba(14,12,11,.5);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:#f3ece0}
 #coach p{margin:0;padding:7px 16px;border-radius:999px;background:rgba(14,12,11,.5);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:#f3ece0;font:italic 17px var(--serif);letter-spacing:.02em;text-align:center;white-space:nowrap}
 .swp{position:relative;width:34px;height:64px}.swp::before{content:'';position:absolute;left:50%;top:6px;bottom:6px;width:1px;background:currentColor;opacity:.3}
 .swp i{position:absolute;left:50%;width:16px;height:16px;margin-left:-8px;border-radius:50%;background:currentColor;box-shadow:0 0 0 5px rgba(243,236,224,.18);animation:swp 1.8s cubic-bezier(.45,0,.25,1) infinite}
+.stk{position:relative;display:block;width:64px;height:64px;border-radius:50%;border:1.5px solid rgba(243,236,224,.55)}
+.stk i{position:absolute;left:50%;top:50%;width:26px;height:26px;margin:-13px 0 0 -13px;border-radius:50%;background:rgba(243,236,224,.85);animation:stkK 2.4s ease-in-out infinite}
+.stk svg{position:absolute;left:2px;top:9px;width:26px;height:29px;color:#f3ece0;filter:drop-shadow(0 2px 5px rgba(0,0,0,.5))}
+@keyframes stkK{0%,100%{transform:translate(0,0)}30%,45%{transform:translate(0,-18px)}70%,80%{transform:translate(14px,-10px)}}
+@media(prefers-reduced-motion:reduce){.stk i{animation:none}}
 @keyframes swp{0%{top:46px;opacity:0}15%{opacity:1}70%{top:4px;opacity:1}100%{top:0;opacity:0}}
 .chev{width:14px;height:9px;opacity:.7;animation:chev 1.8s ease-in-out infinite}@keyframes chev{0%,100%{transform:translateY(3px);opacity:.25}50%{transform:translateY(-2px);opacity:.85}}
 .mouse{width:24px;height:38px;border:1.4px solid currentColor;border-radius:13px;position:relative}.mouse i{position:absolute;left:50%;top:7px;width:3px;height:7px;margin-left:-1.5px;border-radius:2px;background:currentColor;animation:whl 1.6s ease-in-out infinite}
@@ -542,13 +549,13 @@ const I18N={hi:{w:{
  'The live camera is not available here. You can take a photo of your wall instead.':'यहाँ लाइव कैमरा उपलब्ध नहीं है। आप इसकी जगह अपनी दीवार की फ़ोटो ले सकते हैं।',
  'Point at your wall from about {d} m away. Drag the painting to move it; pinch if it looks too big or too small.':'दीवार से लगभग {d} मीटर दूर से कैमरा दीवार की ओर करें। पेंटिंग खिसकाने के लिए खींचें; बहुत बड़ी या छोटी लगे तो पिंच करें।',
  'Size estimated from the camera. For an exact size, drag the gold markers to the ends of something you know and enter its width.':'आकार कैमरे से अनुमानित है। सटीक आकार के लिए सुनहरे निशानों को किसी ज्ञात चीज़ के दोनों सिरों पर खींचें और उसकी चौड़ाई लिखें।',
- 'Swipe up to walk · sideways to look around · Tap a work to see its story':'चलने के लिए ऊपर स्वाइप करें · चारों ओर देखने के लिए बगल में · कहानी देखने के लिए किसी कृति पर टैप करें','Sound':'ध्वनि','Sound: on':'ध्वनि: चालू','Sound: off':'ध्वनि: बंद','Light / dark':'उजला / गहरा','Switch to light':'उजले रूप में देखें','Switch to dark':'गहरे रूप में देखें','Menu':'मेनू',
+ 'Touch and drag anywhere to walk · sideways to turn · Tap a work to go to it':'चलने के लिए कहीं भी छूकर खींचें · मुड़ने के लिए बगल में · किसी कृति तक जाने के लिए उस पर टैप करें','Sound':'ध्वनि','Sound: on':'ध्वनि: चालू','Sound: off':'ध्वनि: बंद','Light / dark':'उजला / गहरा','Switch to light':'उजले रूप में देखें','Switch to dark':'गहरे रूप में देखें','Menu':'मेनू',
  'Jump to a collection':'किसी संग्रह पर जाएँ','Anjaan’s Art House: back to the start':'Anjaan’s Art House: शुरुआत पर लौटें','Gallery':'गैलरी','Walk the gallery':'गैलरी में घूमें',
  'Previous':'पिछली','Next':'अगली','‹ Previous':'‹ पिछली','Next ›':'अगली ›','Previous painting':'पिछली पेंटिंग','Next painting':'अगली पेंटिंग',
  'Walk forward':'आगे चलें','Walk back':'पीछे चलें','Turn left':'बाएँ मुड़ें','Turn right':'दाएँ मुड़ें','Walk: push up or down to walk, left or right to turn':'चलना: ऊपर-नीचे से चलें, बाएँ-दाएँ से मुड़ें',
  'Scroll, the arrow keys or a click on the floor to walk · Drag to look around · Click a work to see its story':'चलने के लिए स्क्रॉल करें, तीर वाली कुंजियाँ दबाएँ या फ़र्श पर क्लिक करें · चारों ओर देखने के लिए खींचें · किसी कृति की कहानी के लिए उस पर क्लिक करें',
  'Swipe up or down to walk, or drag and hold to keep walking · Swipe sideways to look around · Tap a work to see its story':'चलने के लिए ऊपर या नीचे स्वाइप करें, या चलते रहने के लिए खींचकर रोके रखें · चारों ओर देखने के लिए बगल में स्वाइप करें · किसी कृति की कहानी के लिए उसे छुएँ',
- 'Swipe up to walk, hold to keep going · sideways to look around':'चलने के लिए ऊपर स्वाइप करें, चलते रहने के लिए रोके रखें · चारों ओर देखने के लिए बगल में','Swipe up to walk · down to go back · sideways to look around':'चलने के लिए ऊपर स्वाइप करें · वापस जाने के लिए नीचे · चारों ओर देखने के लिए बगल में','Scroll or press ↑ to walk · drag to look around':'चलने के लिए स्क्रॉल करें या ↑ दबाएँ · चारों ओर देखने के लिए खींचें','or':'या',
+ 'Swipe up to walk, hold to keep going · sideways to look around':'चलने के लिए ऊपर स्वाइप करें, चलते रहने के लिए रोके रखें · चारों ओर देखने के लिए बगल में','Touch and drag anywhere to walk · sideways to turn':'चलने के लिए कहीं भी छूकर खींचें · मुड़ने के लिए बगल में','Scroll or press ↑ to walk · drag to look around':'चलने के लिए स्क्रॉल करें या ↑ दबाएँ · चारों ओर देखने के लिए खींचें','or':'या',
  'Other visitors see it when they point at you':'दूसरे दर्शक आप पर पॉइंटर रखने पर इसे देखते हैं','Your first name, shown to other visitors (optional)':'आपका पहला नाम, जो दूसरे दर्शकों को दिखेगा (वैकल्पिक)','Your first name (optional)':'आपका पहला नाम (वैकल्पिक)',
  // the menu
  'The Artist':'कलाकार','About the Artist':'कलाकार के बारे में','About the artist':'कलाकार के बारे में','Rooms & Commissions':'कक्ष और कमीशन','Sketches':'रेखाचित्र','Custom Work':'आपके लिए बनी कृति','The Salon':'सैलॉन','The Salon (upstairs)':'सैलॉन (ऊपर)',
@@ -2634,28 +2641,36 @@ let tipT=0;const tipAt=(s,x,y,ms)=>{clearTimeout(tipT);tip.textContent=s;tip.sty
 // (On a phone, a swipe up walks on along the gallery's walking order instead: see the rail, after Next / Previous.)
 // SCR.d: the distance still to glide (metres), taken up smoothly frame by frame
 const SCR={d:0};
+// phone: a thumb stick wherever the thumb lands (see the pointer handlers); its ring is as wide as the reach for full speed
+const TJ=document.createElement('div');TJ.id='tj';TJ.innerHTML='<i></i>';document.body.append(TJ);
+const TJ_R=()=>Math.max(50,Math.min(72,innerWidth*.17)); // how far the thumb goes for full speed (px)
+const tjOn=(x,y)=>{const R=TJ_R();TJ.style.width=TJ.style.height=2*R+'px';TJ.style.margin=-R+'px 0 0 '+(-R)+'px';tjAt(x,y);TJ.firstChild.style.transform='';TJ.classList.add('on')};
+const tjAt=(x,y)=>{TJ.style.left=x+'px';TJ.style.top=y+'px'};
+const tjKnob=(x,y)=>{TJ.firstChild.style.transform='translate('+x+'px,'+y+'px)'};
+const tjOff=()=>TJ.classList.remove('on');
 const scrollBy=m=>{if(open||listOpen||glide&&glide.lock)return;coachDone();if(glide)glide=null;stopAt=-1;SCR.d=Math.max(-5,Math.min(5,SCR.d+m))};
 dom.addEventListener('wheel',e=>{e.preventDefault();const dy=e.deltaMode===1?e.deltaY*16:e.deltaMode===2?e.deltaY*innerHeight:e.deltaY;scrollBy(-dy*.006)},{passive:false});
 dom.addEventListener('pointerdown',e=>{if(dr&&dr.touch&&e.pointerType!=='mouse')return; // a second finger: the first one keeps the controls
- dr={id:e.pointerId,x:e.clientX,y:e.clientY,sx:e.clientX,sy:e.clientY,touch:e.pointerType!=='mouse',mode:null};if(e.pointerType!=='mouse'){SCR.d=0;if(RL.tg!=null&&RL.on){RL.tg=null;RL.v=0}}dom.style.cursor='grabbing';tip.style.display='none'});
+ dr={id:e.pointerId,x:e.clientX,y:e.clientY,sx:e.clientX,sy:e.clientY,touch:e.pointerType!=='mouse',mode:null};if(e.pointerType!=='mouse'){SCR.d=0;if(!open&&!listOpen&&COARSE){const x=e.clientX,y=e.clientY;clearTimeout(tapRing.t);tapRing.t=setTimeout(()=>{if(dr&&dr.touch&&!dr.mode)tapRing(x,y)},200)}}dom.style.cursor='grabbing';tip.style.display='none'});
 dom.addEventListener('pointermove',e=>{
- // phone, one thumb: swipe up (or down) to walk on (or back) along the walking order, like scrolling a page (see the rail below);
- // drag sideways to look around. Which one is decided by the first few pixels. A tap still opens a work.
- if(dr&&dr.touch){if(e.pointerId!==dr.id)return;const ox=e.clientX-dr.sx,oy=e.clientY-dr.sy;
-  if(!dr.mode&&Math.hypot(ox,oy)>10&&!open&&!listOpen){coachDone();dr.mode=glide&&glide.lock?'x':Math.abs(oy)>Math.abs(ox)*.9?'rail':'look';if(dr.mode==='rail'){J.t=true;railGrab(e.clientY,oy<0?1:-1)}}
-  if(dr.mode==='rail')railMove(e.clientY);
-  else if(dr.mode==='look'){const d=(e.clientX-dr.x)*.0052;if(RL.on)RL.look=Math.max(-1.6,Math.min(1.6,RL.look+d));else tyaw+=d}
+ // phone: touch anywhere and drag: a thumb stick appears where the thumb landed. Up walks forward, down walks back, sideways turns
+ // (a diagonal does both); the further from the middle, the faster. Past the edge, the stick follows the thumb, so turning round is
+ // quick. A quick tap still walks you to that spot of the floor, or up to a work.
+ if(dr&&dr.touch){if(e.pointerId!==dr.id)return;let ox=e.clientX-dr.sx,oy=e.clientY-dr.sy;
+  if(!dr.mode&&Math.hypot(ox,oy)>10&&!open&&!listOpen){dr.mode='joy';coachDone();tapRingOff();if(glide&&!glide.lock)glide=null;stopAt=-1;SCR.d=0;$('shc').classList.add('fade');tjOn(dr.sx,dr.sy)}
+  if(dr.mode==='joy'){const R=TJ_R(),d=Math.hypot(ox,oy);if(d>R){dr.sx=e.clientX-ox*R/d;dr.sy=e.clientY-oy*R/d;ox=ox*R/d;oy=oy*R/d;tjAt(dr.sx,dr.sy)}
+   tjKnob(ox,oy);J.t=true;J.x=joyAxis(ox/R)*.8;J.y=joyAxis(oy/R)}
   dr.x=e.clientX;dr.y=e.clientY;return}
  if(dr){tyaw-=(e.clientX-dr.x)*.0045;tpitch=Math.max(-.5,Math.min(.5,tpitch-(e.clientY-dr.y)*.0045));dr.x=e.clientX;dr.y=e.clientY;return}
  if(e.pointerType!=='mouse')return;const i=pick(e.clientX,e.clientY),pp=peerAt();
  if(pp){hov=-2;dom.style.cursor='default';tipAt(pp.name||'Visitor',e.clientX,e.clientY);return} // a visitor's name shows while you point at them
  if(i!==hov){hov=i;dom.style.cursor=i>=0?'pointer':'grab'}
  if(i>=0){tip.textContent=i===MID?(ADVISOR.name||'Your gallery advisor')+' · ask anything':i===SID?(AUCTION?'Forthcoming auction':'Private viewing'):i===AID?'About the Artist':i===CID?CUSTOM.title:i===BID?'Pictorial Biography':i>=SKID?SKETCHES[i-SKID].t:ART[i].t;tip.style.left=e.clientX+14+'px';tip.style.top=e.clientY+14+'px';tip.style.display='block'}else tip.style.display='none'});
-const thumbEnd=()=>{if(dr&&dr.mode==='rail')railLet();J.t=false};
+const thumbEnd=()=>{if(J.t){J.t=false;J.x=J.y=0}tjOff();tapRingOff()};
 dom.addEventListener('pointercancel',e=>{if(dr&&e.pointerId===dr.id){thumbEnd();dr=null}});
 dom.addEventListener('pointerup',e=>{if(dr&&dr.touch&&e.pointerId!==dr.id)return;dom.style.cursor='grab';if(dr&&dr.touch)thumbEnd();
 if(dr&&!dr.mode&&Math.hypot(e.clientX-dr.sx,e.clientY-dr.sy)<6){const i=pick(e.clientX,e.clientY,true),pp=peerAt();
- if(pp)tipAt(pp.name||'Visitor',e.clientX,e.clientY,2200);else if(i>=0)goSee(i);else{const q=floorAt(e.clientX,e.clientY);if(q)walkTo(q)}}dr=null}); // a tap on a visitor shows their name for a moment
+ tapRingOff();if(pp)tipAt(pp.name||'Visitor',e.clientX,e.clientY,2200);else if(i>=0)goSee(i,COARSE);else{const q=floorAt(e.clientX,e.clientY);if(q){coachDone();walkTo(q)}}}dr=null}); // a tap on a visitor shows their name for a moment
 // phone: a thumb stick. Push up/down to walk, left/right to turn (diagonal does both); the further you push, the faster.
 // The rest of the screen still drags to look around, and a tap on a work still opens it.
 const J={x:0,y:0,id:null,t:false},joy=$('joy'),knob=$('knob');
@@ -2743,10 +2758,10 @@ let wasDeep=false;
 function liftFrame(dt){if(!ATR)return;const c=cam.position,[a,b]=AF.W2R(c.x,c.z),inShaft=a>2.2&&a<5&&b>10.2&&b<12.8;
  if(inShaft){LIFT.y=Math.max(0,Math.min(FL,camFy));LIFT.ty=LIFT.y}
  else{if(Math.hypot(a-3.6,b-11.5)<9)LIFT.ty=LV*FL;const d=LIFT.ty-LIFT.y;LIFT.y+=Math.sign(d)*Math.min(Math.abs(d),dt*2.4)}
- const moving=!!((glide||RL.on)&&inShaft); // (scrolling up the shaft on a phone moves it too)
+ const moving=!!(glide&&inShaft);
  for(const L of [0,1]){const want=!moving&&Math.abs(LIFT.y-L*FL)<.01?1:0;LIFT.open[L]+=(want-LIFT.open[L])*Math.min(1,dt*4);if(Math.abs(want-LIFT.open[L])<.005)LIFT.open[L]=want}
  LIFT.cab.position.y=LIFT.y;for(const [L,g,s] of LIFT.doors)g.position.x=g.userData.x0+s*LIFT.open[L]*.66;
- const deep=!glide&&!RL.on&&ATREG.some(R=>R.cab===LV&&R.in(c.x,c.z))&&(LV?b<12.1:b>10.7);
+ const deep=!glide&&ATREG.some(R=>R.cab===LV&&R.in(c.x,c.z))&&(LV?b<12.1:b>10.7);
  if(deep&&!wasDeep){wasDeep=true;SCR.d=0;const [x,z]=AF.R2W(3.6,11.5),y0=LV*FL;glidePts([[c.x,c.z,y0],[x,z,y0],[x,z,FL-y0]],null,1.6,null,true)}
  if(!glide)wasDeep=deep}
 // each side room: a point in the hall in front of its doorway, the middle of the doorway, a point just inside
@@ -2851,7 +2866,7 @@ function wayAround(P){const out=[];let i=0; // (a stretch that leaves the floor 
 function glideAt(g,s){let i=1;while(i<g.L.length-1&&g.L[i]<s)i++;const a=g.pts[i-1],b=g.pts[i],u=Math.min(1,(s-g.L[i-1])/((g.L[i]-g.L[i-1])||1));return [a[0]+(b[0]-a[0])*u,a[1]+(b[1]-a[1])*u,(a[2]||0)+((b[2]||0)-(a[2]||0))*u]}
 function glideStep(dt){const g=glide;g.t=Math.min(g.T,g.t+dt);const s=g.tot*(.5-.5*Math.cos(Math.PI*g.t/g.T)),v=(s-g.s)/(dt||1);g.s=s;
  const [x,z,gy]=glideAt(g,s),left=g.tot-s,[ax,az]=glideAt(g,Math.min(g.tot,s+.9));cam.position.x=x;cam.position.z=z;camFy=gy;LV=gy>=FL/2?1:0;
- bob+=v*dt*2.1;cam.position.y=EYE+gy+Math.sin(bob*2)*.013*Math.min(1,v/3)*(g.lock?0:1);
+ bob+=v*dt*2.1;cam.position.y=EYE+gy+Math.sin(bob*2)*.013*Math.min(1,v/3)*(g.lock||COARSE?0:1); // (no bob on a phone: steadier)
  if(!dr){const end=g.face&&(left<2.4||g.tot<2.4); // walking: look where you are going; near the end: turn to the work
   if(end){tyaw=yaw+wrapA(g.face.yaw-yaw);tpitch=g.face.pitch}else if(Math.hypot(ax-x,az-z)>.05){tyaw=yaw+wrapA(Math.atan2(-(ax-x),-(az-z))-yaw);tpitch=0}}
  if(g.t>=g.T){glide=null;if(g.face&&!dr){tyaw=yaw+wrapA(g.face.yaw-yaw);tpitch=g.face.pitch}if(g.done)g.done()}}
@@ -2881,7 +2896,7 @@ const isSal=i=>i<ART.length&&!!ART[i].salon,STOPS=FWAB?(()=>{const L=ORDER.filte
  return f<0?[...L,AID,CID,...ORDER.filter(isSal)]:[...L.slice(0,f),AID,...L.slice(f,g),CID,...L.slice(g),...ORDER.filter(isSal)]})():[AID,...ORDER.filter(i=>!isSal(i)),CID,...ORDER.filter(isSal)]; // (with guest artists in the hall, the founder's walls come with his wing)
 let stopAt=-1; // the stop you were last taken to (-1: none yet)
 let stopL=null; // the list stopAt counts in: Anjaan's walk (STOPS), or the guest halls' (WING_ORDER) while you are in the Exhibition Wing
-function stopGo(d){if(railGo(d))return;const c=cam.position,L=zoneOf(c.x,c.z)[0]==='Q'&&WING_ORDER.length?WING_ORDER:STOPS;if(L!==stopL){stopL=L;stopAt=-1}
+function stopGo(d){$('shc').classList.add('fade');const c=cam.position,L=zoneOf(c.x,c.z)[0]==='Q'&&WING_ORDER.length?WING_ORDER:STOPS;if(L!==stopL){stopL=L;stopAt=-1}
  const away=k=>{const sp=spotFor(L[k]);return sp?Math.hypot(sp.x-c.x,sp.z-c.z)+Math.abs((sp.lv||0)-LV)*FL:1e9};let k;
  if(stopAt>=0&&(glide||away(stopAt)<1.5))k=stopAt+d; // still at (or on the way to) the last one: step on
  else{let b=0;L.forEach((id,j)=>{if(away(j)<away(b))b=j});const sp=spotFor(L[b]); // otherwise start from the nearest work:
@@ -2889,70 +2904,6 @@ function stopGo(d){if(railGo(d))return;const c=cam.position,L=zoneOf(c.x,c.z)[0]
  k=Math.max(0,Math.min(L.length-1,k));const sp=spotFor(L[k]);if(!sp||(k===stopAt&&!glide&&away(k)<.05))return;stopAt=k;
  glideTo(sp.x,sp.z,{yaw:sp.yaw,pitch:sp.pitch},Math.max(2.2,away(k)/2.8),null,sp.lv||0)} // never more than ~3.5 s
 $('pvw').onclick=()=>stopGo(-1);$('nxw').onclick=()=>stopGo(1);
-// ---- phone: walking by scrolling. One path (the rail) runs through every stop in the walking order Next follows, through the
-// doorways and up in the lift. A swipe up moves you along it the way a page scrolls: the walk follows the finger, a flick carries on,
-// and it comes to rest in front of the nearest work, facing it; a swipe down walks back. Between two works side by side you turn
-// from one to the next; on a longer way you look where you are going. Where you are and which way you face depend only on how far
-// along you are (RL.S), so scrolling back retraces the same steps. Distances count in "scroll units" (a long corridor counts for
-// less than its metres), so the next work is always about half a screen's swipe away.
-// A tap on the floor still walks anywhere; the next swipe brings you back onto the path first.
-const RL={on:false,S:0,v:0,tg:null,drag:null,look:0,r:null,joining:false},RAIL_K=8; // RAIL_K: scroll units per screen height of swipe
-let railW=innerWidth,railCache=new Map();
-addEventListener('resize',()=>{if(innerWidth===railW)return;railW=innerWidth;railCache=new Map();RL.on=false;RL.r=null}); // turned: where to stand changes with the screen's shape
-function railBuild(L){const sv=[LV,camFy],stops=[],segs=[];let prev=null;
- try{L.forEach((id,k)=>{const sp=spotFor(id);if(!sp)return;sp.lv=sp.lv||0;sp.k=k;
-  if(prev){LV=prev.lv;camFy=prev.lv?FL:0;const P=route(prev.x,prev.z,sp.x,sp.z,sp.lv),pts=wayAround([[prev.x,prev.z,prev.lv?FL:0],...P.slice(1).map(q=>[q[0],q[1],q[2]||0])]),M=[0];
-   for(let i=1;i<pts.length;i++)M.push(M[i-1]+Math.hypot(pts[i][0]-pts[i-1][0],pts[i][1]-pts[i-1][1],pts[i][2]-pts[i-1][2]));
-   const len=Math.max(.01,M[M.length-1]);segs.push({pts,L:M,len,u:Math.max(2.2,len<=3?len:3+Math.sqrt(len-3)*1.3)})}
-  stops.push(sp);prev=sp})}finally{LV=sv[0];camFy=sv[1]}
- const S=[0];segs.forEach((g,k)=>S.push(S[k]+g.u));return {L,stops,segs,S,end:S[S.length-1]}}
-const railList=()=>{const c=cam.position;return zoneOf(c.x,c.z)[0]==='Q'&&WING_ORDER.length?WING_ORDER:STOPS};
-function railGet(){const L=railList();let r=railCache.get(L);if(!r){r=railBuild(L);railCache.set(L,r)}return r}
-// where you stand and which way you face, S along the rail
-function railPose(r,S){S=Math.max(0,Math.min(r.end,S));const a0=r.stops[0];if(!r.segs.length)return {x:a0.x,z:a0.z,gy:a0.lv?FL:0,yaw:a0.yaw,pitch:a0.pitch,mpu:1};
- let k=0;while(k<r.segs.length-1&&r.S[k+1]<=S)k++;const g=r.segs[k],a=r.stops[k],b=r.stops[k+1],f=Math.min(1,(S-r.S[k])/g.u),m=f*g.len,sm=t=>t*t*(3-2*t);
- const [x,z,gy]=glideAt(g,m);let yw,pt;
- if(g.len<6){const t=sm(f);yw=a.yaw+wrapA(b.yaw-a.yaw)*t;pt=a.pitch+(b.pitch-a.pitch)*t} // works side by side: turn from one to the next
- else{let tv=null;for(const d of [1.2,2.4,3.6,-1.2]){const [qx,qz]=glideAt(g,Math.max(0,Math.min(g.len,m+d)));if(Math.hypot(qx-x,qz-z)>.3){tv=d>0?Math.atan2(-(qx-x),-(qz-z)):Math.atan2(qx-x,qz-z);break}}
-  const fa=m<g.len/2?a:b,w=tv==null?0:sm(Math.min(1,m/2.5))*sm(Math.min(1,(g.len-m)/2.5)); // a longer way: look where you are going, and turn to the work as you reach it
-  yw=fa.yaw+wrapA((tv==null?fa.yaw:tv)-fa.yaw)*w;pt=fa.pitch*(1-w)}
- return {x,z,gy,yaw:yw,pitch:pt,mpu:g.len/g.u}}
-// (If the swipe has ended before you reach it and that's between two works, you carry on to the next one its way.)
-// onto the rail from wherever you are: the nearest point of it on your floor (and in your room), walking there if it's more than a step.
-// The rail passes some places more than once, so it prefers the part near where you were on it (or the stop you were last taken
-// to; or, the first time, the start of the walk).
-function railJoin(dir=1){if(RL.joining)return;const r=railGet(),c=cam.position,z0=zoneOf(c.x,c.z,LV),ks=stopL===r.L&&stopAt>=0?r.stops.findIndex(q=>q.k===stopAt):-1,
-  first=RL.r!==r&&ks<0,ref=RL.r===r?RL.S:ks>=0?r.S[ks]:0;let best=null;
- r.segs.forEach((g,k)=>{for(let s=0;s<=g.len+.01;s+=.5){const m=Math.min(s,g.len),[x,z,gy]=glideAt(g,m),lv=gy>=FL/2?1:0;if(lv!==LV)continue;
-  const S=r.S[k]+m/g.len*g.u,d=Math.hypot(x-c.x,z-c.z),sc=d+(zoneOf(x,z,lv)===z0?0:25)+Math.abs(S-ref)*.08;if(!best||sc<best.sc)best={d,S,sc}}});
- if(!best||first)best={d:Math.hypot(r.stops[0].x-c.x,r.stops[0].z-c.z),S:0}; // (the first time: to the start of the walk)
- RL.r=r;RL.look=0;RL.tg=null;RL.v=0;
- if(best.d<.4){RL.S=best.S;RL.on=true;return}
- const p=railPose(r,best.S);RL.joining=true;
- glideTo(p.x,p.z,{yaw:p.yaw,pitch:p.pitch},Math.max(2.6,best.d/1.1),()=>{RL.joining=false;RL.S=best.S;RL.on=true;const k=r.S.indexOf(best.S);if(k>=0){stopL=r.L;stopAt=r.stops[k].k}else if(!RL.drag)railGo(dir,true)},p.gy>=FL/2?1:0)}
-function railGrab(y,dir){if(glide&&!glide.lock&&!RL.joining)glide=null;stopAt=-1;if(!RL.on)railJoin(dir);RL.drag=RL.on?{S0:RL.S,y0:y,h:[[performance.now(),RL.S]]}:null;RL.tg=null;RL.v=0}
-function railMove(y){if(!RL.on||!RL.r)return;if(!RL.drag)RL.drag={S0:RL.S,y0:y,h:[]}; // (the walk onto the rail has just finished: carry on from here)
- const D=RL.drag,e=RL.r.end;let S=D.S0+(D.y0-y)/innerHeight*RAIL_K;if(S<0)S*=.35;else if(S>e)S=e+(S-e)*.35; // past either end it gives, a little
- RL.S=S;const t=performance.now();D.h.push([t,S]);while(D.h.length>2&&t-D.h[0][0]>100)D.h.shift()}
-// let go: carry on with the flick's speed and come to rest at the stop nearest to where it would carry you
-function railLet(){const D=RL.drag;RL.drag=null;if(!RL.on||!RL.r)return;const r=RL.r;let v=0;
- if(D&&D.h.length>1){const a=D.h[0],b=D.h[D.h.length-1];if(performance.now()-b[0]<90&&b[0]>a[0])v=(b[1]-a[1])/((b[0]-a[0])/1000)}
- v=Math.max(-40,Math.min(40,v));RL.v=v;const proj=RL.S+v*.25;let k=0;r.S.forEach((s,j)=>{if(Math.abs(s-proj)<Math.abs(r.S[k]-proj))k=j});
- if(Math.abs(v)>2.5&&Math.sign(r.S[k]-RL.S)!==Math.sign(v))k=Math.max(0,Math.min(r.S.length-1,k+Math.sign(v))); // a flick always goes on (or back) at least one
- RL.tg=r.S[k]}
-// Next / Previous on a phone, while on the rail: the same smooth walk, to the next stop along it
-function railGo(d,any){if(!(COARSE||any)||!RL.on||!RL.r||glide)return false;const r=RL.r,S=RL.tg!=null?RL.tg:RL.S;let k=-1;
- if(d>0){k=r.S.findIndex(s=>s>S+.05);if(k<0)k=r.S.length-1}else{for(let j=r.S.length-1;j>=0;j--)if(r.S[j]<S-.05){k=j;break}if(k<0)k=0}
- RL.tg=r.S[k];RL.look=0;return true}
-// each frame, on the rail
-function railStep(dt){const r=RL.r;if(!r){RL.on=false;return}const S0=RL.S;
- if(!RL.drag&&RL.tg!=null){const p=railPose(r,RL.S),cap=11/Math.max(.2,p.mpu),w=6.5; // a critically damped spring to the stop (at most ~11 m/s on a long way)
-  RL.v+=(-w*w*(RL.S-RL.tg)-2*w*RL.v)*dt;RL.v=Math.max(-cap,Math.min(cap,RL.v));RL.S+=RL.v*dt;
-  if(Math.abs(RL.S-RL.tg)<.003&&Math.abs(RL.v)<.02){RL.S=RL.tg;RL.tg=null;RL.v=0;const k=r.S.indexOf(RL.S);if(k>=0){stopL=r.L;stopAt=r.stops[k].k}}}
- const p=railPose(r,RL.S),dm=Math.abs(RL.S-S0)*p.mpu,v=dm/(dt||1);
- cam.position.x=p.x;cam.position.z=p.z;camFy=p.gy;LV=p.gy>=FL/2?1:0;bob+=v*dt*2.1;cam.position.y=EYE+p.gy+Math.sin(bob*2)*.013*Math.min(1,v/3);
- if(dm)RL.look*=Math.exp(-dm*.6); // walking on, you look ahead again
- tyaw=yaw+wrapA(p.yaw+RL.look-yaw);tpitch=p.pitch*(1-Math.min(1,Math.abs(RL.look)));vel.set(0,0)}
 // ---- 2. tap (or click) the floor to walk there; tap a work to walk up to it and open its story ----
 const mark=new THREE.Mesh(new THREE.RingGeometry(.2,.25,40),new THREE.MeshBasicMaterial({color:0xc9a46a,transparent:true,opacity:0,depthWrite:false}));
 mark.rotation.x=-Math.PI/2;mark.renderOrder=7;scene.add(mark);let markT=9;
@@ -2962,10 +2913,21 @@ function floorAt(x,y){ray.setFromCamera({x:x/innerWidth*2-1,y:-y/innerHeight*2+1
  const q=[h.point.x,h.point.z],here=zoneOf(cam.position.x,cam.position.z);let best=null;
  for(const R of REG){if(R.lv==='st'||(R.lv||0)!==lv)continue;const c=R.in(q[0],q[1])?q:R.clamp(q[0],q[1]),d=Math.hypot(c[0]-q[0],c[1]-q[1])-(zoneOf(c[0],c[1],lv)===here?.6:0);if(!best||d<best.d)best={d,c}}
  if(!best||best.d>=1.6)return null;const r=offBench(best.c.slice());r.lv=lv;return r} // by a wall (or at its foot): the nearest spot you can stand on, preferring your own side
-function walkTo(q){stopAt=-1;mark.position.set(q[0],(q.lv?FL:0)+.02,q[1]);markT=0;glideTo(q[0],q[1],null,2.6,null,q.lv||0)}
-function goSee(i){if(i===BID){show(i);return}{const L=WING_ORDER.includes(i)?WING_ORDER:STOPS;if(L.includes(i)){stopL=L;stopAt=L.indexOf(i)}}const sp=spotFor(i);if(!sp){show(i);return}
+function walkTo(q){stopAt=-1;markHold=false;$('shc').classList.add('fade');mark.position.set(q[0],(q.lv?FL:0)+.02,q[1]);markT=0;glideTo(q[0],q[1],null,COARSE?3.4:2.6,null,q.lv||0)}
+// phone: while a finger rests on the floor, the ring shows where a tap would take you (a drag, to look, clears it)
+let markHold=false;
+function tapRing(x,y){if(glide&&glide.lock)return;const i=pick(x,y,true);if(i>=0||peerAt())return;const q=floorAt(x,y);if(!q)return;
+ mark.position.set(q[0],(q.lv?FL:0)+.02,q[1]);markHold=true;mark.material.opacity=.6}
+function tapRingOff(){clearTimeout(tapRing.t);if(!markHold)return;markHold=false;mark.material.opacity=0;markT=9}
+// phone: having walked up to a work, its name at the top with a way into its story (a second tap on the work opens it too)
+const tapName=i=>i===AID?'About the Artist':i===CID?CUSTOM.title:i>=SKID?SKETCHES[i-SKID].t:i<ART.length?ART[i].t:'';
+function arrivedAt(i){const n=tapName(i);if(!n)return;$('nameAsk').hidden=true; // (the name card, if it's up, makes way: it asks again another visit)
+ $('shcT').textContent=n;const c=$('shc');c.hidden=false;c.classList.remove('fade');
+ clearTimeout(arriveAt.t);arriveAt.t=setTimeout(()=>c.classList.add('fade'),8000);$('shcB').onclick=()=>{c.classList.add('fade');show(i)}}
+// stay (a phone): walk up to it and stay; a second tap, or the caption's button, opens its story
+function goSee(i,stay){if(i===BID){show(i);return}if(stay&&!tapName(i))stay=false;{const L=WING_ORDER.includes(i)?WING_ORDER:STOPS;if(L.includes(i)){stopL=L;stopAt=L.indexOf(i)}}const sp=spotFor(i);if(!sp){show(i);return}
  const d=Math.hypot(sp.x-cam.position.x,sp.z-cam.position.z)+Math.abs((sp.lv||0)-LV)*FL;if(d<1.2){show(i);return}
- glideTo(sp.x,sp.z,{yaw:sp.yaw,pitch:sp.pitch},Math.max(2.6,d/3.2),()=>show(i),sp.lv||0)} // at most ~4 s, then the story opens
+ $('shc').classList.add('fade');glideTo(sp.x,sp.z,{yaw:sp.yaw,pitch:sp.pitch},Math.max(2.6,d/3.2),stay?()=>arrivedAt(i):()=>show(i),sp.lv||0)} // at most ~4 s, then the story opens
 // ---- 4. share links: ?work=<name> opens the gallery in front of that work, with its story ----
 const SHARE_PAGES=true; // the w/ folder (made by tools/share-pages.js) gives each work its own link preview; false: share ?work= links
 const slugOf=t=>String(t).normalize('NFKD').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')||'work';
@@ -3018,7 +2980,7 @@ function pvTick(){pvDone++;$('ld').classList.add('p');$('ld').firstChild.style.w
 
 // leaving the opening screen: into the 3D gallery (the walking hint fades after a few seconds), or straight to the list
 const leaveIntro=()=>{const s=$('intro');s.style.opacity=0;setTimeout(()=>s.style.display='none',1200);started=true};
-if(COARSE){$('hint').textContent='Swipe up to walk · sideways to look around · Tap a work to see its story';$('zh').textContent='Pinch or tap to zoom'} // (short on a phone, clear of the close button)
+if(COARSE){$('hint').textContent='Touch and drag anywhere to walk · sideways to turn · Tap a work to go to it';$('zh').textContent='Pinch or tap to zoom'} // (short on a phone, clear of the close button)
 const enterGallery=()=>{audioStart();leaveIntro();setTimeout(()=>$('hint').classList.add('fade'),8000);$('pn').hidden=false;
  if(LIVE){myName=$('vname').value.trim().slice(0,16);liveConnect();setTimeout(nameAsk,4500)}};
 // once inside, a small card asks how other visitors should see you (once; a name chosen after joining reconnects with it)
@@ -3027,7 +2989,8 @@ function nameAsk(){if(!LIVE||myName)return;try{if(localStorage.getItem('ahNameAs
  $('naOk').onclick=()=>done($('naIn').value);$('naX').onclick=()=>done('');$('naIn').onkeydown=e=>{if(e.key==='Enter')done($('naIn').value);else if(e.key==='Escape')done('')}}
 $('enter').onclick=()=>{if(NO3D){leaveIntro();openList();no3dNote();if(startWork>=0)show(startWork);return} // no 3D here: the collection as a list
  GEN.forEach(a=>{if(a.hlG)a.ph}); // (the corridor's highlights, seen from where you arrive, if not drawn yet; the halls' own follow in the background, long before you can reach them)
- document.body.classList.add('introseq');setTimeout(introDone,20000);enterGallery();if(startWork>=0)arriveAt(startWork);buildStart();if(!BUILD.on)setTimeout(welcomeShow,350)}; // (with the construction, the welcome waits until the gallery is complete)
+ document.body.classList.add('introseq');setTimeout(introDone,20000);enterGallery();if(COARSE)setTimeout(coachShow,1500); // (a phone: the thumb hint straight away)
+if(startWork>=0)arriveAt(startWork);buildStart();if(!BUILD.on)setTimeout(welcomeShow,350)}; // (with the construction, the welcome waits until the gallery is complete)
 // the welcome title, once the gallery is complete, then the walking guide
 function introDone(){document.body.classList.remove('introseq')} // then the series names, Previous / Next and the controls fade in
 function welcomeShow(){const w=$('welc');w.classList.remove('go');void w.offsetWidth;w.classList.add('go');document.body.classList.add('welcoming');
@@ -3065,11 +3028,12 @@ function buildEnd(){const B=BUILD;if(!B.on)return;B.on=false;setTimeout(welcomeS
  for(const o of [B.L,B.Pt]){scene.remove(o);o.geometry.dispose();o.material.dispose()}
  B.arts.forEach(a=>{a.pg.visible=true;a.m.opacity=1;if(a.m.transparent){a.m.transparent=false;a.m.needsUpdate=true}a.pg.scale.setScalar(1);a.pg.children.forEach(o=>o.visible=o!==a.lb||!a.gold)})} // (exactly as they were: unlit, full colour)
 // ---- as you come in: a small animated guide showing that you can walk forward and explore (a finger swiping up on a phone; the
-// mouse wheel and the up key on a laptop). It goes as soon as you walk, or after a few seconds; once you have walked, it isn't shown again.
+// mouse wheel and the up key on a laptop). It goes as soon as you walk, or after a few seconds. On a laptop, once you have walked it isn't
+// shown again; on a phone it comes every visit, a moment after you come in: a thumb pushing the stick that appears under it.
 let coachT=0;const coachSeen=()=>{try{return localStorage.getItem('ahWalked')==='1'}catch(e){return false}};
-function coachShow(){if(coachSeen()||open||listOpen)return;const c=$('coach');
- c.querySelector('.cg').innerHTML=COARSE?'<svg class="chev" viewBox="0 0 14 9" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M1 8l6-6 6 6"/></svg><span class="swp"><i></i></span>':'<span class="mouse"><i></i></span><span class="or">or</span><span class="key">↑</span>';
- c.querySelector('p').textContent=COARSE?'Swipe up to walk · down to go back · sideways to look around':'Scroll or press ↑ to walk · drag to look around';
+function coachShow(){if(!COARSE&&coachSeen()||coachShow.done||open||listOpen)return;coachShow.done=true;const c=$('coach'); // (a phone: every visit, once)
+ c.querySelector('.cg').innerHTML=COARSE?'<span class="stk"><i><svg viewBox="0 0 24 26" fill="currentColor"><path d="M10.2 3.2a1.9 1.9 0 0 1 3.8 0v7.3l.9-.1a1.9 1.9 0 0 1 2.1 1.5l.1.4.6-.1a1.9 1.9 0 0 1 2.2 1.8v3.6a6.2 6.2 0 0 1-6.2 6.2h-2.2a6.2 6.2 0 0 1-5-2.5l-3-4a1.7 1.7 0 0 1 2.6-2.2l2.1 2V3.2z"/></svg></i></span>':'<span class="mouse"><i></i></span><span class="or">or</span><span class="key">↑</span>';
+ c.querySelector('p').textContent=COARSE?'Touch and drag anywhere to walk · sideways to turn':'Scroll or press ↑ to walk · drag to look around';
  c.hidden=false;document.body.classList.add('coaching');requestAnimationFrame(()=>c.classList.add('on'));$('hint').classList.add('fade');clearTimeout(coachT);coachT=setTimeout(coachHide,8000)}
 function coachHide(){const c=$('coach');if(c.hidden)return;c.classList.remove('on');document.body.classList.remove('coaching');clearTimeout(coachT);setTimeout(()=>{c.hidden=true;introDone()},900)}
 function coachDone(){try{localStorage.setItem('ahWalked','1')}catch(e){}coachHide()} // they've walked: no need to show it again
@@ -4231,9 +4195,8 @@ const FMP=(()=>{
 (function loop(t){requestAnimationFrame(loop);const raw=(t-last)/1000,dt=Math.max(0,Math.min(raw,.05));last=t; // (the first frame after loading can report a time before the last one: never a negative step)
  const k=1-Math.exp(-dt*14);yaw+=(tyaw-yaw)*k;pitch+=(tpitch-pitch)*k;
  if(!open&&!listOpen&&glide&&!glide.lock&&(K.f||K.b||K.l||K.r||K.tl||K.tr||J.x||J.y))glide=null; // taking the controls ends a glide
-if(markT<1.4){markT+=dt;mark.material.opacity=.9*Math.max(0,1-markT/1.4)}
- if(glide||K.f||K.b||K.l||K.r||K.tl||K.tr||J.x||J.y)RL.on=false; // any other way of moving takes you off the rail
- if(glide&&!open&&!listOpen)glideStep(dt);else if(RL.on&&!open&&!listOpen)railStep(dt);else if(!open&&!listOpen){const fw=Math.max(-1,Math.min(1,K.f-K.b-J.y)),st=K.r-K.l,n=Math.max(1,Math.hypot(fw,st)),a=1-Math.exp(-dt*7);
+if(!markHold&&markT<1.4){markT+=dt;mark.material.opacity=.9*Math.max(0,1-markT/1.4)}
+  if(glide&&!open&&!listOpen)glideStep(dt);else if(!open&&!listOpen){const fw=Math.max(-1,Math.min(1,K.f-K.b-J.y)),st=K.r-K.l,n=Math.max(1,Math.hypot(fw,st)),a=1-Math.exp(-dt*7);
   tyaw-=Math.max(-1,Math.min(1,K.tr-K.tl+J.x))*TURN*dt; // arrow keys, the on-screen ◀ ▶ and the thumb stick turn
   vel.x+=(st/n*3.1-vel.x)*a;vel.y+=(fw/n*(J.t?4.2:3.1)-vel.y)*a;
   const px=cam.position.x,pz=cam.position.z;
