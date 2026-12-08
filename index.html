@@ -43,9 +43,7 @@ canvas{display:block;width:100%;height:100%}
 #shc span{font-family:var(--serif);font-style:italic;font-size:18px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#shc button{background:none;border:1px solid var(--ink);color:var(--ink);font:11px var(--sans);letter-spacing:.16em;text-transform:uppercase;padding:9px 12px;cursor:pointer;white-space:nowrap}
 #coach{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 118px);transform:translate(-50%,10px);display:flex;flex-direction:column;align-items:center;gap:12px;z-index:2;pointer-events:none;opacity:0;transition:opacity .9s ease,transform .9s ease}
 #coach.on{opacity:1;transform:translate(-50%,0)}#ttl{transition:opacity .6s ease}body.coaching #ttl,body.welcoming #ttl{opacity:0}
-#pn,#pad,#tj{position:fixed;left:0;top:0;width:128px;height:128px;margin:-64px 0 0 -64px;border-radius:50%;border:1px solid rgba(243,236,224,.42);background:radial-gradient(closest-side,rgba(18,15,12,.08),rgba(18,15,12,.26));pointer-events:none;z-index:3;opacity:0;transform:scale(.85);transition:opacity .25s ease,transform .25s ease}
-#tj.on{opacity:1;transform:scale(1)}#tj i{position:absolute;left:50%;top:50%;width:46px;height:46px;margin:-23px 0 0 -23px;border-radius:50%;background:rgba(243,236,224,.82);box-shadow:0 2px 10px rgba(0,0,0,.35)}
-#joy,#who{transition:opacity .9s ease}body.introseq #ttl,body.introseq #pn,body.introseq #pad,body.introseq #joy,body.introseq #who{opacity:0!important;pointer-events:none} /* coming in: names and buttons wait for the welcome and the walking hint */#coach[hidden]{display:none}
+#pn,#pad,#joy,#who{transition:opacity .9s ease}body.introseq #ttl,body.introseq #pn,body.introseq #pad,body.introseq #joy,body.introseq #who{opacity:0!important;pointer-events:none} /* coming in: names and buttons wait for the welcome and the walking hint */#coach[hidden]{display:none}
 #coach .cg{display:flex;align-items:center;gap:16px;padding:16px 22px;border-radius:999px;background:rgba(14,12,11,.5);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:#f3ece0}
 #coach p{margin:0;padding:7px 16px;border-radius:999px;background:rgba(14,12,11,.5);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:#f3ece0;font:italic 17px var(--serif);letter-spacing:.02em;text-align:center;white-space:nowrap}
 .swp{position:relative;width:34px;height:64px}.swp::before{content:'';position:absolute;left:50%;top:6px;bottom:6px;width:1px;background:currentColor;opacity:.3}
@@ -305,7 +303,7 @@ button.pri:disabled{opacity:.5;cursor:default}button.pri:disabled:hover{backgrou
  #heroArt{top:max(24vh,185px);width:auto}#heroImg{width:auto;height:auto;max-height:min(42vh,calc(100vh - max(24vh,185px) - 300px));max-width:86vw}#heroArt figcaption{left:auto;right:0;bottom:-54px}
  #intro .alts{gap:6px 22px}#intro .vals{font-size:8.5px;letter-spacing:.2em;line-height:1.7;margin:14px 0 0}
  #stTitle{padding:6vh 20px 0}#stTitle img{height:min(10vh,92px)!important;margin-bottom:8px!important}#stTitle p{margin-bottom:0!important;font-size:15px;padding:0 12px}
- #stTitle .vals{font-size:8.5px;letter-spacing:.2em;line-height:1.7;padding:0 20px;bottom:calc(34px + 14vh + env(safe-area-inset-bottom,0px))}#stTitle .go{bottom:28vh}
+ #stTitle .vals{font-size:8.5px;letter-spacing:.2em;line-height:1.7;padding:0 20px;bottom:calc(env(safe-area-inset-bottom,0px) + 96px)}#stTitle .go{bottom:calc(env(safe-area-inset-bottom,0px) + 146px)} /* (in px from the bottom, not vh: a phone browser's vh counts its hidden address bar too) */
  #intro.s3d #stTitle::before{background:linear-gradient(180deg,rgba(12,11,10,.94),rgba(12,11,10,.6) 30%,rgba(12,11,10,0) 50%)}}
 /* the curtain: the name first, then the light comes up on the painting, then the way in (after the reveal everything is as above) */
 @media (max-height:760px) and (min-aspect-ratio:1/1){#intro>.vals{display:none}#heroImg{max-height:calc(100vh - max(28vh,205px) - 190px)}}
@@ -353,7 +351,7 @@ button.pri:disabled{opacity:.5;cursor:default}button.pri:disabled:hover{backgrou
 #cp{margin-top:18px;font-size:13px;color:var(--mute);display:flex;gap:10px;align-items:center;flex-wrap:wrap}#cp button{background:none;border:1px solid var(--ln);color:var(--ink);font:11px var(--sans);letter-spacing:.12em;padding:5px 10px}
 @media(max-width:760px){#ttl{bottom:calc(env(safe-area-inset-bottom,0px) + 168px);font-size:24px}}
 </style>
-<div id="intro"><div id="hero" aria-hidden="true"><figure id="heroArt"><i class="lamp"></i><span class="fr"><img id="heroImg" alt="" data-fb="https://res.cloudinary.com/wbwvb4sk/image/upload/w_1100,q_auto,f_auto/v1786597524/Mother_and_Child_-_3_1.jpg" fetchpriority="high" decoding="async" onload="this.classList.add('in');this.closest('figure').classList.add('ok')"></span><figcaption><b></b><span></span></figcaption></figure></div><div id="story" aria-label="The story of a painting"><canvas id="stc" aria-hidden="true"></canvas><div id="st3ov" aria-hidden="true"></div><canvas id="stB" aria-hidden="true"></canvas><div id="stTitle"><img src="assets/logo-lockup-white.webp" alt="Anjaan’s Art House"><p>A place where art is not only seen, but experienced.</p><small class="vals">Original works · Certificate of authenticity · Shipped worldwide</small><div class="go"><span id="stGo">Scroll to begin</span><i></i></div></div><div id="stScrim"></div><div id="stCap" aria-live="polite"><small></small><span></span></div><button id="stSkip" type="button">Skip</button><div id="stWait">Preparing the gallery<b><i></i></b></div><div id="stJour"><b id="stProg"><i></i></b></div></div><small>Anjaan Vivek</small><h1>Anjaan’s Art House</h1><img class="lockup" src="assets/logo-lockup-white.webp" alt="Anjaan’s Art House"><p>A place where art is not only seen, but experienced.</p><small class="vals">Original works · Certificate of authenticity · Shipped worldwide</small><div id="shared" hidden><img id="shImg" alt=""><small>Shared with you</small><b id="shT"></b></div><input id="vname" type="text" maxlength="16" autocomplete="given-name" placeholder="Your first name (optional)" aria-label="Your first name, shown to other visitors (optional)" hidden><small id="vnote" hidden>Other visitors see it when they point at you</small><button class="pri" id="enter" disabled>Preparing the gallery</button><div id="ld"><i></i></div><div class="alts"><button class="alt" id="abIntro" type="button">About the artist</button><button class="alt" id="lstIntro" type="button">View as list</button><button class="alt" id="stReplay" type="button">Watch the story</button><button class="alt notr" id="lngI" type="button" lang="hi"></button></div></div>
+<div id="intro"><div id="hero" aria-hidden="true"><figure id="heroArt"><i class="lamp"></i><span class="fr"><img id="heroImg" alt="" data-fb="https://res.cloudinary.com/wbwvb4sk/image/upload/w_1100,q_auto,f_auto/v1786597524/Mother_and_Child_-_3_1.jpg" fetchpriority="high" decoding="async" onload="this.classList.add('in');this.closest('figure').classList.add('ok');if(window.fitHero)fitHero()"></span><figcaption><b></b><span></span></figcaption></figure></div><div id="story" aria-label="The story of a painting"><canvas id="stc" aria-hidden="true"></canvas><div id="st3ov" aria-hidden="true"></div><canvas id="stB" aria-hidden="true"></canvas><div id="stTitle"><img src="assets/logo-lockup-white.webp" alt="Anjaan’s Art House"><p>A place where art is not only seen, but experienced.</p><small class="vals">Original works · Certificate of authenticity · Shipped worldwide</small><div class="go"><span id="stGo">Scroll to begin</span><i></i></div></div><div id="stScrim"></div><div id="stCap" aria-live="polite"><small></small><span></span></div><button id="stSkip" type="button">Skip</button><div id="stWait">Preparing the gallery<b><i></i></b></div><div id="stJour"><b id="stProg"><i></i></b></div></div><small>Anjaan Vivek</small><h1>Anjaan’s Art House</h1><img class="lockup" src="assets/logo-lockup-white.webp" alt="Anjaan’s Art House"><p>A place where art is not only seen, but experienced.</p><small class="vals">Original works · Certificate of authenticity · Shipped worldwide</small><div id="shared" hidden><img id="shImg" alt=""><small>Shared with you</small><b id="shT"></b></div><input id="vname" type="text" maxlength="16" autocomplete="given-name" placeholder="Your first name (optional)" aria-label="Your first name, shown to other visitors (optional)" hidden><small id="vnote" hidden>Other visitors see it when they point at you</small><button class="pri" id="enter" disabled>Preparing the gallery</button><div id="ld"><i></i></div><div class="alts"><button class="alt" id="abIntro" type="button">About the artist</button><button class="alt" id="lstIntro" type="button">View as list</button><button class="alt" id="stReplay" type="button">Watch the story</button><button class="alt notr" id="lngI" type="button" lang="hi"></button></div></div>
 <script>var TEST_SITE=true;/* TEST_SITE: while testing with friends the live site shows what your own computer shows: the sample paintings (guest halls, Salon, Golden Frames), the artists phase, and the story film on every visit. Set it to false before going public */try{var q=new URLSearchParams(location.search),s=q.get('story');var I=document.getElementById('intro');if(s==='3d'){I.classList.add('story','s3d');document.documentElement.classList.add('st3')}else if(s==='on'||s!=='off'&&!q.has('work')&&(TEST_SITE||!localStorage.getItem('ahStory')&&!matchMedia('(prefers-reduced-motion: reduce)').matches))I.classList.add('story');I.classList.add('cur');if(sessionStorage.getItem('ahCur')||matchMedia('(prefers-reduced-motion: reduce)').matches)I.classList.add('now');sessionStorage.setItem('ahCur','1');['pointerdown','keydown','wheel','touchstart'].forEach(function(t){addEventListener(t,function(){I.classList.add('now')},{once:true,passive:true})})}catch(e){}</script>
 <div id="top"><button id="brand" type="button" aria-label="Anjaan’s Art House: back to the start"><img class="logoM" src="assets/logo-mark-white.webp" alt=""><span><b>Anjaan’s</b><i>Art House</i></span></button><nav id="nav" aria-label="Gallery"><select id="sel" aria-label="Jump to a collection"></select><button id="colB" class="nl" type="button" aria-haspopup="true" aria-expanded="false">Collections<svg viewBox="0 0 10 6" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M1 1l4 4 4-4"/></svg></button><button id="houseB" class="nl" type="button" aria-haspopup="true" aria-expanded="false">The House<svg viewBox="0 0 10 6" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M1 1l4 4 4-4"/></svg></button><button id="lst" class="nl" type="button">View as list</button><span class="sep"></span><button id="snd" class="ic" type="button" aria-label="Sound: on" title="Sound"><span class="eq"><i></i><i></i><i></i><i></i></span></button><button id="lng" class="ic notr" type="button"></button><button id="th2" class="ic" type="button" aria-label="Switch to light" title="Light / dark"></button><button id="menuB" class="ic" type="button" aria-label="Menu" aria-haspopup="true" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M4 9h16M8 15h12"/></svg></button></nav><div id="colP" role="menu" aria-label="Collections"></div><div id="houseP" role="menu" aria-label="The House"></div></div>
 <div id="nameAsk" hidden role="dialog" aria-label="Your name"><span>How should other visitors see you?</span><input id="naIn" type="text" maxlength="16" autocomplete="given-name" placeholder="Your first name"><button id="naOk" type="button">Done</button><button id="naX" type="button" aria-label="Not now">×</button></div><div id="ttl"></div><div id="welc" aria-hidden="true"><small>Welcome to</small><b>Anjaan’s Art House</b></div><div id="coach" hidden aria-live="polite"><div class="cg"></div><p></p></div><div id="shc" hidden><span id="shcT"></span><button id="shcB" type="button">View its story</button></div>
@@ -496,7 +494,7 @@ const LIVE_URL='';
 // Background music. Left empty, a very calm piano with soft strings is played by the browser itself. For a real recording instead,
 // put the address of a royalty-free (or commissioned) MP3 here, e.g. 'https://res.cloudinary.com/.../video/upload/gallery-music.mp3'.
 const MUSIC_URL='',MUSIC_VOL=.5; // MUSIC_VOL: 0 (silent) to 1
-const S=1.9,IN=.0254,H=5.6,FW=.045,MT=.03,EYE=2.00,WC=8,GAPW=.5,LBL=.95;
+const S=1.9,IN=.0254,H=5.6,FW=.045,MT=.03,EYE=2.00,WC=6,GAPW=.5,LBL=.95;
 const $=id=>document.getElementById(id);
 // ---- languages: English, and Hindi. The page is written in English; each piece of interface text shown is looked up here and
 // shown in the visitor's language (painting titles, stories, materials and sizes stay as the artist wrote them). DRAFT Hindi:
@@ -544,13 +542,13 @@ const I18N={hi:{w:{
  'The live camera is not available here. You can take a photo of your wall instead.':'यहाँ लाइव कैमरा उपलब्ध नहीं है। आप इसकी जगह अपनी दीवार की फ़ोटो ले सकते हैं।',
  'Point at your wall from about {d} m away. Drag the painting to move it; pinch if it looks too big or too small.':'दीवार से लगभग {d} मीटर दूर से कैमरा दीवार की ओर करें। पेंटिंग खिसकाने के लिए खींचें; बहुत बड़ी या छोटी लगे तो पिंच करें।',
  'Size estimated from the camera. For an exact size, drag the gold markers to the ends of something you know and enter its width.':'आकार कैमरे से अनुमानित है। सटीक आकार के लिए सुनहरे निशानों को किसी ज्ञात चीज़ के दोनों सिरों पर खींचें और उसकी चौड़ाई लिखें।',
- 'Touch and drag anywhere to walk · sideways to turn · Tap a work to see its story':'चलने के लिए कहीं भी छूकर खींचें · मुड़ने के लिए बगल में · कहानी देखने के लिए किसी कृति पर टैप करें','Sound':'ध्वनि','Sound: on':'ध्वनि: चालू','Sound: off':'ध्वनि: बंद','Light / dark':'उजला / गहरा','Switch to light':'उजले रूप में देखें','Switch to dark':'गहरे रूप में देखें','Menu':'मेनू',
+ 'Swipe up to walk · sideways to look around · Tap a work to see its story':'चलने के लिए ऊपर स्वाइप करें · चारों ओर देखने के लिए बगल में · कहानी देखने के लिए किसी कृति पर टैप करें','Sound':'ध्वनि','Sound: on':'ध्वनि: चालू','Sound: off':'ध्वनि: बंद','Light / dark':'उजला / गहरा','Switch to light':'उजले रूप में देखें','Switch to dark':'गहरे रूप में देखें','Menu':'मेनू',
  'Jump to a collection':'किसी संग्रह पर जाएँ','Anjaan’s Art House: back to the start':'Anjaan’s Art House: शुरुआत पर लौटें','Gallery':'गैलरी','Walk the gallery':'गैलरी में घूमें',
  'Previous':'पिछली','Next':'अगली','‹ Previous':'‹ पिछली','Next ›':'अगली ›','Previous painting':'पिछली पेंटिंग','Next painting':'अगली पेंटिंग',
  'Walk forward':'आगे चलें','Walk back':'पीछे चलें','Turn left':'बाएँ मुड़ें','Turn right':'दाएँ मुड़ें','Walk: push up or down to walk, left or right to turn':'चलना: ऊपर-नीचे से चलें, बाएँ-दाएँ से मुड़ें',
  'Scroll, the arrow keys or a click on the floor to walk · Drag to look around · Click a work to see its story':'चलने के लिए स्क्रॉल करें, तीर वाली कुंजियाँ दबाएँ या फ़र्श पर क्लिक करें · चारों ओर देखने के लिए खींचें · किसी कृति की कहानी के लिए उस पर क्लिक करें',
  'Swipe up or down to walk, or drag and hold to keep walking · Swipe sideways to look around · Tap a work to see its story':'चलने के लिए ऊपर या नीचे स्वाइप करें, या चलते रहने के लिए खींचकर रोके रखें · चारों ओर देखने के लिए बगल में स्वाइप करें · किसी कृति की कहानी के लिए उसे छुएँ',
- 'Swipe up to walk, hold to keep going · sideways to look around':'चलने के लिए ऊपर स्वाइप करें, चलते रहने के लिए रोके रखें · चारों ओर देखने के लिए बगल में','Touch and drag anywhere to walk · sideways to turn':'चलने के लिए कहीं भी छूकर खींचें · मुड़ने के लिए बगल में','Scroll or press ↑ to walk · drag to look around':'चलने के लिए स्क्रॉल करें या ↑ दबाएँ · चारों ओर देखने के लिए खींचें','or':'या',
+ 'Swipe up to walk, hold to keep going · sideways to look around':'चलने के लिए ऊपर स्वाइप करें, चलते रहने के लिए रोके रखें · चारों ओर देखने के लिए बगल में','Swipe up to walk · down to go back · sideways to look around':'चलने के लिए ऊपर स्वाइप करें · वापस जाने के लिए नीचे · चारों ओर देखने के लिए बगल में','Scroll or press ↑ to walk · drag to look around':'चलने के लिए स्क्रॉल करें या ↑ दबाएँ · चारों ओर देखने के लिए खींचें','or':'या',
  'Other visitors see it when they point at you':'दूसरे दर्शक आप पर पॉइंटर रखने पर इसे देखते हैं','Your first name, shown to other visitors (optional)':'आपका पहला नाम, जो दूसरे दर्शकों को दिखेगा (वैकल्पिक)','Your first name (optional)':'आपका पहला नाम (वैकल्पिक)',
  // the menu
  'The Artist':'कलाकार','About the Artist':'कलाकार के बारे में','About the artist':'कलाकार के बारे में','Rooms & Commissions':'कक्ष और कमीशन','Sketches':'रेखाचित्र','Custom Work':'आपके लिए बनी कृति','The Salon':'सैलॉन','The Salon (upstairs)':'सैलॉन (ऊपर)',
@@ -699,6 +697,15 @@ EXH.forEach(e=>{e.sec=SECS.push(e.title)-1;GUESTS.add(e.sec);
 const GRD=ARTISTS?(GRAND.length||EXHIBITIONS.length?[...GRAND,...EXHIBITIONS]:HALL_DEMO?sampleGrand():[]).filter(e=>e&&e.works&&e.works.length):[],GRANDS=new Set();
 GRD.forEach(e=>{e.sec=SECS.push(e.artist)-1;GRANDS.add(e.sec);
  e.works.forEach(w=>ART.push({t:w.t,sec:e.sec,y:w.y||'',wi:w.wi,hi:w.hi,mat:w.mat||'',sold:w.sold||0,img:w.img||[],b:w.b||[],price:w.price,grand:true,guest:e,demo:!!e.demo,gen:w.gen}))});
+// the front painting always fits between the name above it and the way in below it, on any phone (whatever its real screen height with the
+// browser's bars, and however tall the painting): if there isn't room it is shown smaller (never cropped), so nothing ever overlaps it
+function fitHero(){const im=document.getElementById('heroImg'),fig=im&&im.closest('figure');if(!fig||!im.naturalWidth)return;im.style.maxHeight='';
+ const f=fig.getBoundingClientRect();if(!f.height)return;const vis=e=>!!e&&e.getClientRects().length>0&&getComputedStyle(e).visibility!=='hidden';
+ let lim=innerHeight;for(const q of ['#stTitle .go','#stTitle .vals','#intro>#enter','#intro>.vals','#intro>.alts']){const e=document.querySelector(q);if(vis(e)){const t=e.getBoundingClientRect().top;if(t>f.top+80&&t<lim)lim=t}}
+ const c=fig.querySelector('figcaption'),below=vis(c)?Math.max(0,c.getBoundingClientRect().bottom-f.bottom):0,ih=im.getBoundingClientRect().height,room=lim-18-below-(f.height-ih)-f.top;
+ if(ih>room)im.style.maxHeight=Math.max(110,Math.floor(room))+'px'}
+addEventListener('resize',fitHero);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fitHero);setTimeout(fitHero,0);
+new MutationObserver(()=>fitHero()).observe(document.getElementById('intro'),{attributes:true,attributeFilter:['class']}); // (the story's title, or the usual opening)
 // the front page's painting: a different one on every visit, drawn fairly from every artist's available works (no sold works, no samples)
 {const hi=document.getElementById('heroImg'),fc=hi&&hi.closest('figure').querySelector('figcaption');
  if(hi&&!hi.getAttribute('src')){const pool=ART.filter(a=>!a.demo&&!a.sold&&!a.gen&&a.img&&a.img.length),a=pool[Math.floor(Math.random()*pool.length)];
@@ -2624,34 +2631,30 @@ const pick=(x,y,occ)=>{ray.setFromCamera({x:x/innerWidth*2-1,y:-y/innerHeight*2+
 const peerHits=[],peerAt=()=>{const h=ray.intersectObjects(peerHits.filter(m=>m.userData.p.a>.5&&!m.userData.p.block))[0];return h&&h.distance<pickD?h.object.userData.p:null};
 let tipT=0;const tipAt=(s,x,y,ms)=>{clearTimeout(tipT);tip.textContent=s;tip.style.left=Math.min(x+14,innerWidth-160)+'px';tip.style.top=y+14+'px';tip.style.display='block';if(ms)tipT=setTimeout(()=>tip.style.display='none',ms)};
 // ---- walking by scrolling, on a laptop: the mouse wheel or a trackpad glides forward and back, like scrolling a page.
-// (On a phone, touching and dragging works as a thumb stick instead: see the pointer handlers below.)
+// (On a phone, a swipe up walks on along the gallery's walking order instead: see the rail, after Next / Previous.)
 // SCR.d: the distance still to glide (metres), taken up smoothly frame by frame
 const SCR={d:0};
-const TJ=document.createElement('div');TJ.id='tj';TJ.innerHTML='<i></i>';document.body.append(TJ);
-const TJ_R=()=>Math.max(56,Math.min(84,innerWidth*.19)); // how far the thumb goes for full speed (px)
-const tjOn=(x,y)=>{TJ.style.left=x+'px';TJ.style.top=y+'px';TJ.firstChild.style.transform='';TJ.classList.add('on')};
-const tjKnob=(x,y)=>{TJ.firstChild.style.transform='translate('+x+'px,'+y+'px)'};
-const tjOff=()=>TJ.classList.remove('on');
 const scrollBy=m=>{if(open||listOpen||glide&&glide.lock)return;coachDone();if(glide)glide=null;stopAt=-1;SCR.d=Math.max(-5,Math.min(5,SCR.d+m))};
 dom.addEventListener('wheel',e=>{e.preventDefault();const dy=e.deltaMode===1?e.deltaY*16:e.deltaMode===2?e.deltaY*innerHeight:e.deltaY;scrollBy(-dy*.006)},{passive:false});
 dom.addEventListener('pointerdown',e=>{if(dr&&dr.touch&&e.pointerType!=='mouse')return; // a second finger: the first one keeps the controls
- dr={id:e.pointerId,x:e.clientX,y:e.clientY,sx:e.clientX,sy:e.clientY,touch:e.pointerType!=='mouse',mode:null};if(e.pointerType!=='mouse')SCR.d=0;dom.style.cursor='grabbing';tip.style.display='none'});
+ dr={id:e.pointerId,x:e.clientX,y:e.clientY,sx:e.clientX,sy:e.clientY,touch:e.pointerType!=='mouse',mode:null};if(e.pointerType!=='mouse'){SCR.d=0;if(RL.tg!=null&&RL.on){RL.tg=null;RL.v=0}}dom.style.cursor='grabbing';tip.style.display='none'});
 dom.addEventListener('pointermove',e=>{
- // phone: touch anywhere and drag, and hold: a thumb stick wherever the thumb lands. Up walks forward, down walks back, sideways
- // turns (a diagonal does both); the further from where it touched, the faster. A ring under the thumb shows it. A tap still opens a work.
+ // phone, one thumb: swipe up (or down) to walk on (or back) along the walking order, like scrolling a page (see the rail below);
+ // drag sideways to look around. Which one is decided by the first few pixels. A tap still opens a work.
  if(dr&&dr.touch){if(e.pointerId!==dr.id)return;const ox=e.clientX-dr.sx,oy=e.clientY-dr.sy;
-  if(!dr.mode&&Math.hypot(ox,oy)>10&&!open&&!listOpen){dr.mode='joy';coachDone();if(glide&&!glide.lock)glide=null;stopAt=-1;SCR.d=0;tjOn(dr.sx,dr.sy)}
-  if(dr.mode==='joy'){const R=TJ_R(),d=Math.hypot(ox,oy),k=d>R?R/d:1;tjKnob(ox*k,oy*k);J.t=true;J.x=joyAxis(ox*k/R)*.8;J.y=joyAxis(oy*k/R)}
+  if(!dr.mode&&Math.hypot(ox,oy)>10&&!open&&!listOpen){coachDone();dr.mode=glide&&glide.lock?'x':Math.abs(oy)>Math.abs(ox)*.9?'rail':'look';if(dr.mode==='rail'){J.t=true;railGrab(e.clientY,oy<0?1:-1)}}
+  if(dr.mode==='rail')railMove(e.clientY);
+  else if(dr.mode==='look'){const d=(e.clientX-dr.x)*.0052;if(RL.on)RL.look=Math.max(-1.6,Math.min(1.6,RL.look+d));else tyaw+=d}
   dr.x=e.clientX;dr.y=e.clientY;return}
  if(dr){tyaw-=(e.clientX-dr.x)*.0045;tpitch=Math.max(-.5,Math.min(.5,tpitch-(e.clientY-dr.y)*.0045));dr.x=e.clientX;dr.y=e.clientY;return}
  if(e.pointerType!=='mouse')return;const i=pick(e.clientX,e.clientY),pp=peerAt();
  if(pp){hov=-2;dom.style.cursor='default';tipAt(pp.name||'Visitor',e.clientX,e.clientY);return} // a visitor's name shows while you point at them
  if(i!==hov){hov=i;dom.style.cursor=i>=0?'pointer':'grab'}
  if(i>=0){tip.textContent=i===MID?(ADVISOR.name||'Your gallery advisor')+' · ask anything':i===SID?(AUCTION?'Forthcoming auction':'Private viewing'):i===AID?'About the Artist':i===CID?CUSTOM.title:i===BID?'Pictorial Biography':i>=SKID?SKETCHES[i-SKID].t:ART[i].t;tip.style.left=e.clientX+14+'px';tip.style.top=e.clientY+14+'px';tip.style.display='block'}else tip.style.display='none'});
-const tjEnd=()=>{if(J.t){J.t=false;J.x=J.y=0}tjOff()};
-dom.addEventListener('pointercancel',e=>{if(dr&&e.pointerId===dr.id){dr=null;tjEnd()}});
-dom.addEventListener('pointerup',e=>{if(dr&&dr.touch&&e.pointerId!==dr.id)return;dom.style.cursor='grab';if(dr&&dr.mode==='joy')tjEnd();
-if(dr&&dr.mode!=='joy'&&Math.hypot(e.clientX-dr.sx,e.clientY-dr.sy)<6){const i=pick(e.clientX,e.clientY,true),pp=peerAt();
+const thumbEnd=()=>{if(dr&&dr.mode==='rail')railLet();J.t=false};
+dom.addEventListener('pointercancel',e=>{if(dr&&e.pointerId===dr.id){thumbEnd();dr=null}});
+dom.addEventListener('pointerup',e=>{if(dr&&dr.touch&&e.pointerId!==dr.id)return;dom.style.cursor='grab';if(dr&&dr.touch)thumbEnd();
+if(dr&&!dr.mode&&Math.hypot(e.clientX-dr.sx,e.clientY-dr.sy)<6){const i=pick(e.clientX,e.clientY,true),pp=peerAt();
  if(pp)tipAt(pp.name||'Visitor',e.clientX,e.clientY,2200);else if(i>=0)goSee(i);else{const q=floorAt(e.clientX,e.clientY);if(q)walkTo(q)}}dr=null}); // a tap on a visitor shows their name for a moment
 // phone: a thumb stick. Push up/down to walk, left/right to turn (diagonal does both); the further you push, the faster.
 // The rest of the screen still drags to look around, and a tap on a work still opens it.
@@ -2740,10 +2743,10 @@ let wasDeep=false;
 function liftFrame(dt){if(!ATR)return;const c=cam.position,[a,b]=AF.W2R(c.x,c.z),inShaft=a>2.2&&a<5&&b>10.2&&b<12.8;
  if(inShaft){LIFT.y=Math.max(0,Math.min(FL,camFy));LIFT.ty=LIFT.y}
  else{if(Math.hypot(a-3.6,b-11.5)<9)LIFT.ty=LV*FL;const d=LIFT.ty-LIFT.y;LIFT.y+=Math.sign(d)*Math.min(Math.abs(d),dt*2.4)}
- const moving=!!(glide&&inShaft);
+ const moving=!!((glide||RL.on)&&inShaft); // (scrolling up the shaft on a phone moves it too)
  for(const L of [0,1]){const want=!moving&&Math.abs(LIFT.y-L*FL)<.01?1:0;LIFT.open[L]+=(want-LIFT.open[L])*Math.min(1,dt*4);if(Math.abs(want-LIFT.open[L])<.005)LIFT.open[L]=want}
  LIFT.cab.position.y=LIFT.y;for(const [L,g,s] of LIFT.doors)g.position.x=g.userData.x0+s*LIFT.open[L]*.66;
- const deep=!glide&&ATREG.some(R=>R.cab===LV&&R.in(c.x,c.z))&&(LV?b<12.1:b>10.7);
+ const deep=!glide&&!RL.on&&ATREG.some(R=>R.cab===LV&&R.in(c.x,c.z))&&(LV?b<12.1:b>10.7);
  if(deep&&!wasDeep){wasDeep=true;SCR.d=0;const [x,z]=AF.R2W(3.6,11.5),y0=LV*FL;glidePts([[c.x,c.z,y0],[x,z,y0],[x,z,FL-y0]],null,1.6,null,true)}
  if(!glide)wasDeep=deep}
 // each side room: a point in the hall in front of its doorway, the middle of the doorway, a point just inside
@@ -2820,7 +2823,31 @@ let glide=null;const wrapA=a=>a-Math.round(a/(2*Math.PI))*2*Math.PI;
 function glidePts(pts,face,speed,done,lock){const L=[0];
  for(let i=1;i<pts.length;i++)L.push(L[i-1]+Math.hypot(pts[i][0]-pts[i-1][0],pts[i][1]-pts[i-1][1],(pts[i][2]||0)-(pts[i-1][2]||0)));
  const tot=L[L.length-1];glide={pts,L,tot,T:Math.max(.7,tot/speed+.7),t:0,s:0,face,done,lock};vel.set(0,0)} // lock: a lift ride, which the controls don't interrupt
-function glideTo(x,z,face,speed,done,lv=LV){glidePts(route(cam.position.x,cam.position.z,x,z,lv),face,speed,done)}
+function glideTo(x,z,face,speed,done,lv=LV){glidePts(wayAround(route(cam.position.x,cam.position.z,x,z,lv)),face,speed,done)}
+// route() goes straight across each room, and a few rooms curve (the Founder's Wing), so a straight line can cut through a wall.
+// wayAround keeps each such stretch inside: it finds a way across a grid of the places you can stand (A*, keeping toward the middle,
+// away from walls), then straightens it wherever a straight line is clear. Stretches that are clear already are left as they are.
+const okAt=(x,z,lv)=>REG.some(R=>(R.lv==='st'||(R.lv||0)===lv)&&R.in(x,z));
+const clearAt=(A,B,lv)=>{const n=Math.max(1,Math.ceil(Math.hypot(B[0]-A[0],B[1]-A[1])/.2));for(let i=0;i<=n;i++){const u=i/n;if(!okAt(A[0]+(B[0]-A[0])*u,A[1]+(B[1]-A[1])*u,lv))return false}return true};
+function aroundWalls(A,B,lv){const h=.4,pad=10,x0=Math.min(A[0],B[0])-pad,z0=Math.min(A[1],B[1])-pad,W=Math.ceil((Math.abs(A[0]-B[0])+2*pad)/h)+1,H=Math.ceil((Math.abs(A[1]-B[1])+2*pad)/h)+1,N=W*H;
+ const za=zoneOf(A[0],A[1],lv),zb=zoneOf(B[0],B[1],lv),ok=new Uint8Array(N); // (staying in the room or rooms it joins: no shortcut through another)
+ for(let j=0;j<H;j++)for(let i=0;i<W;i++){const x=x0+i*h,z=z0+j*h;if(okAt(x,z,lv)){const q=zoneOf(x,z,lv);ok[j*W+i]=q===za||q===zb?1:0}}
+ const pen=new Float32Array(N);for(let j=0;j<H;j++)for(let i=0;i<W;i++){if(!ok[j*W+i])continue;let n=0;for(let b=-3;b<=3;b++)for(let a=-3;a<=3;a++){const ii=i+a,jj=j+b;if(ii<0||jj<0||ii>=W||jj>=H||!ok[jj*W+ii])n++}pen[j*W+i]=n*.012} // near a wall costs a little more
+ const near=q=>{const ci=Math.round((q[0]-x0)/h),cj=Math.round((q[1]-z0)/h);let best=-1,bd=1e9;for(let b=-4;b<=4;b++)for(let a=-4;a<=4;a++){const i=ci+a,j=cj+b;if(i<0||j<0||i>=W||j>=H||!ok[j*W+i])continue;const d=a*a+b*b;if(d<bd){bd=d;best=j*W+i}}return best};
+ const s0=near(A),s1=near(B);if(s0<0||s1<0)return null;const g=new Float32Array(N).fill(1e9),from=new Int32Array(N).fill(-1),done=new Uint8Array(N),hp=[];
+ const hx=c=>Math.hypot(c%W-s1%W,(c/W|0)-(s1/W|0)),push=(c,f)=>{hp.push([f,c]);let k=hp.length-1;while(k){const q=(k-1)>>1;if(hp[q][0]<=hp[k][0])break;[hp[q],hp[k]]=[hp[k],hp[q]];k=q}},
+  pop=()=>{const top=hp[0],e=hp.pop();if(hp.length){hp[0]=e;let k=0;for(;;){const l=2*k+1,r=l+1;let m=k;if(l<hp.length&&hp[l][0]<hp[m][0])m=l;if(r<hp.length&&hp[r][0]<hp[m][0])m=r;if(m===k)break;[hp[m],hp[k]]=[hp[k],hp[m]];k=m}}return top};
+ g[s0]=0;push(s0,hx(s0));while(hp.length){const [,c]=pop();if(done[c])continue;done[c]=1;if(c===s1)break;const ci=c%W,cj=c/W|0;
+  for(let b=-1;b<=1;b++)for(let a=-1;a<=1;a++){if(!a&&!b)continue;const i=ci+a,j=cj+b;if(i<0||j<0||i>=W||j>=H)continue;const n=j*W+i;if(!ok[n]||done[n])continue;
+   const ng=g[c]+(a&&b?1.414:1)*(1+pen[n]);if(ng<g[n]){g[n]=ng;from[n]=c;push(n,ng+hx(n))}}}
+ if(from[s1]<0&&s1!==s0)return null;const P=[];for(let c=s1;c>=0;c=from[c])P.push([x0+(c%W)*h,z0+(c/W|0)*h]);P.reverse();P[0]=[A[0],A[1]];P[P.length-1]=[B[0],B[1]];
+ const out=[P[0]];let i=0;while(i<P.length-1){let j=P.length-1;while(j>i+1&&!clearAt(P[i],P[j],lv))j--;out.push(P[j]);i=j}return out} // then straighten it
+function wayAround(P){const out=[];let i=0; // (a stretch that leaves the floor is bridged from the last point on it to the next one)
+ while(i<P.length){const A=P[i];out.push(A);if(i===P.length-1)break;const y=A[2]||0,lv=y>=FL/2?1:0,B=P[i+1];
+  if((y===0||y===FL)&&(B[2]||0)===y&&!clearAt(A,B,lv)){const za=zoneOf(A[0],A[1],lv);let j=i+1;while(j<P.length-1&&(P[j][2]||0)===y&&!(okAt(P[j][0],P[j][1],lv)&&zoneOf(P[j][0],P[j][1],lv)===za))j++; // (to the next point in the same room: a straight line may cross another)
+   const w=(P[j][2]||0)===y?aroundWalls(A,P[j],lv):null;if(w){for(const q of w.slice(1,-1))out.push([q[0],q[1],y]);i=j;continue}}
+  i++}
+ return out}
 function glideAt(g,s){let i=1;while(i<g.L.length-1&&g.L[i]<s)i++;const a=g.pts[i-1],b=g.pts[i],u=Math.min(1,(s-g.L[i-1])/((g.L[i]-g.L[i-1])||1));return [a[0]+(b[0]-a[0])*u,a[1]+(b[1]-a[1])*u,(a[2]||0)+((b[2]||0)-(a[2]||0))*u]}
 function glideStep(dt){const g=glide;g.t=Math.min(g.T,g.t+dt);const s=g.tot*(.5-.5*Math.cos(Math.PI*g.t/g.T)),v=(s-g.s)/(dt||1);g.s=s;
  const [x,z,gy]=glideAt(g,s),left=g.tot-s,[ax,az]=glideAt(g,Math.min(g.tot,s+.9));cam.position.x=x;cam.position.z=z;camFy=gy;LV=gy>=FL/2?1:0;
@@ -2851,9 +2878,10 @@ const ORDER=(()=>{const it=[],v=new THREE.Vector3();
 // After walking somewhere yourself, the first press takes you to the nearest work and carries on from there.
 const WING_ORDER=WING?ART.filter(a=>a.wing).sort((p,q)=>p.guest.hall-q.guest.hall).map(a=>a.i):[],navList=i=>ORDER.includes(i)?ORDER:WING_ORDER.includes(i)?WING_ORDER:null; // the guest halls' own order: Hall 1 round to Hall 8
 const isSal=i=>i<ART.length&&!!ART[i].salon,STOPS=FWAB?(()=>{const L=ORDER.filter(i=>!isSal(i)),f=L.findIndex(i=>i<ART.length&&ART[i].fw),g=L.length-L.slice().reverse().findIndex(i=>i<ART.length&&ART[i].fw);
- return f<0?[...L,AID,CID,...ORDER.filter(isSal)]:[...L.slice(0,f),AID,...L.slice(f,g),CID,...L.slice(g),...ORDER.filter(isSal)]})():[AID,...ORDER.filter(i=>!isSal(i)),CID,...ORDER.filter(isSal)]; // (with guest artists in the hall, the founder's walls come with his wing)let stopAt=-1; // the stop you were last taken to (-1: none yet)
+ return f<0?[...L,AID,CID,...ORDER.filter(isSal)]:[...L.slice(0,f),AID,...L.slice(f,g),CID,...L.slice(g),...ORDER.filter(isSal)]})():[AID,...ORDER.filter(i=>!isSal(i)),CID,...ORDER.filter(isSal)]; // (with guest artists in the hall, the founder's walls come with his wing)
+let stopAt=-1; // the stop you were last taken to (-1: none yet)
 let stopL=null; // the list stopAt counts in: Anjaan's walk (STOPS), or the guest halls' (WING_ORDER) while you are in the Exhibition Wing
-function stopGo(d){const c=cam.position,L=zoneOf(c.x,c.z)[0]==='Q'&&WING_ORDER.length?WING_ORDER:STOPS;if(L!==stopL){stopL=L;stopAt=-1}
+function stopGo(d){if(railGo(d))return;const c=cam.position,L=zoneOf(c.x,c.z)[0]==='Q'&&WING_ORDER.length?WING_ORDER:STOPS;if(L!==stopL){stopL=L;stopAt=-1}
  const away=k=>{const sp=spotFor(L[k]);return sp?Math.hypot(sp.x-c.x,sp.z-c.z)+Math.abs((sp.lv||0)-LV)*FL:1e9};let k;
  if(stopAt>=0&&(glide||away(stopAt)<1.5))k=stopAt+d; // still at (or on the way to) the last one: step on
  else{let b=0;L.forEach((id,j)=>{if(away(j)<away(b))b=j});const sp=spotFor(L[b]); // otherwise start from the nearest work:
@@ -2861,6 +2889,70 @@ function stopGo(d){const c=cam.position,L=zoneOf(c.x,c.z)[0]==='Q'&&WING_ORDER.l
  k=Math.max(0,Math.min(L.length-1,k));const sp=spotFor(L[k]);if(!sp||(k===stopAt&&!glide&&away(k)<.05))return;stopAt=k;
  glideTo(sp.x,sp.z,{yaw:sp.yaw,pitch:sp.pitch},Math.max(2.2,away(k)/2.8),null,sp.lv||0)} // never more than ~3.5 s
 $('pvw').onclick=()=>stopGo(-1);$('nxw').onclick=()=>stopGo(1);
+// ---- phone: walking by scrolling. One path (the rail) runs through every stop in the walking order Next follows, through the
+// doorways and up in the lift. A swipe up moves you along it the way a page scrolls: the walk follows the finger, a flick carries on,
+// and it comes to rest in front of the nearest work, facing it; a swipe down walks back. Between two works side by side you turn
+// from one to the next; on a longer way you look where you are going. Where you are and which way you face depend only on how far
+// along you are (RL.S), so scrolling back retraces the same steps. Distances count in "scroll units" (a long corridor counts for
+// less than its metres), so the next work is always about half a screen's swipe away.
+// A tap on the floor still walks anywhere; the next swipe brings you back onto the path first.
+const RL={on:false,S:0,v:0,tg:null,drag:null,look:0,r:null,joining:false},RAIL_K=8; // RAIL_K: scroll units per screen height of swipe
+let railW=innerWidth,railCache=new Map();
+addEventListener('resize',()=>{if(innerWidth===railW)return;railW=innerWidth;railCache=new Map();RL.on=false;RL.r=null}); // turned: where to stand changes with the screen's shape
+function railBuild(L){const sv=[LV,camFy],stops=[],segs=[];let prev=null;
+ try{L.forEach((id,k)=>{const sp=spotFor(id);if(!sp)return;sp.lv=sp.lv||0;sp.k=k;
+  if(prev){LV=prev.lv;camFy=prev.lv?FL:0;const P=route(prev.x,prev.z,sp.x,sp.z,sp.lv),pts=wayAround([[prev.x,prev.z,prev.lv?FL:0],...P.slice(1).map(q=>[q[0],q[1],q[2]||0])]),M=[0];
+   for(let i=1;i<pts.length;i++)M.push(M[i-1]+Math.hypot(pts[i][0]-pts[i-1][0],pts[i][1]-pts[i-1][1],pts[i][2]-pts[i-1][2]));
+   const len=Math.max(.01,M[M.length-1]);segs.push({pts,L:M,len,u:Math.max(2.2,len<=3?len:3+Math.sqrt(len-3)*1.3)})}
+  stops.push(sp);prev=sp})}finally{LV=sv[0];camFy=sv[1]}
+ const S=[0];segs.forEach((g,k)=>S.push(S[k]+g.u));return {L,stops,segs,S,end:S[S.length-1]}}
+const railList=()=>{const c=cam.position;return zoneOf(c.x,c.z)[0]==='Q'&&WING_ORDER.length?WING_ORDER:STOPS};
+function railGet(){const L=railList();let r=railCache.get(L);if(!r){r=railBuild(L);railCache.set(L,r)}return r}
+// where you stand and which way you face, S along the rail
+function railPose(r,S){S=Math.max(0,Math.min(r.end,S));const a0=r.stops[0];if(!r.segs.length)return {x:a0.x,z:a0.z,gy:a0.lv?FL:0,yaw:a0.yaw,pitch:a0.pitch,mpu:1};
+ let k=0;while(k<r.segs.length-1&&r.S[k+1]<=S)k++;const g=r.segs[k],a=r.stops[k],b=r.stops[k+1],f=Math.min(1,(S-r.S[k])/g.u),m=f*g.len,sm=t=>t*t*(3-2*t);
+ const [x,z,gy]=glideAt(g,m);let yw,pt;
+ if(g.len<6){const t=sm(f);yw=a.yaw+wrapA(b.yaw-a.yaw)*t;pt=a.pitch+(b.pitch-a.pitch)*t} // works side by side: turn from one to the next
+ else{let tv=null;for(const d of [1.2,2.4,3.6,-1.2]){const [qx,qz]=glideAt(g,Math.max(0,Math.min(g.len,m+d)));if(Math.hypot(qx-x,qz-z)>.3){tv=d>0?Math.atan2(-(qx-x),-(qz-z)):Math.atan2(qx-x,qz-z);break}}
+  const fa=m<g.len/2?a:b,w=tv==null?0:sm(Math.min(1,m/2.5))*sm(Math.min(1,(g.len-m)/2.5)); // a longer way: look where you are going, and turn to the work as you reach it
+  yw=fa.yaw+wrapA((tv==null?fa.yaw:tv)-fa.yaw)*w;pt=fa.pitch*(1-w)}
+ return {x,z,gy,yaw:yw,pitch:pt,mpu:g.len/g.u}}
+// (If the swipe has ended before you reach it and that's between two works, you carry on to the next one its way.)
+// onto the rail from wherever you are: the nearest point of it on your floor (and in your room), walking there if it's more than a step.
+// The rail passes some places more than once, so it prefers the part near where you were on it (or the stop you were last taken
+// to; or, the first time, the start of the walk).
+function railJoin(dir=1){if(RL.joining)return;const r=railGet(),c=cam.position,z0=zoneOf(c.x,c.z,LV),ks=stopL===r.L&&stopAt>=0?r.stops.findIndex(q=>q.k===stopAt):-1,
+  first=RL.r!==r&&ks<0,ref=RL.r===r?RL.S:ks>=0?r.S[ks]:0;let best=null;
+ r.segs.forEach((g,k)=>{for(let s=0;s<=g.len+.01;s+=.5){const m=Math.min(s,g.len),[x,z,gy]=glideAt(g,m),lv=gy>=FL/2?1:0;if(lv!==LV)continue;
+  const S=r.S[k]+m/g.len*g.u,d=Math.hypot(x-c.x,z-c.z),sc=d+(zoneOf(x,z,lv)===z0?0:25)+Math.abs(S-ref)*.08;if(!best||sc<best.sc)best={d,S,sc}}});
+ if(!best||first)best={d:Math.hypot(r.stops[0].x-c.x,r.stops[0].z-c.z),S:0}; // (the first time: to the start of the walk)
+ RL.r=r;RL.look=0;RL.tg=null;RL.v=0;
+ if(best.d<.4){RL.S=best.S;RL.on=true;return}
+ const p=railPose(r,best.S);RL.joining=true;
+ glideTo(p.x,p.z,{yaw:p.yaw,pitch:p.pitch},Math.max(2.6,best.d/1.1),()=>{RL.joining=false;RL.S=best.S;RL.on=true;const k=r.S.indexOf(best.S);if(k>=0){stopL=r.L;stopAt=r.stops[k].k}else if(!RL.drag)railGo(dir,true)},p.gy>=FL/2?1:0)}
+function railGrab(y,dir){if(glide&&!glide.lock&&!RL.joining)glide=null;stopAt=-1;if(!RL.on)railJoin(dir);RL.drag=RL.on?{S0:RL.S,y0:y,h:[[performance.now(),RL.S]]}:null;RL.tg=null;RL.v=0}
+function railMove(y){if(!RL.on||!RL.r)return;if(!RL.drag)RL.drag={S0:RL.S,y0:y,h:[]}; // (the walk onto the rail has just finished: carry on from here)
+ const D=RL.drag,e=RL.r.end;let S=D.S0+(D.y0-y)/innerHeight*RAIL_K;if(S<0)S*=.35;else if(S>e)S=e+(S-e)*.35; // past either end it gives, a little
+ RL.S=S;const t=performance.now();D.h.push([t,S]);while(D.h.length>2&&t-D.h[0][0]>100)D.h.shift()}
+// let go: carry on with the flick's speed and come to rest at the stop nearest to where it would carry you
+function railLet(){const D=RL.drag;RL.drag=null;if(!RL.on||!RL.r)return;const r=RL.r;let v=0;
+ if(D&&D.h.length>1){const a=D.h[0],b=D.h[D.h.length-1];if(performance.now()-b[0]<90&&b[0]>a[0])v=(b[1]-a[1])/((b[0]-a[0])/1000)}
+ v=Math.max(-40,Math.min(40,v));RL.v=v;const proj=RL.S+v*.25;let k=0;r.S.forEach((s,j)=>{if(Math.abs(s-proj)<Math.abs(r.S[k]-proj))k=j});
+ if(Math.abs(v)>2.5&&Math.sign(r.S[k]-RL.S)!==Math.sign(v))k=Math.max(0,Math.min(r.S.length-1,k+Math.sign(v))); // a flick always goes on (or back) at least one
+ RL.tg=r.S[k]}
+// Next / Previous on a phone, while on the rail: the same smooth walk, to the next stop along it
+function railGo(d,any){if(!(COARSE||any)||!RL.on||!RL.r||glide)return false;const r=RL.r,S=RL.tg!=null?RL.tg:RL.S;let k=-1;
+ if(d>0){k=r.S.findIndex(s=>s>S+.05);if(k<0)k=r.S.length-1}else{for(let j=r.S.length-1;j>=0;j--)if(r.S[j]<S-.05){k=j;break}if(k<0)k=0}
+ RL.tg=r.S[k];RL.look=0;return true}
+// each frame, on the rail
+function railStep(dt){const r=RL.r;if(!r){RL.on=false;return}const S0=RL.S;
+ if(!RL.drag&&RL.tg!=null){const p=railPose(r,RL.S),cap=11/Math.max(.2,p.mpu),w=6.5; // a critically damped spring to the stop (at most ~11 m/s on a long way)
+  RL.v+=(-w*w*(RL.S-RL.tg)-2*w*RL.v)*dt;RL.v=Math.max(-cap,Math.min(cap,RL.v));RL.S+=RL.v*dt;
+  if(Math.abs(RL.S-RL.tg)<.003&&Math.abs(RL.v)<.02){RL.S=RL.tg;RL.tg=null;RL.v=0;const k=r.S.indexOf(RL.S);if(k>=0){stopL=r.L;stopAt=r.stops[k].k}}}
+ const p=railPose(r,RL.S),dm=Math.abs(RL.S-S0)*p.mpu,v=dm/(dt||1);
+ cam.position.x=p.x;cam.position.z=p.z;camFy=p.gy;LV=p.gy>=FL/2?1:0;bob+=v*dt*2.1;cam.position.y=EYE+p.gy+Math.sin(bob*2)*.013*Math.min(1,v/3);
+ if(dm)RL.look*=Math.exp(-dm*.6); // walking on, you look ahead again
+ tyaw=yaw+wrapA(p.yaw+RL.look-yaw);tpitch=p.pitch*(1-Math.min(1,Math.abs(RL.look)));vel.set(0,0)}
 // ---- 2. tap (or click) the floor to walk there; tap a work to walk up to it and open its story ----
 const mark=new THREE.Mesh(new THREE.RingGeometry(.2,.25,40),new THREE.MeshBasicMaterial({color:0xc9a46a,transparent:true,opacity:0,depthWrite:false}));
 mark.rotation.x=-Math.PI/2;mark.renderOrder=7;scene.add(mark);let markT=9;
@@ -2926,7 +3018,7 @@ function pvTick(){pvDone++;$('ld').classList.add('p');$('ld').firstChild.style.w
 
 // leaving the opening screen: into the 3D gallery (the walking hint fades after a few seconds), or straight to the list
 const leaveIntro=()=>{const s=$('intro');s.style.opacity=0;setTimeout(()=>s.style.display='none',1200);started=true};
-if(COARSE){$('hint').textContent='Touch and drag anywhere to walk · sideways to turn · Tap a work to see its story';$('zh').textContent='Pinch or tap to zoom'} // (short on a phone, clear of the close button)
+if(COARSE){$('hint').textContent='Swipe up to walk · sideways to look around · Tap a work to see its story';$('zh').textContent='Pinch or tap to zoom'} // (short on a phone, clear of the close button)
 const enterGallery=()=>{audioStart();leaveIntro();setTimeout(()=>$('hint').classList.add('fade'),8000);$('pn').hidden=false;
  if(LIVE){myName=$('vname').value.trim().slice(0,16);liveConnect();setTimeout(nameAsk,4500)}};
 // once inside, a small card asks how other visitors should see you (once; a name chosen after joining reconnects with it)
@@ -2977,7 +3069,7 @@ function buildEnd(){const B=BUILD;if(!B.on)return;B.on=false;setTimeout(welcomeS
 let coachT=0;const coachSeen=()=>{try{return localStorage.getItem('ahWalked')==='1'}catch(e){return false}};
 function coachShow(){if(coachSeen()||open||listOpen)return;const c=$('coach');
  c.querySelector('.cg').innerHTML=COARSE?'<svg class="chev" viewBox="0 0 14 9" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M1 8l6-6 6 6"/></svg><span class="swp"><i></i></span>':'<span class="mouse"><i></i></span><span class="or">or</span><span class="key">↑</span>';
- c.querySelector('p').textContent=COARSE?'Touch and drag anywhere to walk · sideways to turn':'Scroll or press ↑ to walk · drag to look around';
+ c.querySelector('p').textContent=COARSE?'Swipe up to walk · down to go back · sideways to look around':'Scroll or press ↑ to walk · drag to look around';
  c.hidden=false;document.body.classList.add('coaching');requestAnimationFrame(()=>c.classList.add('on'));$('hint').classList.add('fade');clearTimeout(coachT);coachT=setTimeout(coachHide,8000)}
 function coachHide(){const c=$('coach');if(c.hidden)return;c.classList.remove('on');document.body.classList.remove('coaching');clearTimeout(coachT);setTimeout(()=>{c.hidden=true;introDone()},900)}
 function coachDone(){try{localStorage.setItem('ahWalked','1')}catch(e){}coachHide()} // they've walked: no need to show it again
@@ -4140,13 +4232,12 @@ const FMP=(()=>{
  const k=1-Math.exp(-dt*14);yaw+=(tyaw-yaw)*k;pitch+=(tpitch-pitch)*k;
  if(!open&&!listOpen&&glide&&!glide.lock&&(K.f||K.b||K.l||K.r||K.tl||K.tr||J.x||J.y))glide=null; // taking the controls ends a glide
 if(markT<1.4){markT+=dt;mark.material.opacity=.9*Math.max(0,1-markT/1.4)}
- if(glide&&!open&&!listOpen)glideStep(dt);else if(!open&&!listOpen){const fw=Math.max(-1,Math.min(1,K.f-K.b-J.y)),st=K.r-K.l,n=Math.max(1,Math.hypot(fw,st)),a=1-Math.exp(-dt*7);
+ if(glide||K.f||K.b||K.l||K.r||K.tl||K.tr||J.x||J.y)RL.on=false; // any other way of moving takes you off the rail
+ if(glide&&!open&&!listOpen)glideStep(dt);else if(RL.on&&!open&&!listOpen)railStep(dt);else if(!open&&!listOpen){const fw=Math.max(-1,Math.min(1,K.f-K.b-J.y)),st=K.r-K.l,n=Math.max(1,Math.hypot(fw,st)),a=1-Math.exp(-dt*7);
   tyaw-=Math.max(-1,Math.min(1,K.tr-K.tl+J.x))*TURN*dt; // arrow keys, the on-screen ◀ ▶ and the thumb stick turn
   vel.x+=(st/n*3.1-vel.x)*a;vel.y+=(fw/n*(J.t?4.2:3.1)-vel.y)*a;
   const px=cam.position.x,pz=cam.position.z;
   let x=px+(-Math.sin(yaw)*vel.y+Math.cos(yaw)*vel.x)*dt,z=pz+(-Math.cos(yaw)*vel.y-Math.sin(yaw)*vel.x)*dt;
-  if(dr&&dr.touch&&dr.mode==='walk'){const off=dr.sy-dr.y,k=Math.min(1,Math.max(0,(Math.abs(off)-22)/(innerHeight*.2))); // drag and hold: keep walking while the finger stays up (or down) the screen,
-   if(k)scrollBy(Math.sign(off)*Math.pow(k,1.3)*1.9*dt)} // faster the further it is from where it touched (up to about 1.9 m a second); let go and it eases to a stop
   const sd=Math.max(-2.2*dt,Math.min(2.2*dt,SCR.d*(1-Math.exp(-dt*4.5))));SCR.d-=sd;if(Math.abs(SCR.d)<.002)SCR.d=0;x-=Math.sin(yaw)*sd;z-=Math.cos(yaw)*sd; // (scrolling)
   // keep to the walkable areas (hall, doorway, side room)
   [x,z]=walk(px,pz,x,z);if(sd&&Math.hypot(x-px,z-pz)<Math.abs(sd)*.25)SCR.d=0; // against a wall: stop, don't keep pushing
