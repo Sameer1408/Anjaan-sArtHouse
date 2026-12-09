@@ -31,7 +31,8 @@ const httpServer = http.createServer((req, res) => {
 });
 
 const gameServer = new Server({ transport: new WebSocketTransport({ server: httpServer, pingInterval: 5000, pingMaxRetries: 3 }) });
-gameServer.define("gallery", GalleryRoom);
+gameServer.define("gallery", GalleryRoom).filterBy(["hall"]); // one room per hall: each artist's hall is its own floor (the page sends which)
+gameServer.define("classic", GalleryRoom); // the earlier design kept at /classic: its visitors walk a different floor plan, so they meet apart
 // the database is brought up to date first; then the server opens
 migrate().then(() => gameServer.listen(port)).then(() => console.log(`Art House live visitors: listening on port ${port}`))
   .catch(e => { console.error("could not start:", e.message); process.exit(1) });

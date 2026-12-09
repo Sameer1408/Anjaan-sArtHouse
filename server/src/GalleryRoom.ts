@@ -35,7 +35,8 @@ export class GalleryRoom extends Room {
   maxClients = MAX_VISITORS;
   visitors = new Map<string, Visitor>();
 
-  onCreate() {
+  onCreate(options?: { hall?: unknown }) {
+    const h = options?.hall; if (h !== undefined && (typeof h !== "string" || !/^[a-z0-9-]{0,80}$/.test(h))) throw new Error("no such hall"); // (the page sends a hall's short name)
     // a visitor moves: remember where; it goes out with the next batch
     this.onMessage("p", (client, m: unknown) => {
       const v = this.visitors.get(client.sessionId);

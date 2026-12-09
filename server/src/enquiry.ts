@@ -24,7 +24,7 @@ export async function handle(req: IncomingMessage, res: ServerResponse): Promise
   if (!allow("enquiry", ipOf(req), 5, 15 * 60 * 1000)) { send(res, 429, { ok: false, error: "Too many enquiries just now. Please try again a little later." }); return true }
   let b: any; try { b = await readBody(req) } catch { send(res, 400, { ok: false, error: "Could not read the form." }); return true }
   if (clean(b?.website, 200)) { send(res, 200, { ok: true }); return true } // the hidden field only robots fill in: thank them, keep nothing
-  const name = clean(b?.name, 80), contact = clean(b?.contact, 120), message = clean(b?.message, 2000), topic = clean(b?.topic, 200) || "General enquiry";
+  const name = clean(b?.name, 80), contact = clean(b?.contact, 120), message = clean(b?.message, 6000), topic = clean(b?.topic, 200) || "General enquiry";
   const email = isEmail(contact) ? contact : "", phone = isPhone(contact) ? contact : "";
   if (name.length < 2) { send(res, 400, { ok: false, error: "Please write your name." }); return true }
   if (!email && !phone) { send(res, 400, { ok: false, error: "Please give an email address or a phone number we can reach you on." }); return true }

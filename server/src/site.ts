@@ -1,5 +1,5 @@
 // The website itself, served by this server, so the gallery and its services share one address (on Railway, for example).
-// Only the public files are served: the page (index.html), assets/ and the share pages in w/ (plus catalogue.json if there is
+// Only the public files are served: the page (index.html, and classic.html at /classic: the earlier design), assets/ and the share pages in w/ (plus catalogue.json if there is
 // one). Nothing else in the project folder (notes, marketing, the server's own code) can be reached.
 // The page is told to use this same server for live visitors and the buyer services (LIVE_URL becomes the page's own address).
 // SITE_DIR can point elsewhere; by default it is the project folder, one level above server/.
@@ -13,17 +13,17 @@ const TYPES: Record<string, string> = {
   ".png": "image/png", ".jpg": "image/jpeg", ".jpeg": "image/jpeg", ".webp": "image/webp", ".svg": "image/svg+xml", ".ico": "image/x-icon",
   ".glb": "model/gltf-binary", ".mp3": "audio/mpeg", ".txt": "text/plain; charset=utf-8",
 };
-let page: Buffer | null = null, pageAt = 0;
+const pages: Record<string, { b: Buffer, at: number }> = {};
 
-function indexHtml(): Buffer | null {
-  const f = path.join(ROOT, "index.html");
+// a page of the site (index.html, or classic.html: the earlier design kept at /classic), read again whenever it changes
+function pageHtml(name: string): Buffer | null {
+  const f = path.join(ROOT, name);
   try {
-    const t = fs.statSync(f).mtimeMs;
-    if (!page || t !== pageAt) {
-      const html = fs.readFileSync(f, "utf8").replace("const LIVE_URL='';", "const LIVE_URL=location.origin;");
-      page = Buffer.from(html); pageAt = t;
-    }
-    return page;
+    const t = fs.statSync(f).mtimeMs, c = pages[name];
+    if (c && c.at === t) return c.b;
+    const html = fs.readFileSync(f, "utf8").replace("const LIVE_URL='';", "const LIVE_URL=location.origin;");
+    pages[name] = { b: Buffer.from(html), at: t };
+    return pages[name].b;
   } catch { return null }
 }
 
@@ -32,8 +32,8 @@ export function site(req: IncomingMessage, res: ServerResponse): boolean {
   if (req.method !== "GET" && req.method !== "HEAD") return false;
   let p: string;
   try { p = decodeURIComponent(new URL(req.url || "/", "http://x").pathname) } catch { return false }
-  if (p === "/" || p === "/index.html") {
-    const b = indexHtml(); if (!b) return false;
+  if (p === "/" || p === "/index.html" || p === "/classic" || p === "/classic.html") {
+    const b = pageHtml(p.startsWith("/classic") ? "classic.html" : "index.html"); if (!b) return false;
     res.writeHead(200, { "Content-Type": TYPES[".html"], "Cache-Control": "no-cache" }); res.end(req.method === "HEAD" ? undefined : b); return true;
   }
   if (p === "/favicon.ico") p = "/assets/favicon.png";
