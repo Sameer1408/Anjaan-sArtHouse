@@ -69,6 +69,38 @@ opens it too). It refreshes itself every 20 seconds and works on a phone. Tabs:
   gallery (Instagram, Google, WhatsApp…; add `?utm_source=instagram` to links you post), phone or computer, the paintings people
   love, and what they told the *find your painting* advisor.
 - **Collectors**, **Prices**, **Artists** (applications, accept or decline) and **Certificates**.
+- **Site: paintings, rooms, artist** (`/admin/site?key=…`): changes the gallery itself without touching `index.html`.
+  See *Site management* below.
+
+### Site management
+
+Five tabs: **Paintings** (name, series, year, size, medium, available or sold, show or hide, photos, story, and where it
+hangs), **Rooms & walls** (each room's name for visitors, its series, its end-arch painting, and the left and right walls in
+order, 1 = nearest the entrance), **Series** (rename, order, which room), **The artist** (name, city, Instagram, photo,
+biography, education, exhibitions, press) and **Versions**.
+
+- **Draft, Preview, Publish.** Every change saves itself as a draft a moment later. *Preview* opens the gallery with the
+  draft (`/?draft=<token>`, with a "Preview of your draft" label; nobody else can see it). *Publish* makes it live; visitors
+  get it the next time they open or reload the gallery. Before publishing it lists anything that may look wrong (a painting
+  with no photo, a room with fewer than 3 paintings, an arch painting in the wrong room).
+- **Versions.** Each publish is kept; *Open as draft* brings one back (then Preview, Publish). *Undo all changes not yet
+  published* and *Start again from the website's built-in copy* are there too.
+- **Photos** are made smaller in the browser (2800 px and a 900 px copy, JPEG) and kept in the database (table `media`),
+  served from `/media/<id>.jpg` and `/media/<id>-s.jpg`, cached for a year. Photo 1 hangs on the wall; photo 2 is the
+  painting in a room (the Prints shop uses it). A photo can also be added by its web link (Cloudinary etc.).
+- **Link names stay.** A painting keeps its link name (`?work=…`, the share page `/w/<name>.html`, prices, likes, statistics)
+  when it is renamed. A new painting gets its link name from its name when first published.
+- **Hanging.** A painting left on *Automatic* hangs as before (each series together, on the wall with more room). As soon as
+  a room has any painting placed by hand, the numbered ones hang in order on their wall and the automatic ones follow.
+  *Place all of these by hand* sets every painting to where it hangs now (checked: the same positions). A series split
+  across walls gets its title over each part. The arch follows the gallery's rule (the painting chosen, else The Surya
+  if in the room, else the room's last painting); the editor shows which one it is now.
+- A painting with no photo is kept off the walls until it has one (the Golden Frame is the exception: it is unveiled later).
+- How it reaches the page: `site.ts` puts the published content into `index.html` at the `<!--AH_SITE-->` marker as
+  `window.AH_SITE`, and the page replaces its own `ART`, `SECS`, `ARTIST` and `MROOMS` with it. With nothing published,
+  the page is exactly as written. `classic.html` is never changed.
+- Not covered yet: guest artists' halls (still in `index.html`), and the Hindi translation of text changed here (it shows
+  in English on the Hindi page until translated). It works only on the server-hosted site, not on a copy opened as a file.
 
 `/enquiries?key=…` gives the requests as JSON. The panel also shows:
 
@@ -177,6 +209,10 @@ a second copy, and 100 visitors walking at once.
 - `src/GalleryRoom.ts` — one shared copy of the gallery: who is where, sent out 10 times a second
 - `src/enquiry.ts` — written enquiries
 - `src/advisor.ts` — collectors, prices, reservations, call backs, private viewings, the manager's page
+- `src/admin.ts` — the admin panel (`/admin`)
+- `src/sitecms.ts` — site management: the draft, publishing, versions, photos (`/media/…`), share pages for edited paintings
+- `src/sitecms-page.ts` — the Site editor page itself (`/admin/site`)
+- `src/site.ts` — serves the gallery's pages (and puts the published content into `index.html`)
 - `src/util.ts` — shared checks, records, email and Telegram alerts
 - `src/names.ts` — cleans visitor names and blocks rude ones (extend the list as needed)
 - `test/smoke.ts` — the tests above

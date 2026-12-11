@@ -6,6 +6,8 @@
 import type { IncomingMessage, ServerResponse } from "node:http";
 import fs from "node:fs";
 import path from "node:path";
+import { pageInsert, sharePage } from "./sitecms";
+import { baseOf } from "./artists";
 
 const ROOT = path.resolve(process.env.SITE_DIR || path.join(__dirname, "..", ".."));
 const TYPES: Record<string, string> = {
@@ -27,16 +29,30 @@ function pageHtml(name: string): Buffer | null {
   } catch { return null }
 }
 
+// the page with the content put in at its marker (kept while neither changes)
+let made: { key: string; page: Buffer; b: Buffer } | null = null;
+function withContent(page: Buffer, ins: { key: string; html: string }): Buffer {
+  if (ins.key && made && made.key === ins.key && made.page === page) return made.b;
+  const b = Buffer.from(page.toString("utf8").replace("<!--AH_SITE-->", () => ins.html));
+  if (ins.key) made = { key: ins.key, page, b };
+  return b;
+}
+
 // answers true if it served the request (a page or file of the website)
 export function site(req: IncomingMessage, res: ServerResponse): boolean {
   if (req.method !== "GET" && req.method !== "HEAD") return false;
   let p: string;
   try { p = decodeURIComponent(new URL(req.url || "/", "http://x").pathname) } catch { return false }
   if (p === "/" || p === "/index.html" || p === "/classic" || p === "/classic.html") {
-    const b = pageHtml(p.startsWith("/classic") ? "classic.html" : "index.html"); if (!b) return false;
-    res.writeHead(200, { "Content-Type": TYPES[".html"], "Cache-Control": "no-cache" }); res.end(req.method === "HEAD" ? undefined : b); return true;
+    const classic = p.startsWith("/classic"); let b = pageHtml(classic ? "classic.html" : "index.html"); if (!b) return false;
+    // the gallery's content as published in the admin panel (sitecms.ts), or the draft on its preview link; nothing yet: the page's own copy
+    const draft = new URL(req.url || "/", "http://x").searchParams.get("draft"), ins = classic ? null : pageInsert(draft);
+    if (ins) b = withContent(b, ins);
+    res.writeHead(200, { "Content-Type": TYPES[".html"], "Cache-Control": ins && !ins.key ? "no-store" : "no-cache" }); res.end(req.method === "HEAD" ? undefined : b); return true;
   }
   if (p === "/favicon.ico") p = "/assets/favicon.png";
+  { const m = p.match(/^\/w\/([\w-]+)\.html$/), h = m && sharePage(m[1], baseOf(req)); // a painting's share page, from what is published (else the file in w/)
+    if (h) { res.writeHead(200, { "Content-Type": TYPES[".html"], "Cache-Control": "no-cache" }); res.end(req.method === "HEAD" ? undefined : h); return true } }
   const ok = /^\/assets\/[\w.-]+$/.test(p) || /^\/w\/[\w.-]+\.html$/.test(p) || p === "/catalogue.json";
   if (!ok || p.includes("..")) return false;
   const f = path.join(ROOT, p);

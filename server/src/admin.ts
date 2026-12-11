@@ -1,6 +1,7 @@
 // The admin panel: everything happening in the gallery, for the manager, in one place.
 //
-//   GET  /admin?key=ADMIN_KEY      the panel (tabs: Today, Requests, Visitors, Collectors, Prices, Artists, Certificates); it refreshes itself
+//   GET  /admin?key=ADMIN_KEY      the panel (tabs: Today, Requests, Visitors, Collectors, Prices, Artists, Certificates, and a link to the
+//                                  Site section, where the paintings, rooms and the artist's text are edited: sitecms.ts); it refreshes itself
 //   GET  /admin/data?key=ADMIN_KEY what the panel shows, as JSON (asked for every 20 seconds)
 //   POST /admin/status             {key, kind, id, status, note}: the manager's progress on a request (new → contacted → done)
 //   GET  /manager?key=…            the old manager's page: now opens the panel
@@ -202,7 +203,7 @@ document.querySelectorAll('button.rm[data-slug]').forEach(b=>b.onclick=()=>{if(c
 tab();load();setInterval(()=>{if(!document.hidden)load()},20000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)load()});
 `;
 
-const CSS = `
+export const CSS = `
 :root{--ink:#1c1b19;--soft:#6b655b;--line:#e6e0d4;--paper:#f7f4ee;--card:#fff;--gold:#9a7428;--gold-l:#efe4cc;--warn:#9b3d1c;--ok:#3d6b45}
 *{box-sizing:border-box}body{margin:0;font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--paper)}
 .top{position:sticky;top:0;z-index:5}header{background:#141311;color:#f3eee4;padding:14px 24px;display:flex;align-items:center;gap:18px;flex-wrap:wrap}
@@ -254,7 +255,7 @@ export async function handle(req: IncomingMessage, res: ServerResponse): Promise
     const tabs: [string, string][] = [["today", "Today"], ["requests", "Requests"], ["visitors", "Visitors"], ["collectors", "Collectors"], ["prices", "Prices"], ["artists", "Artists"], ["certificates", "Certificates"]];
     const [prices, talks, apps, trust] = await Promise.all([pricesHtml(), matchesHtml(), applicationsHtml(ADMIN_KEY, baseOf(req)), trustHtml(ADMIN_KEY)]);
     html(200, page("Admin · Anjaan’s Art House", `<div class="top"><header><h1>Anjaan’s Art House <small>Admin</small></h1><div id="live"><i></i>…</div><span id="upd"></span></header>
-<nav>${tabs.map(([id, t]) => `<a href="#${id}">${t}${id === "requests" ? "<small></small>" : ""}</a>`).join("")}</nav></div><div id="off" hidden>Can’t reach the server just now. Trying again…</div>
+<nav>${tabs.map(([id, t]) => `<a href="#${id}">${t}${id === "requests" ? "<small></small>" : ""}</a>`).join("")}<a href="/admin/site?key=${encodeURIComponent(ADMIN_KEY)}">Site: paintings, rooms, artist</a></nav></div><div id="off" hidden>Can’t reach the server just now. Trying again…</div>
 <main><section id="today"><p>Loading…</p></section><section id="requests" hidden></section><section id="visitors" hidden><div id="vis-live"></div>${talks}</section><section id="collectors" hidden></section>
 <section id="prices" hidden>${prices}</section><section id="artists" hidden>${apps || `<h1>Artists applying to exhibit</h1><p class="empty">No applications yet. Artists apply at <i>?apply</i> on the gallery.</p>`}</section><section id="certificates" hidden>${trust}</section></main>
 <script>const K=${JSON.stringify(ADMIN_KEY).replace(/</g, "\\u003c")};${CLIENT}</script>`)); return true;

@@ -117,6 +117,19 @@ CREATE TABLE request_status (
   status text NOT NULL DEFAULT 'new' CHECK (status IN ('new','contacted','done')), note text NOT NULL DEFAULT '', updated_at timestamptz NOT NULL DEFAULT now(),
   PRIMARY KEY (kind, id));
 ` },
+  { id: 4, name: "site management", sql: `
+-- the gallery's own content, edited in the admin panel's Site section (paintings, series, rooms and walls, the artist): the draft being
+-- edited and the version visitors see. rev counts saves (two windows can't overwrite each other); token opens the draft's preview.
+CREATE TABLE site_content (
+  state text PRIMARY KEY CHECK (state IN ('draft','live')), content jsonb NOT NULL, rev int NOT NULL DEFAULT 1,
+  token text NOT NULL DEFAULT '', updated_at timestamptz NOT NULL DEFAULT now());
+-- every version that went live, to go back to
+CREATE TABLE site_versions (id serial PRIMARY KEY, at timestamptz NOT NULL DEFAULT now(), note text NOT NULL DEFAULT '', content jsonb NOT NULL);
+-- photos uploaded in the panel (shrunk in the browser first): the large picture and a small copy, both JPEG
+CREATE TABLE media (
+  id text PRIMARY KEY, at timestamptz NOT NULL DEFAULT now(), name text NOT NULL DEFAULT '', w int NOT NULL DEFAULT 0, h int NOT NULL DEFAULT 0,
+  big bytea NOT NULL, small bytea NOT NULL);
+` },
 ];
 
 // bring the database up to date (one server at a time: an advisory lock)
