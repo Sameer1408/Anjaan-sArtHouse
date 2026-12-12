@@ -27,7 +27,7 @@ export function registryNo(slug: string) {
   return "AAH-" + s;
 }
 
-type Cert = { no: string; code: string; at: Date; slug: string; registry: string; title: string; year: string; medium: string; size: string; buyer: string; country: string; date: string };
+export type Cert = { no: string; code: string; at: Date; slug: string; registry: string; title: string; year: string; medium: string; size: string; buyer: string; country: string; date: string };
 const CERT = `no, code, created_at AS at, slug, registry, title, year, medium, size, buyer, country, to_char(sale_date, 'YYYY-MM-DD') AS date`;
 const certOf = (no: string) => one<Cert>(`SELECT ${CERT} FROM certificates WHERE no = $1`, [no]);
 // the next number this year (if two are issued at the same instant, the second simply takes the number after)
@@ -113,7 +113,8 @@ export async function handle(req: IncomingMessage, res: ServerResponse): Promise
 }
 
 // the certificate, on one A4 page: printed, then signed by hand by the artist
-function certificateHtml(c: Cert) {
+// sample: the sample shown to visitors (legal.ts): marked SAMPLE across the page, no print button
+export function certificateHtml(c: Cert, sample = false) {
   const d = new Date(c.date + "T12:00:00Z").toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" });
   return `<!doctype html><meta charset="utf-8"><title>${esc(c.no)} · Certificate of Authenticity</title>
 <style>@page{size:A4;margin:0}body{margin:0;background:#e9e5dc;font-family:Georgia,'Times New Roman',serif;color:#1c1a17;font-variant-numeric:lining-nums}
@@ -123,9 +124,12 @@ function certificateHtml(c: Cert) {
 table{width:100%;border-collapse:collapse;font-size:15px}td{padding:7px 0;border-bottom:1px solid #e3dccb;vertical-align:top}td:first-child{width:38%;color:#7a6a4a;font:11px sans-serif;letter-spacing:.14em;text-transform:uppercase;padding-top:10px}
 .sign{display:flex;justify-content:space-between;margin-top:22mm}.sign div{width:44%;border-top:1px solid #1c1a17;padding-top:6px;font-size:13px;color:#555}
 .ver{position:absolute;left:24mm;right:24mm;bottom:20mm;font:12px/1.6 sans-serif;color:#555;text-align:center}.ver b{color:#1c1a17;letter-spacing:.08em}
-@media print{body{background:none}.page{margin:0}.noprint{display:none}}.noprint{text-align:center;padding:14px;font:14px sans-serif}</style>
-<p class="noprint"><button onclick="print()">Print this certificate</button> · print on good paper, then have the artist sign it.</p>
-<div class="page"><div class="frame"></div><div class="top">Anjaan’s Art House · Bhopal</div><h1>Certificate of Authenticity</h1><div class="sub">No. ${esc(c.no)}</div>
+@media print{body{background:none}.page{margin:0}.noprint{display:none}}.noprint{text-align:center;padding:14px;font:14px sans-serif}
+.wm{position:absolute;left:0;right:0;top:44%;text-align:center;font:700 120px Georgia,serif;letter-spacing:.2em;color:rgba(176,141,60,.16);transform:rotate(-24deg);pointer-events:none}
+.page{max-width:100%}@media (max-width:800px){.page{width:auto;height:auto;min-height:297mm;padding:18mm 12mm 60mm}.wm{font-size:64px}}</style>
+${sample ? `<meta name="viewport" content="width=device-width,initial-scale=1"><p class="noprint">A <b>sample</b>: every original sold comes with a certificate like this, numbered, printed on fine paper and signed by hand by the artist. Its number and check code can be checked by anyone, in the gallery under <i>Verify a certificate</i>.</p>`
+  : `<p class="noprint"><button onclick="print()">Print this certificate</button> · print on good paper, then have the artist sign it.</p>`}
+<div class="page"><div class="frame"></div>${sample ? `<div class="wm">SAMPLE</div>` : ""}<div class="top">Anjaan’s Art House · Bhopal</div><h1>Certificate of Authenticity</h1><div class="sub">No. ${esc(c.no)}</div>
 <p class="lead">This certifies that the work described below is an original work created by the artist <b>Anjaan Vivek</b>, and that it is authentic.</p>
 <table><tr><td>Title</td><td>${esc(c.title)}</td></tr>${c.year ? `<tr><td>Year</td><td>${esc(c.year)}</td></tr>` : ""}${c.medium ? `<tr><td>Medium</td><td>${esc(c.medium)}</td></tr>` : ""}${c.size ? `<tr><td>Size</td><td>${esc(c.size)}</td></tr>` : ""}
 ${c.registry ? `<tr><td>Registry number</td><td>${esc(c.registry)}</td></tr>` : ""}${c.buyer ? `<tr><td>Issued to</td><td>${esc(c.buyer)}${c.country ? `, ${esc(c.country)}` : ""}</td></tr>` : ""}<tr><td>Date of issue</td><td>${esc(d)}</td></tr></table>

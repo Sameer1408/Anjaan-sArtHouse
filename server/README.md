@@ -74,10 +74,45 @@ opens it too). It refreshes itself every 20 seconds and works on a phone. Tabs:
 
 ### Site management
 
-Five tabs: **Paintings** (name, series, year, size, medium, available or sold, show or hide, photos, story, and where it
+Six tabs: **Paintings** (name, series, year, size, medium, available or sold, show or hide, photos, story, and where it
 hangs), **Rooms & walls** (each room's name for visitors, its series, its end-arch painting, and the left and right walls in
 order, 1 = nearest the entrance), **Series** (rename, order, which room), **The artist** (name, city, Instagram, photo,
-biography, education, exhibitions, press) and **Versions**.
+biography, education, exhibitions, press, photos from exhibitions and press cuttings with a caption and link, and a studio
+video by YouTube link), **The gallery** (see below) and **Versions**.
+
+**The gallery tab** holds what makes the gallery look real and trustworthy. Each piece appears on the website only once
+it is filled in (nothing shows a blank or a made-up value):
+
+- *Contact*: email, phone, WhatsApp number, address. Shown in *Contact us*; the email and phone are also used by the buying
+  sheets. Empty, the website shows only the call-back and enquiry forms.
+- *Business*: registered name, GSTIN, and the grievance officer's name and email (Indian e-commerce rules ask for one).
+  Printed on the policy pages; the registered name also shows in *Contact us*.
+- *Who we are*: people with photo, role and one line. Adds *About us → Who we are* to the menu.
+- *From our collectors*: real buyers' words (quote, name, city, the painting they bought). Shown in *How buying works* and
+  *Who we are*. Only with the buyer's permission.
+- *Where our paintings live*: each painting sold and the city it went to (the city only, never the buyer). Gold lines from
+  Bhopal on the landing page's globe, once there are 3 or more. The city must be one the globe knows (`src/geo.ts`, with a
+  list to choose from); the editor says when it isn't.
+- *Policies*: Privacy, Terms of sale, Shipping & delivery, Returns & refunds. Each box starts with the standard text;
+  edit it, or *Back to the standard text* to undo your edits. Leaving a box unchanged keeps the standard text, so later improvements
+  to the standard text reach it.
+
+**The landing page** (the list view, `index.html`: `landHero` … `landFoot`, `landMenu`, and `GLOBE`): *View as list* opens a page of
+its own, in the style of dagworld.com (the user's choice, 12 Dec 2026; our own words and pictures): the user's photo at the top
+(`LPHOTO`, beside the name, never under it), sliders for the collections on view and for paintings in focus, the collection with its search
+and filters, the house, the artist, the gallery in 3D, a globe, collectors' words, the people, and a foot with every way to reach
+the gallery. Each part that needs details from the admin shows only once they are filled in. The globe asks `GET /globe` (`src/globe.ts`): visits by country from the
+`visits` table (right now = heard from in the last 75 s; and the last 30 days), placed by time zone (`src/geo.ts`, made from
+the IANA time zone table), worked out at most every 20 s. No names or exact places. "N people are in the gallery right
+now" shows from 2 people, "N visits from M countries" from 100 visits. The land is drawn from a small map made once from
+Natural Earth's public data.
+
+**Policy pages** (`src/legal.ts`): `/privacy`, `/terms`, `/shipping`, `/returns` (also with `.html`). They use the published
+text (or the standard text), fill in the deposit percentage and reservation hours from the settings, and end with the
+business and contact details that are filled in. Links to them are in *Contact us*, *How buying works*, *Who we are* and at
+the foot of the menu. **The standard text is a draft written for this gallery, not legal advice: have a lawyer or CA read
+it before launch.** `/certificate/sample` shows what a buyer's Certificate of Authenticity looks like (marked SAMPLE,
+with no buyer and check code 00000000); it is linked from *How buying works* and *Verify a certificate*.
 
 - **Draft, Preview, Publish.** Every change saves itself as a draft a moment later. *Preview* opens the gallery with the
   draft (`/?draft=<token>`, with a "Preview of your draft" label; nobody else can see it). *Publish* makes it live; visitors
@@ -213,6 +248,9 @@ a second copy, and 100 visitors walking at once.
 - `src/sitecms.ts` — site management: the draft, publishing, versions, photos (`/media/…`), share pages for edited paintings
 - `src/sitecms-page.ts` — the Site editor page itself (`/admin/site`)
 - `src/site.ts` — serves the gallery's pages (and puts the published content into `index.html`)
+- `src/legal.ts` — the policy pages and the sample certificate, with the standard policy text
+- `src/globe.ts` — `/globe`: visitors by country for the landing page's globe
+- `src/geo.ts` — rough places for time zones and cities (generated from the time zone table; add a city by hand if needed)
 - `src/util.ts` — shared checks, records, email and Telegram alerts
 - `src/names.ts` — cleans visitor names and blocks rude ones (extend the list as needed)
 - `test/smoke.ts` — the tests above

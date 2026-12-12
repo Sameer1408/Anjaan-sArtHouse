@@ -21,6 +21,8 @@ import vm from "node:vm";
 import { ADMIN_KEY, send, readBody, esc } from "./util";
 import { q, one, tx, dbOn } from "./db";
 import { sitePageHtml } from "./sitecms-page";
+import { POLICY_TEXT } from "./legal";
+import { cityAt, CITY_NAMES } from "./globe";
 
 export const SITE_ROOT = path.resolve(process.env.SITE_DIR || path.join(__dirname, "..", ".."));
 
@@ -29,8 +31,17 @@ export type Work = { id: string; t: string; s: string; y: number | ""; wi: numbe
   hide: boolean; room: string; wall: "" | "L" | "R"; n: number | null; fresh?: boolean }; // (fresh: added since the last publish; its link name comes from its name then)
 export type Series = { id: string; name: string };
 export type Room = { id: string; name: string; series: string[]; arch: string };
-export type Artist = { name: string; place: string; portrait: string; bio: string[]; education: string[]; exhibitions: string[]; press: string[]; instagram: string };
-export type Content = { v: 1; series: Series[]; works: Work[]; rooms: Room[]; artist: Artist };
+export type Proof = { img: string; caption: string; link: string }; // a photo from an exhibition or a press cutting
+export type Artist = { name: string; place: string; portrait: string; bio: string[]; education: string[]; exhibitions: string[]; press: string[]; instagram: string;
+  proof: Proof[]; video: string };
+export type Person = { name: string; role: string; photo: string; line: string }; // "Who we are"
+export type Words = { quote: string; name: string; place: string; work: string }; // a collector's words (real buyers only, with their permission)
+export type Policies = { privacy: string; terms: string; shipping: string; returns: string }; // "" = the standard text (legal.ts)
+export type Home = { work: string; city: string }; // where a sold painting lives now (a work's id, a city): an arc on the landing page's globe
+// the gallery itself: how to reach it, the business behind it (for the policy pages), its people, its collectors' words
+export type House = { email: string; phone: string; whatsapp: string; address: string; legal: string; gstin: string; gName: string; gEmail: string;
+  team: Person[]; words: Words[]; policies: Policies; homes: Home[] };
+export type Content = { v: 1; series: Series[]; works: Work[]; rooms: Room[]; artist: Artist; house: House };
 
 export const slugOf = (t: string) => String(t).normalize("NFKD").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "work"; // (as the page's slugOf)
 
@@ -40,6 +51,8 @@ const story = (v: unknown) => txt(v, 12000).replace(/\r\n?/g, "\n").replace(/\n{
 const lines = (v: unknown, max: number, each: number) => (Array.isArray(v) ? v : []).map(x => txt(x, each)).filter(Boolean).slice(0, max);
 const num = (v: unknown, lo: number, hi: number) => { const n = Number(v); return Number.isFinite(n) && n >= lo && n <= hi ? Math.round(n * 100) / 100 : null };
 const isImg = (u: string) => /^https:\/\/[^\s"'<>\\]{4,600}$/.test(u) || /^\/media\/[a-z0-9]{8,40}\.jpg$/.test(u);
+const link = (v: unknown) => { const u = txt(v, 600); return /^https:\/\/[^\s"'<>\\]{4,600}$/.test(u) ? u : "" };
+const para = (v: unknown, max: number) => txt(v, max).replace(/\r\n?/g, "\n").replace(/\n{3,}/g, "\n\n"); // text with line breaks kept
 const sid = (v: unknown) => { const s = txt(v, 24).toLowerCase(); return /^[a-z0-9]{1,24}$/.test(s) ? s : "" };
 
 // anything sent to be saved is checked and tidied here; references that no longer exist are dropped rather than refused
@@ -70,8 +83,17 @@ export function tidy(raw: any): Content {
   const a = raw.artist || {};
   const artist: Artist = { name: txt(a.name, 80) || "Anjaan Vivek", place: txt(a.place, 80), portrait: isImg(txt(a.portrait, 600)) ? txt(a.portrait, 600) : "",
     bio: lines(a.bio, 20, 3000), education: lines(a.education, 30, 300), exhibitions: lines(a.exhibitions, 60, 400), press: lines(a.press, 60, 300),
-    instagram: txt(a.instagram, 60).replace(/^@/, "").replace(/[^\w.]/g, "") };
-  return { v: 1, series, works, rooms, artist };
+    instagram: txt(a.instagram, 60).replace(/^@/, "").replace(/[^\w.]/g, ""),
+    proof: (Array.isArray(a.proof) ? a.proof : []).slice(0, 24).map((x: any) => ({ img: txt(x?.img, 600), caption: txt(x?.caption, 200), link: link(x?.link) })).filter((x: Proof) => isImg(x.img)),
+    video: link(a.video) };
+  const h = raw.house || {}, pol = h.policies || {};
+  const house: House = { email: txt(h.email, 120), phone: txt(h.phone, 40), whatsapp: txt(h.whatsapp, 24).replace(/\D/g, ""), address: para(h.address, 400),
+    legal: txt(h.legal, 120), gstin: txt(h.gstin, 20).toUpperCase().replace(/[^A-Z0-9]/g, ""), gName: txt(h.gName, 80), gEmail: txt(h.gEmail, 120),
+    team: (Array.isArray(h.team) ? h.team : []).slice(0, 12).map((x: any) => ({ name: txt(x?.name, 80), role: txt(x?.role, 80), photo: isImg(txt(x?.photo, 600)) ? txt(x?.photo, 600) : "", line: para(x?.line, 400) })).filter((x: Person) => x.name),
+    words: (Array.isArray(h.words) ? h.words : []).slice(0, 30).map((x: any) => ({ quote: para(x?.quote, 700), name: txt(x?.name, 80), place: txt(x?.place, 80), work: txt(x?.work, 140) })).filter((x: Words) => x.quote && x.name),
+    policies: { privacy: para(pol.privacy, 30000), terms: para(pol.terms, 30000), shipping: para(pol.shipping, 30000), returns: para(pol.returns, 30000) },
+    homes: (Array.isArray(h.homes) ? h.homes : []).slice(0, 300).map((x: any) => ({ work: txt(x?.work, 140), city: txt(x?.city, 80) })).filter((x: Home) => x.work && x.city) };
+  return { v: 1, series, works, rooms, artist, house };
 }
 
 // what the page is given (window.AH_SITE), in the page's own shapes: ART, SECS, MROOMS, ARTIST
@@ -88,6 +110,9 @@ export function forPage(c: Content) {
     }),
     rooms: c.rooms.map(r => ({ s: r.series.map(id => sn.get(id)).filter(Boolean), ...(r.arch ? { arch: r.arch } : {}), ...(r.name ? { name: r.name } : {}) })),
     artist: c.artist,
+    house: { email: c.house.email, phone: c.house.phone, whatsapp: c.house.whatsapp, address: c.house.address, legal: c.house.legal, team: c.house.team, words: c.house.words,
+      // the globe's arcs: only cities it knows (the editor warns about the others)
+      homes: c.house.homes.map(h => { const at = cityAt(h.city); return at ? { work: h.work, city: h.city, at } : null }).filter(Boolean) },
   };
 }
 const forScript = (o: unknown) => JSON.stringify(o).replace(/</g, "\\u003c").replace(/\u2028/g, "\\u2028").replace(/\u2029/g, "\\u2029");
@@ -121,16 +146,19 @@ export function fromPage(): Content {
 }
 
 // ---- kept in memory for serving the page (one server); read from the database when the server starts and on every change ----
-let LIVE: { rev: number; script: string; content: Content } | null = null, DRAFT: { token: string; script: string } | null = null;
+let LIVE: { rev: number; script: string; content: Content; at: Date } | null = null, DRAFT: { token: string; script: string } | null = null;
 const tag = (c: Content, preview: boolean) => `<script>window.AH_SITE=${forScript(forPage(c))};</script>` + (preview ? `<div id="ahPreview" style="position:fixed;left:50%;top:calc(env(safe-area-inset-top,0px) + 74px);transform:translateX(-50%);z-index:2147483000;background:#9a7428;color:#fff;font:13px/1.3 -apple-system,Segoe UI,sans-serif;padding:7px 14px;border-radius:16px;box-shadow:0 4px 16px rgba(0,0,0,.35);pointer-events:none;white-space:nowrap">Preview of your draft · visitors don’t see this yet</div>` : "");
 async function refresh() {
   if (!dbOn()) return;
-  const rows = await q<{ state: string; content: Content; rev: number; token: string }>(`SELECT state, content, rev, token FROM site_content`);
+  const rows = await q<{ state: string; content: Content; rev: number; token: string; updated_at: Date }>(`SELECT state, content, rev, token, updated_at FROM site_content`);
   const l = rows.find(r => r.state === "live"), d = rows.find(r => r.state === "draft");
-  LIVE = l ? { rev: l.rev, script: tag(l.content, false), content: l.content } : null;
-  DRAFT = d ? { token: d.token, script: tag(d.content, true) } : null;
+  const lc = l && tidy(l.content); // (tidy: content saved before a field existed gets it, empty)
+  LIVE = l && lc ? { rev: l.rev, script: tag(lc, false), content: lc, at: new Date(l.updated_at) } : null;
+  DRAFT = d ? { token: d.token, script: tag(tidy(d.content), true) } : null;
 }
 export const loadSite = () => refresh().catch(e => console.error("site content:", e.message));
+// what is live, for the policy pages and the sample certificate (legal.ts); null: nothing published yet
+export const liveContent = () => LIVE ? { content: LIVE.content, at: LIVE.at } : null;
 // for site.ts: what goes into the page in place of <!--AH_SITE--> (null: nothing published, the page's own copy), and a key for caching it
 export function pageInsert(draftToken: string | null): { key: string; html: string } | null {
   if (draftToken && DRAFT && draftToken.length > 10 && draftToken === DRAFT.token) return { key: "", html: DRAFT.script };
@@ -185,7 +213,7 @@ async function overview() {
   const d = await draftRow();
   const l = await one<{ updated_at: string; same: boolean }>(`SELECT l.updated_at, l.content = d.content AS same FROM site_content l, site_content d WHERE l.state = 'live' AND d.state = 'draft'`);
   const versions = await q(`SELECT id, at, note FROM site_versions ORDER BY id DESC LIMIT 30`);
-  return { ok: true, content: d.content, rev: d.rev, token: d.token, savedAt: d.updated_at, live: l ? { at: l.updated_at, same: l.same } : null, versions };
+  return { ok: true, content: tidy(d.content), policyText: POLICY_TEXT, cities: CITY_NAMES, rev: d.rev, token: d.token, savedAt: d.updated_at, live: l ? { at: l.updated_at, same: l.same } : null, versions };
 }
 
 export async function handle(req: IncomingMessage, res: ServerResponse): Promise<boolean> {

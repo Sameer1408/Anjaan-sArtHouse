@@ -28,7 +28,7 @@
 <meta property="og:description" content="Paintings by Anjaan Vivek, Bhopal, creator of the Pictorial Biography in a Single Frame. Walk through the 3D gallery.">
 <meta property="og:image" content="https://res.cloudinary.com/wbwvb4sk/image/upload/c_pad,w_1200,h_630,b_rgb:0b0a09,q_auto:good,f_jpg/v1786597515/artist.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500&family=Inter:wght@300;400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Cormorant+Garamond:wght@400;500&family=Inter:wght@300;400;500&display=swap">
 <style>
 :root{--ink:#1c1c1c;--ivory:#f3f3f1;--mute:#6f6f6b;--ln:rgba(0,0,0,.2);--bd:#d9d9d7;--serif:'Cormorant Garamond',Georgia,serif;--gold:#b8955a;--sans:Inter,system-ui,sans-serif;box-sizing:border-box}
 html,body{margin:0;height:100%;background:var(--bd);font-family:var(--sans);color:var(--ink);overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}
@@ -177,7 +177,191 @@ body.sheetOn #ttl{opacity:0!important}#efStory .in{max-width:600px}#efStory .stS
 .steps{counter-reset:s;list-style:none;padding:0;margin:20px 0 0}.steps li{counter-increment:s;display:grid;grid-template-columns:44px 1fr;gap:4px 14px;padding:14px 0;border-bottom:1px solid var(--ln);font:15px/1.6 var(--sans);color:var(--mute)}
 .steps li::before{content:counter(s);grid-row:span 2;width:32px;height:32px;border:1px solid var(--gold);border-radius:50%;display:grid;place-items:center;font:400 16px var(--serif);color:var(--gold)}.steps b{font:400 20px var(--serif);color:var(--ink)}
 /* Contact us: the Art House's own page (buying and exhibiting are side doors at the foot) */
-#contact .ctG{display:grid;grid-template-columns:minmax(200px,.8fr) 1.2fr;gap:48px;margin-top:30px;border-top:1px solid var(--ln);padding-top:30px}
+#contact #ctA{white-space:pre-line}.sheet .pol{font:13px/1.9 var(--sans);color:var(--mute);margin:26px 0 0;display:flex;flex-wrap:wrap;gap:2px 16px}.sheet .pol a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--ln);white-space:nowrap}.sheet .pol a:hover{border-color:var(--gold)}
+.tmL{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:26px 22px;margin:26px 0 8px}.tmL figure{margin:0}.tmL img,.tmL i{display:block;width:120px;height:120px;border-radius:50%;object-fit:cover;object-position:50% 20%;background:var(--ln);margin:0 0 14px}
+.tmL b{display:block;font:400 22px/1.25 var(--serif)}.tmL small{display:block;font:500 10px var(--sans);letter-spacing:.24em;text-transform:uppercase;color:var(--gold);margin:6px 0 8px}.tmL p{font:400 16px/1.6 var(--serif);margin:0;color:var(--ink)}
+.wds{display:grid;gap:18px;margin:10px 0 0}.wds figure{margin:0;padding:0 0 0 18px;border-left:2px solid var(--gold)}.wds blockquote{margin:0;font:italic 19px/1.6 var(--serif);white-space:pre-line}.wds figcaption{font:13px/1.5 var(--sans);color:var(--mute);margin-top:6px}
+/* ---- How buying works, as a journey (12 Dec 2026, the user's "make it interactive and interesting"). The painting (Uttejana) stays in view,
+   whole and in its own colours, with nothing over it; six stops pass, each with something to watch or try. Percentages only, never a price.
+   Always light, like the landing page. */
+#buying{--ink:#262626;--ivory:#fff;--mute:#6b6762;--ln:#e2ddd5;--gold:#a8834f;--beige:#f3eee6;--dsp:Cinzel,'Noto Serif Devanagari',Georgia,serif;background:#fff}
+#buying .bw{max-width:1180px;margin:0 auto;padding:calc(env(safe-area-inset-top,0px) + 72px) 24px 90px}
+#buying .bh{text-align:center;max-width:720px;margin:0 auto 10px}
+#buying .bh h2{font:500 clamp(30px,4.4vw,54px)/1.1 var(--dsp);letter-spacing:.06em;text-transform:uppercase;margin:0 0 16px}
+#buying .bh .bl{font:400 21px/1.5 var(--serif);color:var(--mute);margin:0}
+#buying .bdn{display:block;margin:26px auto 0;width:1px;height:46px;background:linear-gradient(var(--gold),transparent);animation:bdn 2.4s ease-in-out infinite}
+@keyframes bdn{0%,100%{transform:scaleY(.4);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}}
+#buying .bgrid{display:grid;grid-template-columns:minmax(0,47%) minmax(0,1fr);gap:72px;align-items:start}
+#buying .bside{position:sticky;top:0;height:100vh;height:100svh;display:flex;flex-direction:column;justify-content:center;gap:26px;padding:24px 0;box-sizing:border-box}
+/* the six stops */
+#buyR{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(6,1fr);position:relative}
+#buyR::before,#buyR::after{content:'';position:absolute;left:8.33%;top:15px;height:1px;background:var(--ln);width:83.33%}
+#buyR::after{height:2px;top:14.5px;background:var(--gold);width:calc(83.33% * var(--p,0));transition:width .7s cubic-bezier(.2,.7,.2,1)}
+#buyR li{display:flex;justify-content:center;position:relative;z-index:1}
+#buyR button{all:unset;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:9px;font:500 10px var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--mute);text-align:center;transition:color .4s}
+#buyR i{font-style:normal;width:30px;height:30px;box-sizing:border-box;border-radius:50%;border:1px solid var(--ln);background:#fff;display:grid;place-items:center;font:500 13px var(--dsp);color:var(--mute);transition:background .4s,border-color .4s,color .4s,transform .4s}
+#buyR .ydone i{border-color:var(--gold);color:var(--gold)}
+#buyR .on{color:var(--ink)}#buyR .on i{background:var(--gold);border-color:var(--gold);color:#fff;transform:scale(1.15)}
+#buyR button:hover i{border-color:var(--gold)}#buyR button:focus-visible i{outline:2px solid var(--gold);outline-offset:3px}
+/* the stage: the painting on a wall, and what is happening to it */
+#buyS{position:relative;flex:1;max-height:640px;min-height:360px;background:var(--beige);display:flex;align-items:center;justify-content:center;padding:30px 28px 70px;box-sizing:border-box;overflow:hidden;transition:background .9s}
+#buyS.s4{background:#efe9df}#buyS.s5{background:#ece1cf}
+#buyS .bwall{display:flex;align-items:flex-end;justify-content:center;gap:20px;width:100%}
+#buyS .bart{margin:0;position:relative;flex:none;width:min(62%,50vh);aspect-ratio:var(--asp,1);box-shadow:0 22px 34px -20px rgba(0,0,0,.5);transition:transform 1s cubic-bezier(.2,.7,.2,1)}
+#buyS .bart img{display:block;width:100%;height:100%;object-fit:contain;opacity:0;transition:opacity .8s}#buyS .bart img.yok{opacity:1}
+#buyS.s4 .bart{transform:scale(.84) translateY(-4%)}#buyS.s5 .bart{transform:translateY(-6%)}
+#buyS .crate{position:absolute;inset:-20px;border:9px solid #c29a66;box-shadow:inset 0 0 0 2px #a57d4b,0 0 0 2px #a57d4b;opacity:0;transform:scale(1.12);transition:opacity .6s,transform .8s cubic-bezier(.2,.7,.2,1);pointer-events:none}
+#buyS.s4 .crate{opacity:1;transform:none}
+#buyS .btag{flex:none;width:126px;background:#fff;padding:12px 14px;box-shadow:0 6px 16px -10px rgba(0,0,0,.35);margin-bottom:6px;transition:transform .5s}
+#buyS .btag small{display:flex;align-items:center;gap:7px;font:600 9.5px var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--gold);margin:0 0 6px}
+#buyS .btag small::before{content:'';width:7px;height:7px;border-radius:50%;background:var(--gold);flex:none}
+#buyS.s0 .btag small::before{animation:bpulse 1.6s ease-in-out infinite}
+@keyframes bpulse{50%{box-shadow:0 0 0 5px rgba(168,131,79,.2)}}
+#buyS .btag b{display:block;font:400 17px/1.25 var(--serif);color:var(--ink)}
+#buyS .btag.ypop{animation:bpop .5s}@keyframes bpop{40%{transform:translateY(-5px)}}
+#buyS .bfl{position:absolute;left:0;right:0;bottom:0;height:64px;border-top:1px solid rgba(0,0,0,.07);pointer-events:none}
+#buyS .bfl>*{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);opacity:0;transition:opacity .7s}
+#buyS .bfl svg{fill:none;stroke:#9a8a74;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#buyS .bench{width:42%;max-width:220px}#buyS .sofa{width:52%;max-width:280px;bottom:6px}
+#buyS .stamp{bottom:20px;font:600 10px var(--sans);letter-spacing:.24em;text-transform:uppercase;color:#a57d4b;border:1.5px solid #a57d4b;padding:5px 10px;white-space:nowrap;transform:translateX(-50%) rotate(-3deg)}
+#buyS.s0 .bench,#buyS.s1 .bench,#buyS.s2 .bench,#buyS.s3 .bench,#buyS.s4 .stamp,#buyS.s5 .sofa{opacity:1}
+/* the steps */
+#buyL{list-style:none;margin:0;padding:0}
+#buyL>li{min-height:84vh;display:flex;flex-direction:column;justify-content:center;padding:40px 0;box-sizing:border-box;opacity:.32;transition:opacity .6s}
+#buyL>li.on{opacity:1}
+#buyL .bn{font:500 12px var(--dsp);letter-spacing:.24em;color:var(--gold);margin:0 0 12px}
+#buyL h3{font:500 clamp(26px,3vw,38px)/1.15 var(--dsp);letter-spacing:.05em;text-transform:uppercase;margin:0 0 16px}
+#buyL .bt{font:16px/1.75 var(--sans);color:var(--mute);margin:0 0 30px;max-width:520px}
+#buying .bhint{font:italic 15px var(--serif);color:var(--mute);margin:10px 0 0}
+#buying .blink{all:unset;cursor:pointer;display:inline-block;margin-top:26px;font:600 11px var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--ink);border-bottom:1px solid var(--gold);padding-bottom:4px}
+#buying .blink:hover{color:var(--gold)}
+/* 1 · the 48-hour hold */
+.bclk{display:flex;align-items:center;gap:24px}
+.bclk svg{width:128px;height:128px;flex:none;overflow:visible}
+.bclk circle{fill:none;stroke-width:3}.bclk .yt{stroke:var(--ln)}
+.bclk .yf{stroke:var(--gold);stroke-linecap:round;transform:rotate(-90deg);transform-origin:60px 60px;stroke-dasharray:326.73;transition:stroke-dashoffset 1s linear}
+.bclk .ysd{fill:var(--gold);stroke:none;transform-origin:60px 60px;transition:transform .5s cubic-bezier(.3,1.6,.5,1)}
+.bclk b{display:block;font:300 40px/1 var(--sans);letter-spacing:.02em;font-variant-numeric:tabular-nums;color:var(--ink);margin:0 0 10px}
+.bclk span{font:500 10px var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--mute)}
+/* 2 · the letter */
+.benvw{padding-top:118px;position:relative}
+.benvw .bhint{margin-top:16px}
+.benv{all:unset;cursor:pointer;position:relative;display:block;width:310px;max-width:100%;aspect-ratio:3/2;perspective:900px}
+.benv:not(.open){animation:bwob 3.4s ease-in-out 1.2s infinite}
+@keyframes bwob{0%,86%,100%{transform:none}90%{transform:rotate(-2deg)}94%{transform:rotate(2deg)}}
+.benv>span{position:absolute;display:block}
+.benv .ybk{inset:0;background:#dccdb4;border-radius:3px}
+.benv .ylt{left:7%;right:7%;top:6%;height:92%;background:#fff;box-shadow:0 2px 10px rgba(0,0,0,.12);padding:16px 18px;box-sizing:border-box;z-index:1;transition:transform .7s cubic-bezier(.2,.7,.2,1)}
+.benv .ylt small{display:block;font:600 9.5px var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin:0 0 10px}
+.benv .ylt em{display:flex;gap:8px;align-items:center;font:normal 15px/1.3 var(--serif);color:var(--ink);margin:0 0 7px;opacity:0;transform:translateX(-6px);transition:opacity .4s,transform .4s}
+.benv .ylt em::before{content:'✓';color:var(--gold);font:600 13px var(--sans)}
+.benv .ylt i{display:block;font:italic 15px var(--serif);color:var(--mute);margin-top:10px;opacity:0;transition:opacity .4s}
+.benv .yfr{inset:0;z-index:2;background:#ece2d1;clip-path:polygon(0 0,50% 52%,100% 0,100% 100%,0 100%);border-radius:3px}
+.benv .yfl{left:0;right:0;top:0;height:56%;z-index:3;background:#e3d5bd;clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:transform .55s cubic-bezier(.4,0,.2,1),z-index 0s .28s}
+.benv .yseal{z-index:4;left:50%;top:56%;width:38px;height:38px;margin:-19px 0 0 -19px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#c5996a,#8f6538);color:#f6ead8;font:600 15px/38px var(--dsp);text-align:center;box-shadow:0 2px 5px rgba(0,0,0,.25);transition:opacity .25s,transform .3s}
+.benv.open .yseal{opacity:0;transform:scale(.6)}
+.benv.open .yfl{transform:rotateX(180deg);z-index:0}
+.benv.open .ylt{transform:translateY(-62%);transition-delay:.3s}
+.benv.open .ylt em,.benv.open .ylt i{opacity:1;transform:none}
+.benv.open .ylt em:nth-of-type(1){transition-delay:.9s}.benv.open .ylt em:nth-of-type(2){transition-delay:1.15s}.benv.open .ylt em:nth-of-type(3){transition-delay:1.4s}.benv.open .ylt i{transition-delay:1.7s}
+.benv:focus-visible{outline:2px solid var(--gold);outline-offset:6px}
+/* 3, 4 · the deposit, then the balance */
+.bbar{position:relative;height:14px;background:var(--beige);border-radius:7px;margin:36px 0 18px;max-width:460px}
+.bbar .ybf{position:absolute;left:0;top:0;bottom:0;width:0;background:var(--gold);border-radius:7px;transition:width 1.6s cubic-bezier(.2,.7,.2,1) .2s}
+.ygo .bbar .ybf{width:var(--w)}
+.bbar .ybm{position:absolute;bottom:24px;transform:translateX(-50%);font:600 12px var(--sans);letter-spacing:.1em;color:var(--gold);white-space:nowrap}
+.bbar .ybm::after{content:'';position:absolute;left:50%;top:100%;width:1px;height:12px;background:var(--gold)}
+.bbar .ybe{position:absolute;right:0;bottom:24px;font:500 11px var(--sans);color:var(--mute)}
+.bchips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}
+.bchips span{font:500 11px var(--sans);letter-spacing:.12em;text-transform:uppercase;border:1px solid var(--ln);padding:8px 12px;color:var(--ink)}
+.bsafe{display:flex;gap:12px;align-items:flex-start;font:14px/1.6 var(--sans);color:var(--mute);margin:0;max-width:460px}
+.bsafe svg{flex:none;width:22px;height:22px;fill:none;stroke:var(--gold);stroke-width:1.6;margin-top:1px}
+#buying .brng{-webkit-appearance:none;appearance:none;display:block;width:100%;max-width:460px;height:14px;padding:0;border:0;border-radius:7px;margin:36px 0 16px;cursor:pointer;
+ background:linear-gradient(90deg,#8f6e3f 0 var(--d0),var(--gold) var(--d0) var(--v),var(--beige) var(--v) 100%)}
+#buying .brng::-webkit-slider-thumb{-webkit-appearance:none;width:32px;height:32px;border-radius:50%;background:#fff;border:2px solid var(--gold);box-shadow:0 3px 8px rgba(0,0,0,.2);cursor:grab}
+#buying .brng::-moz-range-thumb{width:28px;height:28px;border-radius:50%;background:#fff;border:2px solid var(--gold);box-shadow:0 3px 8px rgba(0,0,0,.2);cursor:grab}
+#buying .brng:focus-visible{outline:2px solid var(--gold);outline-offset:6px}
+.bbal:not(.ydone) .brng{animation:bnudge 2.6s ease-in-out 1s infinite}@keyframes bnudge{0%,80%,100%{transform:none}88%{transform:translateX(5px)}}
+.bout{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin:0 0 18px;font:15px/1.5 var(--sans);color:var(--mute)}
+.bout b{font:300 34px var(--sans);color:var(--ink);font-variant-numeric:tabular-nums;min-width:2.6em}
+.bbal.ydone .bout span{color:var(--ink)}.bbal.ydone .bout span::before{content:'✓ ';color:var(--gold);font-weight:600}
+/* 5 · delivery: where is home, the journey there, and the certificate that travels with it */
+#buying .bsel{display:block;max-width:340px}
+#buying .bsel span{display:block;font:500 10px var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--mute);margin-bottom:6px}
+#buying .bsel select{font:19px var(--serif);padding:8px 2px;cursor:pointer;color:var(--ink);background:none}
+.bmap{max-width:560px;margin:18px 0 6px}.bmap canvas{display:block;width:100%;aspect-ratio:2.6/1}
+.bfacts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:16px 26px;max-width:560px;margin:10px 0 16px}
+.bfacts div{border-top:1px solid var(--ln);padding-top:12px}
+.bfacts small{display:block;font:500 10px var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--mute);margin:0 0 6px}
+.bfacts b{display:block;font:400 22px/1.25 var(--serif);color:var(--ink)}
+.bfacts em{display:block;font:normal 13px/1.5 var(--sans);color:var(--mute);margin-top:4px}
+#buying details.bmore{max-width:560px;border-top:1px solid var(--ln);border-bottom:1px solid var(--ln);margin:6px 0 0}
+#buying details.bmore summary{cursor:pointer;list-style:none;padding:14px 0;font:600 11px var(--sans);letter-spacing:.16em;text-transform:uppercase}
+#buying details.bmore summary::-webkit-details-marker{display:none}#buying details.bmore summary::after{content:' +';color:var(--gold)}#buying details.bmore[open] summary::after{content:' –'}
+#buying details.bmore .dl{padding:0 0 16px}
+.bcert{position:relative;display:block;cursor:pointer;width:min(100%,430px);aspect-ratio:1.414/1;perspective:1400px;margin:42px 0 0;outline:none}
+.bcert .ycin{position:relative;width:100%;height:100%;transition:transform .9s cubic-bezier(.2,.7,.2,1);transform-style:preserve-3d}
+.bcert.flip .ycin{transform:rotateY(180deg)}
+.bcert:not(.flip):hover .ycin{transform:rotateY(-8deg) rotateX(3deg)}
+.bcert:focus-visible{outline:2px solid var(--gold);outline-offset:6px}
+.bcert .yfc{position:absolute;inset:0;-webkit-backface-visibility:hidden;backface-visibility:hidden;background:#fffdf7;border:1px solid #e6dccb;box-shadow:0 18px 34px -18px rgba(0,0,0,.4);
+ display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:7% 9%;box-sizing:border-box}
+.bcert .yfc::before{content:'';position:absolute;inset:10px;border:1px solid var(--gold);pointer-events:none}
+.bcert .yfc::after{content:'';position:absolute;inset:15px;border:1px solid rgba(168,131,79,.35);pointer-events:none}
+.bcert .ybk2{transform:rotateY(180deg);gap:2px}
+.bcert:not(.flip) .ybk2,.bcert.flip .yff{pointer-events:none}
+.bcert .yck{font:600 9.5px var(--sans);letter-spacing:.26em;text-transform:uppercase;color:var(--gold);margin:0 0 8px}
+.bcert .yct{font:500 clamp(20px,2.4vw,28px)/1.1 var(--dsp);letter-spacing:.06em;text-transform:uppercase;margin:0 0 6px;color:var(--ink)}
+.bcert .ycm{font:italic 14px var(--serif);color:var(--mute);margin:0 0 10px}
+.bcert .ycr{font:500 10px var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--mute);margin:0}.bcert .ycr b{color:var(--ink);font-weight:600;margin-left:6px;letter-spacing:.1em}
+.bcert .ycg{font:italic 26px/1 var(--serif);color:#3b3329;margin:12px 0 2px;border-bottom:1px solid var(--ln);padding:0 18px 4px}
+.bcert .ycl{font:500 9px var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--mute);margin:0}
+.bcert .ycs{position:absolute;top:22px;right:24px;font:600 9px var(--sans);letter-spacing:.2em;text-transform:uppercase;color:#a57d4b;border:1px solid #a57d4b;padding:3px 7px;transform:rotate(6deg)}
+.bcert .ycb{font:15px/1.55 var(--serif);color:var(--ink);margin:0 0 14px;max-width:300px}
+.bcert .ybk2 button,.bcert .ybk2 a{all:unset;cursor:pointer;font:600 10.5px var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--ink);border-bottom:1px solid var(--gold);padding-bottom:3px;margin:6px 0}
+.bcert .ybk2 button:hover,.bcert .ybk2 a:hover{color:var(--gold)}
+/* 6 · the returns window */
+.bcal{display:grid;grid-template-columns:repeat(8,1fr);gap:7px;max-width:460px;margin:8px 0 18px}
+.bcal button{all:unset;cursor:pointer;aspect-ratio:1;box-sizing:border-box;border:1px solid var(--ln);display:grid;place-items:center;font:500 13px var(--sans);color:var(--mute);background:#fff;
+ transition:background .35s var(--d,0s),color .35s var(--d,0s),border-color .35s var(--d,0s),transform .2s}
+.bcal button:hover{transform:translateY(-2px)}
+.ygo .bcal button.yin{background:#f6efe3;border-color:#e3cfae;color:var(--ink)}
+.bcal button.yd0{background:var(--gold);border-color:var(--gold);color:#fff}
+.bcal button.yd0 svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8}
+.bcal button.ypast{color:#bbb;background:repeating-linear-gradient(135deg,#fff 0 5px,#f4f2ee 5px 7px)}
+.bcal button.ysel{outline:2px solid var(--ink);outline-offset:2px}
+.bcal button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.bmsg{font:400 20px/1.45 var(--serif);color:var(--ink);margin:0;min-height:2.9em;max-width:460px}
+/* the close: their words, then a person to ask */
+#buying .bend{max-width:720px;margin:40px auto 0;text-align:center;border-top:1px solid var(--ln);padding-top:54px}
+#buying .bend h3{font:500 26px var(--dsp);letter-spacing:.06em;text-transform:uppercase;margin:0 0 18px}
+#buying .bend .wds{text-align:left;margin:0 0 40px}
+#buying .bend .lead{font:400 20px/1.6 var(--serif);margin:0 auto 22px;max-width:560px}
+#buying .bcta{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+#buying .bbtn{all:unset;cursor:pointer;background:var(--gold);color:#fff;padding:15px 28px;font:600 11px var(--sans);letter-spacing:.2em;text-transform:uppercase;transition:background .3s}
+#buying .bbtn:hover{background:#8f6e3f}#buying .bbtn.yline{background:none;color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}#buying .bbtn.yline:hover{background:var(--ink);color:#fff}
+#buying .bend .pol{justify-content:center}
+@media(max-width:899px){
+ #buying .bw{padding-top:calc(env(safe-area-inset-top,0px) + 60px)}
+ #buying .bgrid{grid-template-columns:minmax(0,1fr);gap:0}
+ #buying .bside{height:auto;z-index:2;background:rgba(255,255,255,.97);margin:26px -24px 0;padding:10px 24px 14px;gap:12px;border-bottom:1px solid var(--ln)}
+ #buyS{flex:none;min-height:0;max-height:none;height:84px;padding:8px 60px 8px 8px;justify-content:flex-start;background:var(--beige)}
+ #buyS .bwall{justify-content:flex-start;align-items:center;gap:14px}
+ #buyS .bart{width:68px;box-shadow:0 6px 12px -8px rgba(0,0,0,.5)}#buyS.s4 .bart,#buyS.s5 .bart{transform:none}
+ #buyS .crate{inset:-5px;border-width:3px;box-shadow:none}
+ #buyS .btag{width:auto;background:none;box-shadow:none;padding:0;margin:0}#buyS .btag b{font-size:16px}
+ #buyS .bfl{display:none}
+ #buyR{margin-right:40px}#buyR button{font-size:8.5px;letter-spacing:.06em;gap:6px}#buyR i{width:26px;height:26px;font-size:12px}#buyR::before{top:13px}#buyR::after{top:12.5px}
+ #buyL>li{min-height:0;padding:46px 0 30px;scroll-margin-top:190px}
+ .bclk svg{width:104px;height:104px}.bclk b{font-size:32px}
+}
+@media(max-width:420px){#buyR span{display:none}}
+@media(prefers-reduced-motion:reduce){#buying *,#buying *::before,#buying *::after{animation:none!important;transition-duration:.01s!important;transition-delay:0s!important}}
+#houseP .polRow,#colP .polRow{display:flex;flex-wrap:wrap;gap:4px 14px;padding:12px 28px 4px;border-top:1px solid rgba(201,164,106,.18);margin-top:8px}:is(#houseP,#colP) .polRow a{font:12px var(--sans);color:inherit;opacity:.72;text-decoration:none}:is(#houseP,#colP) .polRow a:hover{opacity:1}
+#dd .prf{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px;margin:8px 0 18px}#dd .prf figure{margin:0}#dd .prf img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;background:var(--ln)}
+#dd .prf figcaption{font:13px/1.45 var(--sans);color:var(--mute);margin-top:6px}#txt #dd .prf a{display:inline;margin:0;border:0;padding:0;letter-spacing:0;text-transform:none;font-size:inherit;color:inherit}#txt #dd .prf figcaption a{border-bottom:1px solid var(--ln)}
+#dd .vid{position:relative;aspect-ratio:16/9;margin:8px 0 18px;background:#000}#dd .vid iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.ctG{display:grid;grid-template-columns:minmax(200px,.8fr) 1.2fr;gap:48px;margin-top:30px;border-top:1px solid var(--ln);padding-top:30px}
 #contact h4{font:500 10px var(--sans);letter-spacing:.28em;text-transform:uppercase;color:var(--gold);margin:0 0 8px}
 #contact .ctI>div{margin-bottom:28px}#contact .ctI p{font:400 19px/1.5 var(--serif);margin:0}#contact .ctI .sm{font:italic 15px/1.5 var(--serif);color:var(--mute);margin-top:4px}
 #contact .ctI a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--ln)}#contact .ctI a:hover{border-color:var(--gold)}
@@ -473,12 +657,224 @@ body.hnx #ttl{opacity:0!important}@media (pointer:coarse){#hnx em{display:none}}
 #list main{max-width:1200px;margin:0 auto;padding:44px 24px 90px}
 #list .intro{display:flex;gap:28px;align-items:center;flex-wrap:wrap}#list .intro img{width:120px;height:160px;object-fit:cover}
 #list .intro h2{font:400 42px var(--serif);margin:0 0 6px}#list .intro p{margin:0 0 16px;color:var(--mute);font-size:13px}
-#list h3{font:400 32px var(--serif);margin:60px 0 4px}#list .gph{display:block;width:112px;height:140px;object-fit:cover;margin:4px 0 18px;border:1px solid rgba(128,128,128,.25)}#list h3+p{margin:0 0 24px;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--mute)}
+#lcol>h3{font:400 32px var(--serif);margin:60px 0 4px}#list .gph{display:block;width:112px;height:140px;object-fit:cover;margin:4px 0 18px;border:1px solid rgba(128,128,128,.25)}#lcol>h3+p{margin:0 0 24px;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--mute)}
 #list .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:36px 26px}
 #list .card{background:none;border:0;padding:0;text-align:left;color:inherit;font:inherit;cursor:pointer}
 #list .card .ph{display:flex;align-items:center;justify-content:center;height:260px;background:var(--bd);padding:16px}
 #list .card img{max-width:100%;max-height:100%;box-shadow:0 10px 26px rgba(0,0,0,.3)} /* shown as-is */
 #list .card b{display:block;font:400 21px var(--serif);margin:14px 0 4px}#list .card small{display:block;font-size:12px;color:var(--mute);line-height:1.6}
+/* ---- the landing page (the list view; 12 Dec 2026, the user's "make it like dagworld.com"): a white page in the spirit of the big Indian
+   galleries' sites, with our own pictures and words. A full picture of our own hall at the top, sliders for the collections on view and
+   for paintings in focus, the collection, the house, the artist, the 3D hall, collectors' words, the globe, the people and a dark foot.
+   Always white, whatever the gallery's theme. Paintings are shown whole and as they are: nothing is drawn over them. */
+#list{--ink:#262626;--ivory:#fff;--mute:#6b6762;--ln:#e2ddd5;--bd:#f3f1ed;--gold:#a8834f;--tan:#b08c5c;--btn:#a8834f;--btnh:#8f6e3f;--beige:#f3eee6;--char:#2b2b2b;
+ --dsp:Cinzel,'Cormorant Garamond','Noto Serif Devanagari',Georgia,serif;--lh:76px;--wrap:1180px;overscroll-behavior:contain;background:#fff;color:var(--ink);color-scheme:light}
+#list header{position:sticky;top:0;z-index:5;display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:76px;box-sizing:border-box;
+ padding:calc(env(safe-area-inset-top,0px) + 10px) max(20px,calc((100% - var(--wrap))/2 + 24px)) 10px;background:#fff;border:0;box-shadow:0 2px 16px rgba(0,0,0,.09);color:var(--ink);transition:background-color .45s,box-shadow .45s,color .45s}
+#list header #lbrand{display:flex;align-items:center;gap:12px;background:none;border:0;padding:0;color:inherit;cursor:pointer;text-transform:none;letter-spacing:0}
+#lbrand img{height:46px;width:auto;display:block}#list header #lbrand span{font:500 15px/1 var(--dsp);letter-spacing:.18em;white-space:nowrap}
+#list header .hr{display:flex;align-items:center;gap:28px}
+#list header .hr button{background:none;border:0;color:inherit;font:500 12px var(--sans);letter-spacing:.08em;text-transform:none;padding:8px 0;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:5px;transition:color .3s,background-color .3s,opacity .3s}
+#list header .hr button:hover{opacity:.7}
+#list header #walk3d{flex-direction:row;background:var(--btn);color:#fff;text-shadow:none;padding:11px 18px;font:600 11px var(--sans);letter-spacing:.16em;text-transform:uppercase}#list header #walk3d:hover{opacity:1;background:var(--btnh)}
+#lmenu i{display:block;width:24px;height:9px;border-top:1.5px solid currentColor;border-bottom:1.5px solid currentColor;position:relative}#lmenu i::after{content:'';position:absolute;left:0;right:0;top:3.2px;border-top:1.5px solid currentColor}
+#list header #lmenu span,#list header #lsrch span{font:500 11px var(--sans);letter-spacing:.14em;text-transform:uppercase}
+#lsrch svg{width:18px;height:18px;display:block}
+#list main{max-width:none;margin:0;padding:0}
+#no3d:not([hidden])~main #lhero{margin-top:0;height:calc(100vh - var(--lh) - var(--nh,0px));height:calc(100svh - var(--lh) - var(--nh,0px))} /* (under the note that this device can't show 3D: the picture fits the screen) */
+/* buttons, headings, the way things come in */
+.lbtn{display:inline-flex;align-items:center;justify-content:center;font:600 11px var(--sans);letter-spacing:.18em;text-transform:uppercase;padding:15px 26px;cursor:pointer;border:1px solid var(--btn,#a8834f);background:var(--btn,#a8834f);color:#fff;text-decoration:none;transition:background-color .3s,border-color .3s,color .3s}
+.lbtn:hover{background:var(--btnh,#8f6e3f);border-color:var(--btnh,#8f6e3f)}
+.lbtn.line{background:transparent;color:inherit;border-color:currentColor}.lbtn.line:hover{background:rgba(255,255,255,.12);border-color:currentColor}
+#list .lsec .lbtn.line:hover,#lart .lbtn.line:hover{background:var(--ink);color:#fff;border-color:var(--ink)}
+#list .lh{font:500 clamp(23px,2.3vw,30px)/1.2 var(--dsp);letter-spacing:.12em;text-transform:uppercase;color:var(--tan);margin:0 0 28px}
+#list .lsub{font:12px/1.6 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--mute);margin:-18px 0 30px}
+#list .lsec{position:relative;padding:88px 0 0}#list .lin{max-width:var(--wrap);margin:0 auto;padding:0 24px;box-sizing:border-box}
+#list .rv{opacity:0;transform:translateY(26px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}#list .rv.in{opacity:1;transform:none}
+/* the top: the user's photograph (12 Dec 2026: Anjaan Vivek with a visitor, beside The Surya) on the right, the name on the hall's deep
+   blue beside it. Nothing is drawn over the photograph: he stands where words would go, and a painting is at its left edge */
+#lhero{position:relative;overflow:hidden;display:grid;grid-template-columns:minmax(380px,34%) minmax(0,1fr);padding-left:max(24px,calc((100% - var(--wrap))/2 + 24px));
+ height:calc(100vh - var(--lh));height:calc(100svh - var(--lh));min-height:520px;max-height:1080px;box-sizing:border-box;background:#070c24;color:#fff}
+#lhero .ph{position:relative;overflow:hidden;min-width:0;background:#e9e6e1}
+#lhero .ph img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;object-position:52% 45%;transform-origin:52% 45%;opacity:0;transition:opacity 1.4s ease;animation:lkb 26s ease-in-out infinite alternate}
+#lhero .ph img.ok{opacity:1}@keyframes lkb{from{transform:scale(1)}to{transform:scale(1.045)}}
+#lhero .tx{align-self:center;max-width:470px;padding:40px 48px 40px 0}
+#lhero .eye{font:600 11px/1.7 var(--sans);letter-spacing:.24em;text-transform:uppercase;margin:0 0 16px;color:#d9bb85}
+#lhero h1{font:500 clamp(30px,3.1vw,48px)/1.12 var(--dsp);letter-spacing:.07em;margin:0 0 18px;text-transform:uppercase;text-wrap:balance}
+#lhero .tag{font:15px/1.7 var(--sans);letter-spacing:.02em;margin:0 0 30px;color:rgba(255,255,255,.84);max-width:34ch}
+#lhero .go{display:flex;flex-wrap:wrap;gap:12px}
+#lhero .eye,#lhero h1,#lhero .tag,#lhero .go{opacity:0;transform:translateY(16px);transition:opacity 1.1s ease,transform 1.1s cubic-bezier(.2,.7,.2,1)}
+#lhero.lit .eye{opacity:1;transform:none;transition-delay:.15s}#lhero.lit h1{opacity:1;transform:none;transition-delay:.3s}#lhero.lit .tag{opacity:1;transform:none;transition-delay:.5s}#lhero.lit .go{opacity:1;transform:none;transition-delay:.7s}
+/* sliders: the collections on view, the paintings in focus */
+.sw{position:relative}.sw .vp{overflow:hidden;touch-action:pan-y}.sw .tr{display:flex;transition:transform .85s cubic-bezier(.65,0,.25,1)}
+.sld{flex:0 0 100%;display:grid;grid-template-columns:1fr 1fr;min-height:440px;min-width:0}
+.sld .pic{width:100%;display:flex;align-items:center;justify-content:center;padding:44px 52px;border:0;margin:0;cursor:pointer;background:#ece9e4;min-width:0}
+.sld .pic img{display:block;max-width:100%;max-height:400px;width:auto;height:auto;box-shadow:0 16px 34px rgba(0,0,0,.24);transition:transform 1s cubic-bezier(.2,.7,.2,1)}.sld .pic:hover img{transform:scale(1.02)}
+.sld .pan{display:flex;flex-direction:column;justify-content:center;padding:52px 52px;background:var(--beige);min-width:0}
+#list .sld h3{font:500 clamp(25px,2.5vw,34px)/1.15 var(--dsp);letter-spacing:.06em;text-transform:uppercase;color:var(--tan);margin:0 0 10px}
+#list .sld .meta{font:600 11px/1.6 var(--sans);letter-spacing:.16em;text-transform:uppercase;margin:0 0 22px;color:var(--ink)}.sld .meta span+span::before{content:"\00a0\00a0·\00a0\00a0"}
+.sld .d{font:14px/1.8 var(--sans);margin:0 0 30px;max-width:48ch;color:#3d3a36}
+.sld .acts{display:flex;flex-wrap:wrap;gap:12px}
+.sw .ar{position:absolute;top:calc(50% - 22px);width:44px;height:44px;margin-top:-22px;background:none;border:0;padding:0;cursor:pointer;color:#9a9690;transition:color .3s}.sw .ar:hover{color:var(--ink)}
+.sw .ar svg{width:16px;height:30px;display:block;margin:auto}.sw .ar.pv{left:-62px}.sw .ar.nx{right:-62px}
+.sw .dots{display:flex;justify-content:center;gap:10px;margin-top:18px}.sw .dots button{width:8px;height:8px;border-radius:50%;border:1px solid #b9b4ac;background:transparent;padding:0;cursor:pointer;transition:background-color .3s,border-color .3s}.sw .dots button.on{background:var(--tan);border-color:var(--tan)}
+#lfocus .sld{grid-template-columns:minmax(0,3fr) minmax(0,2fr)}#lfocus .pic{background:#1e1e1e}#lfocus .pan{background:var(--char);color:#fff}
+#list #lfocus h3{color:#fff;font-size:clamp(26px,2.9vw,42px);letter-spacing:.05em;line-height:1.12}#list #lfocus .meta{color:rgba(255,255,255,.72)}#lfocus .d{color:rgba(255,255,255,.74)}
+/* the collection */
+#lcol{max-width:var(--wrap);margin:0 auto;padding:88px 24px 0;box-sizing:border-box}
+#lbar{top:var(--lh)}
+#lcol>h2{font:500 clamp(22px,2.2vw,28px)/1.2 var(--dsp);letter-spacing:.1em;text-transform:uppercase;color:var(--tan);margin:72px 0 6px}#lcol>h2:empty{display:none}
+#lcol h3{position:relative;font:500 22px/1.25 var(--dsp);letter-spacing:.08em;text-transform:uppercase;margin:64px 0 4px;padding-top:24px}#lcol h3[data-n]::before{content:attr(data-n);position:absolute;top:0;left:0;font:600 11px var(--sans);letter-spacing:.3em;color:var(--tan)}
+#lcol .card .ph{background:#f3f1ed;perspective:900px}
+#lcol .card img{transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .7s cubic-bezier(.2,.7,.2,1),box-shadow .7s}
+#lcol .card:hover img{box-shadow:0 22px 44px rgba(0,0,0,.3)}#lcol .card b{font:500 15px/1.35 var(--dsp);letter-spacing:.06em;text-transform:uppercase;transition:color .3s}#lcol .card:hover b{color:var(--tan)}
+/* at the house: four cards */
+#lhouse .cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px}
+.hc{display:flex;flex-direction:column;background:#f3f1ed;margin:0}
+.hc .ph{display:block;width:100%;height:210px;overflow:hidden;border:0;padding:0;cursor:pointer;background:#e8e4de}
+.hc .ph img{display:block;width:100%;height:100%;object-fit:cover;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}.hc .ph.wall img{object-fit:contain;padding:18px;box-sizing:border-box}.hc:hover .ph img{transform:scale(1.04)}
+.hc .bd{display:flex;flex-direction:column;flex:1;padding:24px 22px 26px}
+.hc .lab{font:600 10px var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--tan);margin:0 0 10px}
+#list .hc h3{font:500 18px/1.3 var(--dsp);letter-spacing:.06em;text-transform:uppercase;margin:0 0 12px}
+.hc p.t{font:13px/1.75 var(--sans);color:#4a4642;margin:0 0 18px;flex:1}
+.hc .more{align-self:flex-start;background:none;border:0;padding:0;font:600 11px var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--ink);cursor:pointer;border-bottom:1px solid var(--tan);padding-bottom:4px;transition:color .3s}.hc .more:hover{color:var(--tan)}
+/* the artist */
+#lart .two{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);background:var(--beige)}
+#lart .pic{overflow:hidden;min-height:100%}#lart .pic img{display:block;width:100%;height:100%;min-height:420px;object-fit:cover;object-position:50% 18%}
+#lart .tx{padding:56px 56px 52px}
+#lart h3{font:500 clamp(26px,2.6vw,36px)/1.15 var(--dsp);letter-spacing:.06em;text-transform:uppercase;color:var(--tan);margin:0 0 8px}
+#lart .place{font:600 11px var(--sans);letter-spacing:.16em;text-transform:uppercase;margin:0 0 26px}
+#lart .bio{font:14px/1.85 var(--sans);margin:0 0 14px;max-width:62ch;color:#3d3a36}
+#lart h4,#list .ph4{font:600 11px var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--tan);margin:28px 0 8px}
+#lart ul{list-style:none;padding:0;margin:0 0 30px}#lart li{font:13px/1.6 var(--sans);padding:10px 0;border-top:1px solid #e0d8cb}
+#list .ph4{margin-top:48px}
+#lproof{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x proximity;padding:4px 2px 18px;scrollbar-width:thin;cursor:grab;user-select:none;-webkit-user-select:none}#lproof.drag{cursor:grabbing;scroll-snap-type:none}
+#lproof figure{flex:0 0 auto;width:min(300px,72vw);margin:0;scroll-snap-align:start}#lproof img{display:block;width:100%;height:210px;object-fit:cover;pointer-events:none}
+#lproof figcaption{font:12px/1.5 var(--sans);color:var(--mute);margin-top:10px}
+#list .vcard{position:relative;aspect-ratio:16/9;max-width:860px;margin:48px auto 0;background:#000 center/cover no-repeat;display:grid;place-items:center}#list .vcard iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+#list .vcard .play{font:600 11px var(--sans);letter-spacing:.2em;text-transform:uppercase;color:#fff;background:var(--btn);border:0;padding:16px 26px;cursor:pointer;text-decoration:none;transition:background-color .3s}#list .vcard .play:hover{background:var(--btnh)}
+/* the gallery in 3D: a dark band */
+#l3d{background:var(--char);color:#fff;padding:88px 0;margin-top:88px}#l3d .two{display:block;text-align:center}#l3d .two .d{margin-left:auto;margin-right:auto}
+#l3d .d{font:14px/1.85 var(--sans);color:rgba(255,255,255,.78);margin:0 0 30px;max-width:42ch}
+#l3d .pics{display:grid;grid-template-columns:1fr 1fr;gap:16px}#l3d .pics button{display:block;width:100%;border:0;padding:0;cursor:pointer;overflow:hidden;aspect-ratio:4/3;background:#111}
+#l3d .pics img{display:block;width:100%;height:100%;object-fit:cover;transition:transform 1.4s cubic-bezier(.2,.7,.2,1)}#l3d .pics button:hover img{transform:scale(1.05)}
+#l3d+.lsec{padding-top:88px}
+/* collectors' words */
+#lwords{text-align:center}#lwords .lh{margin-bottom:22px}#lwords .stage{display:grid;max-width:880px;margin:0 auto;touch-action:pan-y}
+#lwords figure{grid-area:1/1;margin:0;opacity:0;transform:translateY(14px);transition:opacity 1s,transform 1s cubic-bezier(.2,.7,.2,1);pointer-events:none}#lwords figure.on{opacity:1;transform:none;pointer-events:auto}
+#lwords blockquote{font:italic 400 clamp(24px,2.7vw,36px)/1.4 var(--serif);margin:0 0 22px;white-space:pre-line}#lwords figcaption{font:600 11px var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--mute)}
+#lwords .ctl{display:flex;justify-content:center;align-items:center;gap:18px;margin-top:34px}#lwords .ar{background:none;border:1px solid var(--ln);color:var(--ink);width:44px;height:44px;border-radius:50%;cursor:pointer;font-size:18px;transition:border-color .3s}#lwords .ar:hover{border-color:var(--tan)}
+#lwords .dots{display:flex;gap:9px}#lwords .dots button{width:8px;height:8px;border-radius:50%;border:1px solid #b9b4ac;background:transparent;padding:0;cursor:pointer}#lwords .dots button.on{background:var(--tan);border-color:var(--tan)}
+/* around the world: the globe, on the hall's deep blue */
+#lglobe{margin-top:88px;padding:88px 0;background:radial-gradient(120% 90% at 70% 40%,#15224a 0%,#0b1230 50%,#060a18 100%);color:#efe9dd;overflow:hidden}#lglobe .two{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:6vw;align-items:center}
+#lglobe .lh{color:#d9bb85}#lglobe h3{font:500 clamp(24px,2.5vw,34px)/1.2 var(--dsp);letter-spacing:.05em;text-transform:uppercase;margin:0 0 16px}
+#lglobe .d{font:14px/1.85 var(--sans);color:rgba(239,233,221,.8);max-width:42ch;margin:0 0 28px}
+#lglobe .stats{list-style:none;padding:0;margin:0 0 28px}#lglobe .stats li{font:400 21px/1.35 var(--serif);padding:13px 0;border-top:1px solid rgba(239,233,221,.14)}
+#lglobe .legend{list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:10px 22px;font:11px var(--sans);letter-spacing:.12em;text-transform:uppercase;color:rgba(239,233,221,.62)}
+#lglobe .legend i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:8px;vertical-align:1px}#lglobe .legend i.gal{background:#e6c88c;box-shadow:0 0 8px #e6c88c;border-radius:1px;transform:rotate(45deg)}#lglobe .legend i.now{background:#fff6e4;box-shadow:0 0 0 3px rgba(255,246,228,.25)}#lglobe .legend i.mon{background:rgba(239,233,221,.4)}#lglobe .legend i.home{width:16px;height:2px;border-radius:1px;background:#dfbe80;vertical-align:3px}#lglobe .legend i.you{background:transparent;border:1.5px solid #8fd3ff}
+#lglobe .gwrap{position:relative;width:100%;max-width:600px;justify-self:center;aspect-ratio:1}
+#gC{width:100%;height:100%;display:block;touch-action:pan-y;cursor:grab}#gC.drag{cursor:grabbing}
+#gTip{position:absolute;left:0;top:0;pointer-events:none;background:rgba(9,13,28,.92);border:1px solid rgba(201,164,106,.5);color:#efe9dd;font:12px/1.45 var(--sans);padding:9px 13px;white-space:nowrap;transform:translate(-50%,calc(-100% - 14px));opacity:0;transition:opacity .2s}#gTip.on{opacity:1}#gTip b{display:block;font:400 17px var(--serif)}
+#lglobe .ghint{position:absolute;left:0;right:0;bottom:-6px;margin:0;font:10px var(--sans);letter-spacing:.2em;text-transform:uppercase;color:rgba(239,233,221,.4);text-align:center}
+#lglobe+.lsec{padding-top:88px}
+/* who we are */
+#lteam .ppl{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:40px 28px}#lteam figure{margin:0;background:#f3f1ed;padding:30px 24px}#lteam img,#lteam .ph0{width:120px;height:120px;border-radius:50%;object-fit:cover;display:block;background:var(--bd)}#lteam .ph0{display:grid;place-items:center;font:500 38px var(--dsp);font-style:normal;color:var(--tan);background:#e9e2d6}
+#lteam b{display:block;font:500 18px var(--dsp);letter-spacing:.06em;text-transform:uppercase;margin:18px 0 4px}#lteam small{display:block;font:600 10px var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--tan)}#lteam p{font:13px/1.7 var(--sans);color:var(--mute);margin:10px 0 0}
+/* the foot */
+#lfoot{background:var(--char);color:#fff;padding:72px 0 30px;margin-top:96px}#lglobe+#lfoot{margin-top:0;border-top:1px solid rgba(255,255,255,.06)}
+#lfoot .cols{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:40px}
+#lfoot h6{font:600 11px var(--sans);letter-spacing:.16em;text-transform:uppercase;color:#c9a874;margin:0 0 16px}
+#lfoot .col a,#lfoot .col button.l{display:block;background:none;border:0;padding:5px 0;color:rgba(255,255,255,.86);font:500 11px/1.6 var(--sans);letter-spacing:.12em;text-transform:uppercase;text-decoration:none;cursor:pointer;text-align:left;transition:color .25s}
+#lfoot .col a.plain{text-transform:none;letter-spacing:.02em;font-size:13px}#lfoot .col a:hover,#lfoot .col button.l:hover{color:#c9a874}
+#lfoot .col p{font:12px/1.7 var(--sans);color:rgba(255,255,255,.66);margin:0 0 16px;max-width:30ch}#lfoot .addr{white-space:pre-line;margin-top:10px!important}
+#lfoot .soc a{display:inline-flex;align-items:center;gap:10px}#lfoot .soc svg{width:18px;height:18px}
+#lfoot .base{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 24px;margin-top:60px;padding-top:26px;border-top:1px solid rgba(255,255,255,.12);font:12px var(--sans);color:rgba(255,255,255,.56)}
+#lfoot .base .lg{display:flex;align-items:center;gap:18px}#lfoot .base img{height:84px;width:auto;display:block}
+#lfoot .base nav{display:flex;flex-wrap:wrap;gap:6px 18px}#lfoot .base a{color:inherit;text-decoration:none;white-space:nowrap}#lfoot .base a:hover{color:#fff}
+/* back to the top */
+#ltop{position:fixed;right:22px;bottom:calc(env(safe-area-inset-bottom,0px) + 22px);z-index:6;width:46px;height:46px;border-radius:50%;border:0;background:var(--btn);color:#fff;cursor:pointer;display:grid;place-items:center;box-shadow:0 6px 18px rgba(0,0,0,.18);opacity:0;transform:translateY(10px);pointer-events:none;transition:opacity .4s,transform .4s,background-color .3s}
+#ltop svg{width:16px;height:16px}#list.past #ltop{opacity:1;transform:none;pointer-events:auto}#ltop:hover{background:var(--btnh)}
+/* the menu: the whole page, every part of the house */
+#lmp{position:fixed;inset:0;z-index:8;background:#fff;color:var(--ink);overflow:auto;display:flex;flex-direction:column;opacity:0;visibility:hidden;transition:opacity .4s ease,visibility 0s linear .4s}
+#lmp.on{opacity:1;visibility:visible;transition:opacity .4s ease}
+#lmp .mt{display:flex;justify-content:space-between;align-items:center;min-height:76px;box-sizing:border-box;padding:calc(env(safe-area-inset-top,0px) + 10px) max(20px,calc((100% - var(--wrap))/2 + 24px)) 10px;border-bottom:1px solid var(--ln)}
+#lmp .mt>span{font:500 15px var(--dsp);letter-spacing:.18em}
+#lmp .mx{background:none;border:0;cursor:pointer;color:var(--ink);font:500 11px var(--sans);letter-spacing:.14em;text-transform:uppercase;display:flex;align-items:center;gap:10px;padding:8px 0}#lmp .mx b{font:300 28px/1 var(--sans)}
+#lmp .mg{max-width:var(--wrap);width:100%;box-sizing:border-box;margin:0 auto;padding:48px 24px 40px;display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) minmax(0,1fr);gap:40px}
+#lmp h6{font:600 11px var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--tan);margin:0 0 14px}
+#lmp .big>button{display:block;background:none;border:0;padding:5px 0;cursor:pointer;color:var(--ink);text-align:left;font:500 clamp(20px,2.2vw,28px)/1.45 var(--dsp);letter-spacing:.06em;text-transform:uppercase;transition:color .25s}
+#lmp .col button,#lmp .col a{display:block;background:none;border:0;padding:6px 0;cursor:pointer;color:var(--ink);text-align:left;font:14px/1.5 var(--sans);text-decoration:none;transition:color .25s}
+#lmp .big>button:hover,#lmp .col button:hover,#lmp .col a:hover{color:var(--tan)}
+#lmp .go{margin-top:22px}
+#lmp .pol{margin-top:auto;border-top:1px solid var(--ln);padding:20px max(20px,calc((100% - var(--wrap))/2 + 24px)) calc(env(safe-area-inset-bottom,0px) + 20px);display:flex;flex-wrap:wrap;gap:6px 20px;font:12px var(--sans)}#lmp .pol a{color:var(--mute);text-decoration:none}#lmp .pol a:hover{color:var(--ink)}
+@media (max-width:1320px){.sw .ar.pv{left:4px}.sw .ar.nx{right:4px}.sld .pic{padding-left:58px;padding-right:58px}}
+@media (max-width:1000px){#lhouse .cards{grid-template-columns:1fr 1fr}#lart .two,#l3d .two,#lglobe .two{grid-template-columns:1fr}#l3d .two,#lglobe .two{gap:44px}#lart .pic img{min-height:0;aspect-ratio:4/3}
+ #lfoot .cols{grid-template-columns:1fr 1fr}#lmp .mg{grid-template-columns:1fr 1fr}#lmp .mg>.big{grid-column:1/-1}}
+@media (max-width:760px){#list header{min-height:64px;padding-left:18px;padding-right:18px}#lbrand img{height:38px}#lbrand span{font-size:12px;letter-spacing:.14em}#list header .hr{gap:18px}#list header #walk3d{display:none}
+ #lhero,#no3d:not([hidden])~main #lhero{grid-template-columns:1fr;padding-left:0;height:auto;min-height:0;max-height:none}#lhero .ph{grid-row:1;aspect-ratio:4/3}#lhero .tx{grid-row:2;max-width:none;padding:34px 20px 44px}#lhero .tag{font-size:14px}#lhero .lbtn{padding:14px 20px}
+ #list .lsec{padding-top:64px}#lcol{padding:64px 18px 0}#list .lin{padding:0 18px}
+ .sld,#lfocus .sld{grid-template-columns:1fr;min-height:0}.sld .pic{padding:30px 22px;height:min(72vw,380px);box-sizing:border-box}.sld .pic img{max-height:100%}.sld .pan{padding:30px 22px 34px}.sw .ar{display:none}
+ #lart .tx{padding:34px 22px}#l3d{padding:64px 0;margin-top:64px}#lglobe{padding:64px 0;margin-top:64px}#lglobe .gwrap{max-width:420px}#l3d+.lsec,#lglobe+.lsec{padding-top:64px}
+ #lfoot{margin-top:64px;padding-top:56px}#lmp .mg{grid-template-columns:1fr;gap:30px;padding-top:30px}}
+@media (max-width:560px){#lhouse .cards{grid-template-columns:1fr}.hc .ph{height:190px}#lbrand span{display:none}#lfoot .cols{grid-template-columns:1fr}#l3d .pics{grid-template-columns:1fr}#l3d .pics button+button{display:none}}
+@media (prefers-reduced-motion:reduce){#list .rv{opacity:1;transform:none;transition:none}#lhero *,#lhero{transition:none!important;animation:none!important}#lhero .ph img{transform:none!important}.sw .tr{transition:none}#lwords figure{transition:none}#lmp{transition:none}}
+/* ---- the current exhibition (12 Dec 2026, the user's sketch): cards side by side, one per artist. Each card is the artist's painting,
+   filling the card, with a small photo of the artist in its bottom-left corner. On hover (on a phone, as the card reaches the middle of the
+   screen) the photo turns transparent and the painting draws back to show itself complete. A click opens the artist's page. */
+#lexh .ey{display:flex;align-items:center;gap:10px;font:600 11px var(--sans);letter-spacing:.24em;text-transform:uppercase;color:#6b6762;margin:-12px 0 34px}
+#lexh .ey::before{content:'';width:8px;height:8px;border-radius:50%;background:#c0392b;animation:xlive 2s ease-out infinite}
+@keyframes xlive{0%{box-shadow:0 0 0 0 rgba(192,57,43,.45)}80%,100%{box-shadow:0 0 0 9px rgba(192,57,43,0)}}
+#lexh .xg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:48px 40px}
+#lexh .xg.one{grid-template-columns:minmax(0,min(640px,68vh));justify-content:center}
+#lexh .xall{display:flex;justify-content:center;margin-top:54px}
+/* the card: the painting fills it; the artist's photo sits in its corner */
+.xr{all:unset;cursor:pointer;position:relative;display:block;width:100%;aspect-ratio:1/1;-webkit-tap-highlight-color:transparent}
+.xr .xc{position:absolute;inset:0;display:block;overflow:hidden;background:radial-gradient(ellipse at 50% 28%,#1d2550 0%,#0a0f2c 62%,#03061a 100%);box-shadow:0 30px 60px -32px rgba(0,0,0,.55)}
+.xr .xa{position:absolute;inset:0;display:block;animation:xdrift 16s ease-in-out infinite alternate}
+@keyframes xdrift{from{transform:scale(1) translate(0,0)}to{transform:scale(1.05) translate(-1.5%,-1%)}}
+.xr .xa img{position:absolute;left:6%;top:6%;width:88%;height:88%;object-fit:contain;transform:scale(var(--cv,1.3));transition:transform 1.3s cubic-bezier(.2,.7,.2,1),opacity .8s}
+/* the artist: a round photo on the card's bottom edge, mostly below the painting, beside their name (the user's choice) */
+.xr .xp{position:absolute;z-index:2;left:24px;bottom:0;width:104px;height:104px;border-radius:50%;display:block;overflow:hidden;transform:translateY(58%);box-shadow:0 0 0 5px #fff,0 10px 22px -8px rgba(0,0,0,.45);
+ transition:opacity .7s ease,transform .9s cubic-bezier(.2,.7,.2,1)}
+.xr .xp img{width:100%;height:100%;object-fit:cover;object-position:50% 25%}
+.xr:hover .xa,.xr:focus-visible .xa,.xr.rev .xa{animation-play-state:paused}
+.xr:hover .xa img,.xr:focus-visible .xa img,.xr.rev .xa img{transform:none}
+.xr:hover .xp,.xr:focus-visible .xp,.xr.rev .xp{opacity:0;transform:translateY(70%) scale(.9)}
+.xr:focus-visible{outline:2px solid var(--tan);outline-offset:6px}
+.xr img.ld{opacity:0}
+/* under it: who, then what (it changes with the reveal) */
+.xcap{position:relative;height:56px;margin:16px 0 0}
+.xcap>span{position:absolute;top:0;right:0;bottom:0;left:146px;display:flex;flex-direction:column;gap:5px;transition:opacity .6s,transform .6s}
+.xcap b{font:500 18px var(--dsp);letter-spacing:.08em;text-transform:uppercase;color:var(--ink)}
+.xcap small{font:italic 16px var(--serif);color:#6b6762}
+.xcap .w2{left:0;opacity:0;transform:translateY(8px)} /* (the painting's name takes the badge's place as it fades) */
+.xb.rv2 .xcap .w1,.xb:hover .xcap .w1{opacity:0;transform:translateY(-8px)}.xb.rv2 .xcap .w2,.xb:hover .xcap .w2{opacity:1;transform:none}
+.xfoot{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-top:16px}
+.xhint{display:flex;align-items:center;gap:8px;font:500 10.5px var(--sans);letter-spacing:.2em;text-transform:uppercase;color:#8b867f;margin:0;transition:opacity .5s}
+.xhint svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.6;animation:xnudge 2.2s ease-in-out infinite}
+@keyframes xnudge{0%,100%{transform:translate(0,0)}50%{transform:translate(-3px,-3px)}}
+.xb:hover .xhint,.xb.rv2 .xhint{opacity:0}
+.xgo{all:unset;cursor:pointer;font:600 11px var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--ink);border-bottom:1px solid var(--tan);padding-bottom:4px;white-space:nowrap}
+.xgo:hover{color:var(--tan)}.xgo:focus-visible{outline:2px solid var(--tan);outline-offset:4px}
+/* the collection, and an artist's page: a page of its own, the front page put away */
+#list:not(.coll) #lcol{display:none}
+#list.coll #lmain>:not(#lcol):not(#lfoot){display:none}
+#list.coll #lcol{padding-top:40px;min-height:70vh}
+#lchd .xback{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:10px;font:600 11px var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--ink);padding:10px 0;margin:0 0 34px}
+#lchd .xback:hover{color:var(--tan)}#lchd .xback:focus-visible{outline:2px solid var(--tan);outline-offset:4px}
+#lchd .xah{display:grid;grid-template-columns:200px minmax(0,1fr);gap:44px;align-items:center;padding:0 0 46px;border-bottom:1px solid #e2ddd5;margin:0 0 8px}
+#lchd .xah img{width:200px;aspect-ratio:4/5;object-fit:cover;object-position:50% 25%;box-shadow:0 18px 34px -20px rgba(0,0,0,.45),0 0 0 7px #fff}
+#lchd .xah .ey{display:block;font:600 11px var(--sans);letter-spacing:.26em;text-transform:uppercase;color:var(--tan);margin:0 0 12px}
+#lchd .xah h2{font:500 clamp(30px,4vw,52px)/1.05 var(--dsp);letter-spacing:.05em;text-transform:uppercase;margin:0 0 10px;color:var(--ink)}
+#lchd .xah .sub{font:italic 20px/1.4 var(--serif);color:#6b6762;margin:0 0 16px}
+#lchd .xah .d{font:15px/1.75 var(--sans);color:#5b5752;margin:0 0 20px;max-width:640px}
+#lchd .xah .acts{display:flex;flex-wrap:wrap;gap:12px}
+#lchd .xah .acts .lbtn.line{color:var(--ink)}#lchd .xah .acts .lbtn.line:hover{background:var(--ink);color:#fff}
+#lchd>h2{font:500 clamp(30px,4vw,52px)/1.05 var(--dsp);letter-spacing:.05em;text-transform:uppercase;margin:0 0 10px;color:var(--ink)}
+@media(max-width:760px){#lexh .xg{grid-template-columns:minmax(0,1fr);gap:44px}#lchd .xah{grid-template-columns:110px minmax(0,1fr);gap:22px;align-items:start}
+ #lchd .xah img{width:110px;box-shadow:0 12px 22px -14px rgba(0,0,0,.45),0 0 0 5px #fff}.xr .xp{left:16px;width:78px;height:78px;box-shadow:0 0 0 4px #fff,0 8px 18px -8px rgba(0,0,0,.45)}.xcap>span{left:110px}.xcap b{font-size:16px}#lexh .xall{margin-top:40px}}
+@media(prefers-reduced-motion:reduce){.xr .xa,#lexh .ey::before,.xhint svg{animation:none}.xr .xa img,.xr .xp,.xcap>span{transition:opacity .3s!important}}
+ .xr .xa,.xr:hover .xa,.xr.rev .xa{transform:none}.xr .xp,.xr:hover .xp,.xr.rev .xp{transform:none;filter:none}}
 #cp{margin-top:18px;font-size:13px;color:var(--mute);display:flex;gap:10px;align-items:center;flex-wrap:wrap}#cp button{background:none;border:1px solid var(--ln);color:var(--ink);font:11px var(--sans);letter-spacing:.12em;padding:5px 10px}
 @media(max-width:760px){#ttl{bottom:calc(env(safe-area-inset-bottom,0px) + 168px);font-size:24px}}
 </style>
@@ -498,7 +894,7 @@ body.hnx #ttl{opacity:0!important}@media (pointer:coarse){#hnx em{display:none}}
 <div id="efStory" class="sheet" hidden role="dialog" aria-label="Their story, in one frame"><button class="shx" type="button" aria-label="Close">×</button><div class="in"><p class="kick">The Empty Frame</p><canvas id="efPv" width="512" height="683" aria-hidden="true"></canvas><div id="efB"></div><p id="efR" role="status"></p><div class="stNav"><button type="button" id="efBk">← Back</button><span id="efDots"></span><button type="button" id="efGo" class="go">Next →</button></div></div></div>
 <div id="apply" class="sheet" hidden role="dialog" aria-label="Exhibit with us"><button class="shx" type="button" aria-label="Close">×</button><div class="in">
 <p class="kick">For artists, anywhere in the world</p><h2>Exhibit at Anjaan’s Art House</h2>
-<p class="lead">Our Exhibition Halls bring artists from India and around the world to collectors everywhere: walked in 3D from any country, with real works sold and delivered. Tell us about yourself and the exhibition you have in mind.</p>
+<p class="lead">Our Exhibition Halls bring artists from India and around the world to collectors everywhere: visited from any country, with real works sold and delivered. Tell us about yourself and the exhibition you have in mind.</p>
 <p class="terms">Free to apply. Anjaan’s Art House takes a commission only when a work sells; the terms are shared when you are accepted. Our curators reply to every application by email, usually within two weeks.</p>
 <form id="apF" novalidate><fieldset><legend>About you</legend>
 <label><span>Full name</span><input id="apN" autocomplete="name" maxlength="100"></label><label><span>Email</span><input id="apE" type="email" autocomplete="email" maxlength="120"></label>
@@ -514,30 +910,36 @@ body.hnx #ttl{opacity:0!important}@media (pointer:coarse){#hnx em{display:none}}
 <div id="contact" class="sheet" hidden role="dialog" aria-label="Contact us"><button class="shx" type="button" aria-label="Close">×</button><div class="in">
 <p class="kick">Anjaan’s Art House</p><h2>Contact us</h2><p class="lead">We would be glad to hear from you, wherever you are.</p>
 <div class="ctG"><div class="ctI"><div><h4>We reply</h4><p id="ctHT"></p><p id="ctHL" class="sm" hidden></p></div>
-<div id="ctMail" hidden><h4>Email</h4><p><a id="ctE"></a></p></div><div id="ctTel" hidden><h4>Phone</h4><p><a id="ctT"></a></p></div><div id="ctWa" hidden><h4>WhatsApp</h4><p><a id="ctW" target="_blank" rel="noopener">Message us on WhatsApp</a></p></div>
+<div id="ctMail" hidden><h4>Email</h4><p><a id="ctE"></a></p></div><div id="ctTel" hidden><h4>Phone</h4><p><a id="ctT"></a></p></div><div id="ctWa" hidden><h4>WhatsApp</h4><p><a id="ctW" target="_blank" rel="noopener">Message us on WhatsApp</a></p></div><div id="ctAd" hidden><h4>Address</h4><p id="ctA"></p></div>
 <div id="ctIg" hidden><h4>Follow</h4><p><a id="ctI" target="_blank" rel="noopener"></a></p></div></div>
 <form id="ctF" novalidate hidden><h4>Write to us</h4><label><span>Your name</span><input id="ctN" autocomplete="name" maxlength="80"></label><label><span>Email or phone</span><input id="ctC" autocomplete="email" maxlength="120"></label>
 <div class="ctT" role="radiogroup" aria-label="About"><span class="lb">About</span><button type="button" role="radio" aria-checked="true" class="on" data-t="General enquiry">General</button><button type="button" role="radio" aria-checked="false" data-t="Press & media">Press &amp; media</button><button type="button" role="radio" aria-checked="false" data-t="Partnerships & events">Partnerships &amp; events</button><button type="button" role="radio" aria-checked="false" data-t="Other">Other</button></div>
 <label><span>Message</span><textarea id="ctM" rows="5" maxlength="2000"></textarea></label><input class="hp" id="ctHp" tabindex="-1" autocomplete="off" aria-hidden="true"><button type="submit" class="go" id="ctS">Send message</button><p class="ar" id="ctR" role="status"></p></form></div>
-<p class="ctAlt"><button type="button" id="ctBuy">Looking for a painting? Speak to a gallery advisor →</button><button type="button" id="ctArt" hidden>An artist? Exhibit with us →</button></p></div></div>
+<p class="ctAlt"><button type="button" id="ctBuy">Looking for a painting? Speak to a gallery advisor →</button><button type="button" id="ctArt" hidden>An artist? Exhibit with us →</button></p><p class="pol" id="ctPol" hidden></p></div></div>
+<div id="team" class="sheet" hidden role="dialog" aria-label="Who we are"><button class="shx" type="button" aria-label="Close">×</button><div class="in">
+<p class="kick">Anjaan’s Art House</p><h2>Who we are</h2><p class="lead">The people behind Anjaan’s Art House.</p><div class="tmL" id="tmL"></div><div id="tmWd" hidden><h3>From our collectors</h3><div class="wds" id="tmW"></div></div><p class="pol" id="tmPol" hidden></p></div></div>
 <div id="verify" class="sheet" hidden role="dialog" aria-label="Verify a certificate"><button class="shx" type="button" aria-label="Close">×</button><div class="in narrow">
 <p class="kick">The Art House registry</p><h2>Verify a certificate</h2>
-<p class="lead">Every original sold by Anjaan’s Art House comes with a numbered Certificate of Authenticity, signed by the artist. Enter the certificate number and the check code printed at the foot of the certificate.</p>
+<p class="lead">Every original sold by Anjaan’s Art House comes with a numbered Certificate of Authenticity, signed by the artist. Enter the certificate number and the check code printed at the foot of the certificate.</p><p class="pol" id="vfS" hidden></p>
 <form id="vfF" novalidate><label><span>Certificate number</span><input id="vfN" placeholder="AAH-C-2026-0001" autocapitalize="characters" maxlength="20"></label><label><span>Check code</span><input id="vfC" placeholder="XXXX-XXXX" autocapitalize="characters" maxlength="12"></label>
 <button type="submit" class="go">Check</button></form><div id="vfR" role="status"></div></div></div>
-<div id="buying" class="sheet" hidden role="dialog" aria-label="How buying works"><button class="shx" type="button" aria-label="Close">×</button><div class="in narrow">
-<p class="kick">From anywhere in the world</p><h2>How buying works</h2><ol id="buyL" class="steps"></ol><h3>Delivery</h3><div id="buyD" class="dl"></div><p class="lead" id="buyA"></p></div></div>
+<div id="buying" class="sheet" hidden role="dialog" aria-label="How buying works"><button class="shx" type="button" aria-label="Close">×</button><div class="bw">
+<header class="bh"><p class="kick">From anywhere in the world</p><h2>How buying works</h2><p class="bl">Six steps, from the first look to the day it hangs in your home.</p><span class="bdn" aria-hidden="true"></span></header>
+<div class="bgrid"><aside class="bside"><ol id="buyR" aria-label="The six steps"></ol><div id="buyS" class="s0" aria-hidden="true"><div class="bwall"><figure class="bart"><img id="buyI" alt="" decoding="async"><span class="crate"></span></figure><div class="btag"><small id="buyTk"></small><b id="buyTm"></b></div></div>
+<div class="bfl"><svg class="bench" viewBox="0 0 200 40"><path d="M14 12h172M14 18h172M26 18v20M174 18v20M60 18v14M140 18v14"/></svg><svg class="sofa" viewBox="0 0 240 70"><path d="M44 32V20q0-10 10-10h132q10 0 10 10v12M24 30q-10 0-10 10v16h212V40q0-10-10-10-10 0-10 10v6H44v-6q0-10-10-10zM14 56v8M226 56v8M44 46h152"/></svg><span class="stamp">Fragile · Insured</span></div></div></aside>
+<ol id="buyL"></ol></div>
+<section class="bend"><div id="buyWd" hidden><h3>From our collectors</h3><div class="wds" id="buyW"></div></div><p class="lead" id="buyA"></p><div class="bcta" id="buyX"></div><p class="pol" id="buyPol" hidden></p></section></div></div>
 <div id="shop" hidden><header><span>ANJAAN’S ART HOUSE</span><div class="hb"><button id="shCart" type="button">Cart<b id="shN" class="cnt"></b></button><button id="shX" type="button">Walk the gallery</button></div></header><main id="shMain"></main>
 <div id="prd" hidden><div class="pw" role="dialog" aria-modal="true" aria-label="Print"><button id="prX" class="px" type="button" aria-label="Close">×</button><div class="pg"><div class="pim"><img id="prI" alt=""></div><div id="prTh" class="pth"></div></div><div class="pd" id="prD"></div></div></div>
 <div id="pkCart" hidden><div class="cw" role="dialog" aria-modal="true" aria-label="Your cart"><button id="pkX" class="px" type="button" aria-label="Close">×</button><h4>Your cart</h4><div id="pkB"></div></div></div></div>
-<div id="list" hidden><header><span>ANJAAN’S ART HOUSE</span><button id="walk3d" type="button">Walk the gallery</button></header><div id="no3d" hidden><p></p><button type="button" hidden>Try the 3D gallery again</button></div><main id="lmain"></main></div>
+<div id="list" hidden><header><button id="lbrand" type="button" aria-label="Back to the top"><img src="assets/logo-mark-dark.webp" alt=""><span>ANJAAN’S ART HOUSE</span></button><div class="hr"><button id="walk3d" type="button">Enter the gallery</button><button id="lsrch" type="button"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="8.5" cy="8.5" r="6"/><path d="m13 13 5.5 5.5"/></svg><span>Search</span></button><button id="lmenu" type="button" aria-expanded="false" aria-controls="lmp"><i aria-hidden="true"></i><span>Menu</span></button></div></header><div id="lmp" role="dialog" aria-modal="true" aria-label="Menu" aria-hidden="true" inert></div><div id="no3d" hidden><p></p><button type="button" hidden>Try the 3D gallery again</button></div><main id="lmain"></main></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/objects/Reflector.js"></script>
 <!--AH_SITE--><script>
 // AHS: the gallery's content as published in the admin panel's Site section (the server puts it in at the marker above: server/src/sitecms.ts).
 // Without it (nothing published yet, or the page opened on its own) everything below is used as it is written here.
 const AHS=window.AH_SITE||null;
-const ART=[{"t": "The World Frame - 1 Elon Musk", "sec": 0, "y": 2026, "wi": 36, "hi": 48, "mat": "Acrylic on Canvas", "sold": 0, "img": ["https://res.cloudinary.com/wbwvb4sk/image/upload/v1786278466/elon1.jpg", "https://res.cloudinary.com/wbwvb4sk/image/upload/v1786597516/elon_mush_2.jpg", "https://res.cloudinary.com/wbwvb4sk/image/upload/v1786597517/elon_musk3.jpg"], "b": [{"p": "Through this canvas, I have meticulously documented not just his triumphs, but the silent, profound struggles that forged a visionary."}]}, {"t": "The World Frame - 2 Sudha Murthy", "sec": 0, "y": 2026, "wi": 36, "hi": 48, "mat": "Acrylic on Canvas", "sold": 0, "img": ["https://res.cloudinary.com/wbwvb4sk/image/upload/v1786597539/sudha_murthy_1.jpg", "https://res.cloudinary.com/wbwvb4sk/image/upload/v1786597540/sudha_murthy_2.jpg", "https://res.cloudinary.com/wbwvb4sk/image/upload/v1786597541/sudha_murthy_3.jpg"], "b": [{"p": "Through this unbroken visual narrative, I sought to document not just her monumental achievements, but the profound roots of her intellect, resilience, and unwavering dedication to the nation."}]}, {"t": "The World Frame - 3 Narendra Modi", "sec": 0, "y": 2026, "wi": 36, "hi": 48, "mat": "Acrylic on Canvas", "sold": 0, "img": ["https://res.cloudinary.com/wbwvb4sk/image/upload/v1786597528/narendra_modi.jpg", "https://res.cloudinary.com/wbwvb4sk/image/upload/v1786597528/narendra_modi_2.jpg", "https://res.cloudinary.com/wbwvb4sk/image/upload/v1786597528/narendra_modi_3.jpg"], "b": [{"p": "Moving deliberately from bottom to top, I sought to capture the extraordinary, chronological life map of Hon’ble Prime Minister Shri Narendra Modi Ji."}]}, {"t": "The World Frame - 4 Sonu Sood", "sec": 0, "y": 2026, "wi": 36, "hi": 48, "mat": "Acrylic on Canvas", "sold": 0, "img": ["https://res.cloudinary.com/wbwvb4sk/image/upload/v1786597537/sonu_sood_1.jpg", "https://res.cloudinary.com/wbwvb4sk/image/upload/v1786597538/sonu_sood_2.jpg", "https://res.cloudinary.com/wbwvb4sk/image/upload/v1786597538/sonu_sood_3.jpg"], "b": [{"p": "Through these strokes, I wanted to document not just his public persona, but the deeply personal journey of a man who became a beacon of hope for millions."}]}, {"t": "Udaan - 1 Red", "sec": 1, "y": 2026, "wi": 36, "hi": 48, "mat": "Acrylic on Canvas", "sold": 0, "img": ["https://res.cloudinary.com/wbwvb4sk/image/upload/v1786597543/Udaan_red_1.jpg", "https://res.cloudinary.com/wbwvb4sk/image/upload/v1786597544/udaan_red_2.png", "https://res.cloudinary.com/wbwvb4sk/image/upload/v1786597544/udaan_red_3.png"], "b": [{"p": "Represents the beginning of a journey toward a goal — a phase filled with passion, energy, struggle, dedication, and hard work."}]}, {"t": "Udaan - 2 Blue", "sec": 1, "y": 2026, "wi": 36, "hi": 48, "mat": "Acrylic on Canvas", "sold": 0, "img": ["https://res.cloudinary.com/wbwvb4sk/image/upload/v1786597542/Udaan_blue_1_2.jpg", "https://res.cloudinary.com/wbwvb4sk/image/upload/v1786597542/udaan_blue_2.png", "https://res.cloudinary.com/wbwvb4sk/image/upload/v1786597543/udaan_blue_3.png"], "b": [{"p": "Symbolizes progress, clarity, and inner peace. This painting portrays a person who is moving in the right direction toward success while staying calm, focused, and free from distractions."}]}, {"t": "Udaan - 3 Yellow", "sec": 1, "y": 2026, "wi": 36, "hi": 48, "mat": "Acrylic on Canvas", "sold": 0, "img": ["https://res.cloudinary.com/wbwvb4sk/image/upload/v1786597544/Udaan_yellow_1.jpg", "https://res.cloudinary.com/wbwvb4sk/image/upload/v1786597546/udaan_yellow_2.png", "https://res.cloudinary.com/wbwvb4sk/image/upload/v1786597545/udaan_yellow_3.png"], "b": [{"p": "Represents achievement, stability, and higher growth. It reflects the stage where a person becomes successful and learns how to maintain that success while continuing to reach new heights in life."}]}, {"t": "Prahar - 1", "sec": 2, "y": 2010, "wi": 48, "hi": 36, "mat": "Acrylic on Canvas", "sold": 0, "img": ["https://res.cloudinary.com/wbwvb4sk/image/upload/v1786597530/prahar_1_1.jpg", "https://res.cloudinary.com/wbwvb4sk/image/upload/v1786636414/prahar_1_2.jpg", "https://res.cloudinary.com/wbwvb4sk/image/upload/v1786636538/prahar_1_three.jpg"], "b": [{"p": "Bathed in the warm, golden hues of a nascent sun, this opening piece captures the sheer exuberance of children stepping out into the world."}]}, {"t": "Prahar - 2", "sec": 2, "y": 2010, "wi": 36, "hi": 48, "mat": "Acrylic on Canvas", "sold": 0, "img": ["https://res.cloudinary.com/wbwvb4sk/image/upload/v1786597531/prahar_2_1.jpg", "https://res.cloudinary.com/wbwvb4sk/image/upload/v1786597531/prahar_2_2.jpg", "https://res.cloudinary.com/wbwvb4sk/image/upload/v1786597530/prahar_1_3.jpg"], "b": [{"p": "As the sun reaches its highest point, so does the kinetic vibrancy of youth. This artwork embodies enjoyment at its absolute pinnacle."}]}, {"t": "Prahar - 3", "sec": 2, "y": 2010, "wi": 48, "hi": 36, "mat": "Acrylic on Canvas", "sold": 0, "img": ["https://res.cloudinary.com/wbwvb4sk/image/upload/v1786597531/prahar_3_1.jpg", "https://res.cloudinary.com/wbwvb4sk/image/upload/v1786597532/prahar_3_2.jpg", "https://res.cloudinary.com/wbwvb4sk/image/upload/v1786597532/prahar_3_3.jpg"], "b": [{"p": "The ‘Prahar’ Anthology is a profoundly evocative three-part masterwork that explores the pure, unbridled innocence of childhood."}]}, {"t": "Utpatti – The Birth Beyond Destruction", "sec": 3, "y": 2026, "wi": 36, "hi": 48, "mat": "Acrylic on Canvas", "sold": 0, "img": ["https://res.cloudinary.com/wbwvb4sk/image/upload/v1789453224/utpatti.jpg", "https://res.cloudinary.com/wbwvb4sk/image/upload/v1789453277/uttpati_1.png", "https://res.cloudinary.com/wbwvb4sk/image/upload/v1789453639/Untitled_design_7.png"], "b": [{"p": "‘Utpatti’ is a profound exploration of creation emerging from destruction."}]}, {"t": "Bal Hanuman", "sec": 3, "y": 2010, "wi": 36, "hi": 48, "mat": "Acrylic on Canvas", "sold": 0, "img": ["https://res.cloudinary.com/wbwvb4sk/image/upload/v1786597514/bal_hanuman_1.jpg", "https://res.cloudinary.com/wbwvb4sk/image/upload/v1786597515/Bal_Hanuman_2.png", "https://res.cloudinary.com/wbwvb4sk/image/upload/v1786597515/bal_hanuman_3.png"], "b": [{"p": "‘Bal Hanuman’ is a celebration of innocence, fearless curiosity, and limitless potential."}]}, {"t": "The Surya", "sec": 3, "y": 2025, "wi": 72, "hi": 48, "mat": "Acrylic on Canvas", "sold": 0, "img": ["https://res.cloudinary.com/wbwvb4sk/image/upload/v1786597541/the_surya_1.jpg", "https://res.cloudinary.com/wbwvb4sk/image/upload/v1786597541/the_surya_2.jpg", "https://res.cloudinary.com/wbwvb4sk/image/upload/v1786597541/the_surya_3.jpg"], "b": [{"p": "The Surya celebrates the Sun as a symbol of life, energy, strength and awakening. The painting reflects the constant force that sustains existence, dispels darkness and inspires movement, growth and renewal."}]}, {"t": "Sati", "sec": 3, "y": 2025, "wi": 36, "hi": 48, "mat": "Acrylic on Canvas", "sold": 0, "img": ["https://res.cloudinary.com/wbwvb4sk/image/upload/v1786597534/sati_1.jpg", "https://res.cloudinary.com/wbwvb4sk/image/upload/v1791960536/Untitled_design_8.png", "https://res.cloudinary.com/wbwvb4sk/image/upload/v1786597535/sati_3.png"], "b": [{"p": "‘Sati’ is a profound visual meditation on love, loss, sacrifice, and cosmic transformation."}]}, {"t": "The Eravat", "sec": 3, "y": 2010, "wi": 72, "hi": 48, "mat": "Acrylic on Canvas", "sold": 0, "img": ["https://res.cloudinary.com/wbwvb4sk/image/upload/v1786597518/Erawat.jpg", "https://res.cloudinary.com/wbwvb4sk/image/upload/v1786597518/eravat_2.jpg", "https://res.cloudinary.com/wbwvb4sk/image/upload/v1786597518/eravat_3.jpg"], "b": [{"p": "‘Erawat’ is a profound celebration of strength guided by wisdom, unwavering resilience, and divine responsibility."}]}, {"t": "Kunti", "sec": 3, "y": 2008, "wi": 24, "hi": 48, "mat": "Acrylic on Canvas", "sold": 0, "img": ["https://res.cloudinary.com/wbwvb4sk/image/upload/v1786597522/kunti_1.jpg", "https://res.cloudinary.com/wbwvb4sk/image/upload/v1786597523/kunti_2.jpg"], "b": [{"p": "‘Kunti’ is a profound reflection on faith, destiny, divine grace, and the sacred power of devotion."}]}, {"t": "Shiva Parvati", "sec": 3, "y": 2026, "wi": 12, "hi": 24, "mat": "Acrylic on Canvas", "sold": 1, "img": ["https://res.cloudinary.com/wbwvb4sk/image/upload/v1786597535/shiv_parwati_1.jpg", "https://res.cloudinary.com/wbwvb4sk/image/upload/v1786597535/shiv_parwati_2.jpg"], "b": [{"p": "‘Shiva Parvati’ is a timeless celebration of eternal love, balance, and the sacred union of two cosmic energies."}]}, {"t": "Rani Kamlapati", "sec": 4, "y": 2025, "wi": 36, "hi": 48, "mat": "Acrylic on Canvas", "sold": 0, "img": ["https://res.cloudinary.com/wbwvb4sk/image/upload/v1788857530/Rani_Kamlapati_10.jpg", "https://res.cloudinary.com/wbwvb4sk/image/upload/v1786597533/Rani_Kamlapati_2.jpg", "https://res.cloudinary.com/wbwvb4sk/image/upload/v1786597533/Rani_Kamlapati_3.jpg"], "b": [{"p": "‘Rani Kamlapati’ is a tribute to courage, dignity, sacrifice, and fearless leadership."}]}, {"t": "Rani Kamlapati - The Final Sacrifice", "sec": 4, "y": 2025, "wi": 36, "hi": 48, "mat": "Acrylic on Canvas", "sold": 0, "img": ["https://res.cloudinary.com/wbwvb4sk/image/upload/v1788312394/Rani_Kamlapati_1.jpg", "https://res.cloudinary.com/wbwvb4sk/image/upload/v1788313129/Untitled_design_5.png"], "b": [{"p": "‘Rani Kamlapati – The Final Sacrifice’ is a poignant reflection on courage, dignity, sacrifice, and unwavering resolve."}]}, {"t": "Uttejana", "sec": 5, "y": 2026, "wi": 48, "hi": 48, "mat": "Acrylic on Canvas", "sold": 0, "img": ["https://res.cloudinary.com/wbwvb4sk/image/upload/v1786597550/uttejana_1.jpg", "https://res.cloudinary.com/wbwvb4sk/image/upload/v1786597546/Uttejana_2.jpg", "https://res.cloudinary.com/wbwvb4sk/image/upload/v1786597547/uttejana_3.jpg"], "b": [{"p": "‘Uttejana’ does not merely mean excitement; rather, it is a profound mental, emotional, and physical state that gives rise to energy, impulse, conflict, and creativity within human beings."}]}, {"t": "Black Hole", "sec": 5, "y": 2026, "wi": 48, "hi": 48, "mat": "Acrylic on Canvas", "sold": 0, "img": ["https://res.cloudinary.com/wbwvb4sk/image/upload/v1786597516/Black_Hole_1.jpg", "https://res.cloudinary.com/wbwvb4sk/image/upload/v1786597516/Black_hole_2.jpg", "https://res.cloudinary.com/wbwvb4sk/image/upload/v1786597515/3498d954-aa0f-46b7-982e-32bc53b3ddc0_jpe1mi_1.jpg"], "b": [{"p": "‘The Black Hole’ is a profound exploration of the eternal cycle of destruction, transformation, and rebirth."}]}, {"t": "Jeevan Ki Naav", "sec": 5, "y": 2008, "wi": 48, "hi": 36, "mat": "Acrylic on Canvas", "sold": 0, "img": ["https://res.cloudinary.com/wbwvb4sk/image/upload/v1786597521/jeevan_ki_naon_1.jpg", "https://res.cloudinary.com/wbwvb4sk/image/upload/v1786597521/jeevan_ki_naon_2.jpg", "https://res.cloudinary.com/wbwvb4sk/image/upload/v1786597522/jeevan_ki_naon_3.jpg"], "b": [{"p": "‘The Boat of Life’ is a profound metaphorical masterpiece that depicts the fragile yet remarkably resilient journey of human existence."}]}, {"t": "Maa", "sec": 6, "y": 2025, "wi": 24, "hi": 36, "mat": "Acrylic on Canvas", "sold": 0, "img": ["https://res.cloudinary.com/wbwvb4sk/image/upload/v1786597523/meri_maa_1.jpg", "https://res.cloudinary.com/wbwvb4sk/image/upload/v1786597523/meri_maa_2.jpg"], "b": [{"p": "‘Maa’ is a heartfelt tribute to unconditional love, selfless sacrifice, and the eternal bond between a mother and her child."}]}, {"t": "Mother and Child - 1", "sec": 6, "y": 2006, "wi": 36, "hi": 48, "mat": "Acrylic on Canvas", "sold": 0, "img": ["https://res.cloudinary.com/wbwvb4sk/image/upload/v1786597524/Mother_and_child_-1_1.jpg", "https://res.cloudinary.com/wbwvb4sk/image/upload/v1786597525/Mother_and_child_1_2.png", "https://res.cloudinary.com/wbwvb4sk/image/upload/v1786597525/Mother_and_child_1_3.png"], "b": [{"p": "‘Mother & Child’ is a timeless celebration of unconditional love, protection, and the sacred bond that nurtures every human life."}]}, {"t": "Mother and Child - 2", "sec": 6, "y": 2008, "wi": 36, "hi": 48, "mat": "Acrylic on Canvas", "sold": 1, "img": ["https://res.cloudinary.com/wbwvb4sk/image/upload/v1786597526/Mother_and_child_2_1.jpg", "https://res.cloudinary.com/wbwvb4sk/image/upload/v1786597526/Mother_and_child_2_2.png", "https://res.cloudinary.com/wbwvb4sk/image/upload/v1786597527/Mother_and_child_2_3.png"], "b": [{"p": "‘Mother & Child – II’ is a heartfelt tribute to the eternal bond between a mother and her child—a relationship built on unconditional love, sacrifice, protection, and hope."}]}, {"t": "Mother and Child - 3", "sec": 6, "y": 2008, "wi": 36, "hi": 48, "mat": "Acrylic on Canvas", "sold": 1, "img": ["https://res.cloudinary.com/wbwvb4sk/image/upload/v1786597524/Mother_and_Child_-_3_1.jpg", "https://res.cloudinary.com/wbwvb4sk/image/upload/v1786597527/Mother_and_child_3_2.png", "https://res.cloudinary.com/wbwvb4sk/image/upload/v1786597527/Mother_and_child_3_3.png"], "b": [{"p": "‘Mother & Child – III’ is a celebration of the purest expression of unconditional love—the sacred bond between a mother and her child."}]}, {"t": "The Golden Frame: Chhatrapati Shivaji Maharaj", "sec": 7, "y": 2026, "wi": 36, "hi": 60, "mat": "", "sold": 0, "img": [], "b": []}],SECS=["The World Frames", "Udaan Series", "Prahar Anthology", "Mythological Works", "Rani Kamlapati", "Abstract & Contemporary", "Mother & Child", "The Golden Frames"],EMAIL="contact@anjaansarthouse.com"; // DUMMY for now: replace with the real Art House email before going live
+const ART=[{"t": "The World Frame - 1 Elon Musk", "sec": 0, "y": 2026, "wi": 36, "hi": 48, "mat": "Acrylic on Canvas", "sold": 0, "img": ["https://res.cloudinary.com/wbwvb4sk/image/upload/v1786278466/elon1.jpg", "https://res.cloudinary.com/wbwvb4sk/image/upload/v1786597516/elon_mush_2.jpg", "https://res.cloudinary.com/wbwvb4sk/image/upload/v1786597517/elon_musk3.jpg"], "b": [{"p": "Through this canvas, I have meticulously documented not just his triumphs, but the silent, profound struggles that forged a visionary."}]}, {"t": "The World Frame - 2 Sudha Murthy", "sec": 0, "y": 2026, "wi": 36, "hi": 48, "mat": "Acrylic on Canvas", "sold": 0, "img": ["https://res.cloudinary.com/wbwvb4sk/image/upload/v1786597539/sudha_murthy_1.jpg", "https://res.cloudinary.com/wbwvb4sk/image/upload/v1786597540/sudha_murthy_2.jpg", "https://res.cloudinary.com/wbwvb4sk/image/upload/v1786597541/sudha_murthy_3.jpg"], "b": [{"p": "Through this unbroken visual narrative, I sought to document not just her monumental achievements, but the profound roots of her intellect, resilience, and unwavering dedication to the nation."}]}, {"t": "The World Frame - 3 Narendra Modi", "sec": 0, "y": 2026, "wi": 36, "hi": 48, "mat": "Acrylic on Canvas", "sold": 0, "img": ["https://res.cloudinary.com/wbwvb4sk/image/upload/v1786597528/narendra_modi.jpg", "https://res.cloudinary.com/wbwvb4sk/image/upload/v1786597528/narendra_modi_2.jpg", "https://res.cloudinary.com/wbwvb4sk/image/upload/v1786597528/narendra_modi_3.jpg"], "b": [{"p": "Moving deliberately from bottom to top, I sought to capture the extraordinary, chronological life map of Hon’ble Prime Minister Shri Narendra Modi Ji."}]}, {"t": "The World Frame - 4 Sonu Sood", "sec": 0, "y": 2026, "wi": 36, "hi": 48, "mat": "Acrylic on Canvas", "sold": 0, "img": ["https://res.cloudinary.com/wbwvb4sk/image/upload/v1786597537/sonu_sood_1.jpg", "https://res.cloudinary.com/wbwvb4sk/image/upload/v1786597538/sonu_sood_2.jpg", "https://res.cloudinary.com/wbwvb4sk/image/upload/v1786597538/sonu_sood_3.jpg"], "b": [{"p": "Through these strokes, I wanted to document not just his public persona, but the deeply personal journey of a man who became a beacon of hope for millions."}]}, {"t": "Udaan - 1 Red", "sec": 1, "y": 2026, "wi": 36, "hi": 48, "mat": "Acrylic on Canvas", "sold": 0, "img": ["https://res.cloudinary.com/wbwvb4sk/image/upload/v1786597543/Udaan_red_1.jpg", "https://res.cloudinary.com/wbwvb4sk/image/upload/v1786597544/udaan_red_2.png", "https://res.cloudinary.com/wbwvb4sk/image/upload/v1786597544/udaan_red_3.png"], "b": [{"p": "Represents the beginning of a journey toward a goal — a phase filled with passion, energy, struggle, dedication, and hard work."}]}, {"t": "Udaan - 2 Blue", "sec": 1, "y": 2026, "wi": 36, "hi": 48, "mat": "Acrylic on Canvas", "sold": 0, "img": ["https://res.cloudinary.com/wbwvb4sk/image/upload/v1786597542/Udaan_blue_1_2.jpg", "https://res.cloudinary.com/wbwvb4sk/image/upload/v1786597542/udaan_blue_2.png", "https://res.cloudinary.com/wbwvb4sk/image/upload/v1786597543/udaan_blue_3.png"], "b": [{"p": "Symbolizes progress, clarity, and inner peace. This painting portrays a person who is moving in the right direction toward success while staying calm, focused, and free from distractions."}]}, {"t": "Udaan - 3 Yellow", "sec": 1, "y": 2026, "wi": 36, "hi": 48, "mat": "Acrylic on Canvas", "sold": 0, "img": ["https://res.cloudinary.com/wbwvb4sk/image/upload/v1786597544/Udaan_yellow_1.jpg", "https://res.cloudinary.com/wbwvb4sk/image/upload/v1786597546/udaan_yellow_2.png", "https://res.cloudinary.com/wbwvb4sk/image/upload/v1786597545/udaan_yellow_3.png"], "b": [{"p": "Represents achievement, stability, and higher growth. It reflects the stage where a person becomes successful and learns how to maintain that success while continuing to reach new heights in life."}]}, {"t": "Prahar - 1", "sec": 2, "y": 2010, "wi": 48, "hi": 36, "mat": "Acrylic on Canvas", "sold": 0, "img": ["https://res.cloudinary.com/wbwvb4sk/image/upload/v1786597530/prahar_1_1.jpg", "https://res.cloudinary.com/wbwvb4sk/image/upload/v1786636414/prahar_1_2.jpg", "https://res.cloudinary.com/wbwvb4sk/image/upload/v1786636538/prahar_1_three.jpg"], "b": [{"p": "Bathed in the warm, golden hues of a nascent sun, this opening piece captures the sheer exuberance of children stepping out into the world."}]}, {"t": "Prahar - 2", "sec": 2, "y": 2010, "wi": 36, "hi": 48, "mat": "Acrylic on Canvas", "sold": 0, "img": ["https://res.cloudinary.com/wbwvb4sk/image/upload/v1786597531/prahar_2_1.jpg", "https://res.cloudinary.com/wbwvb4sk/image/upload/v1786597531/prahar_2_2.jpg", "https://res.cloudinary.com/wbwvb4sk/image/upload/v1786597530/prahar_1_3.jpg"], "b": [{"p": "As the sun reaches its highest point, so does the kinetic vibrancy of youth. This artwork embodies enjoyment at its absolute pinnacle."}]}, {"t": "Prahar - 3", "sec": 2, "y": 2010, "wi": 48, "hi": 36, "mat": "Acrylic on Canvas", "sold": 0, "img": ["https://res.cloudinary.com/wbwvb4sk/image/upload/v1786597531/prahar_3_1.jpg", "https://res.cloudinary.com/wbwvb4sk/image/upload/v1786597532/prahar_3_2.jpg", "https://res.cloudinary.com/wbwvb4sk/image/upload/v1786597532/prahar_3_3.jpg"], "b": [{"p": "The ‘Prahar’ Anthology is a profoundly evocative three-part masterwork that explores the pure, unbridled innocence of childhood."}]}, {"t": "Utpatti – The Birth Beyond Destruction", "sec": 3, "y": 2026, "wi": 36, "hi": 48, "mat": "Acrylic on Canvas", "sold": 0, "img": ["https://res.cloudinary.com/wbwvb4sk/image/upload/v1789453224/utpatti.jpg", "https://res.cloudinary.com/wbwvb4sk/image/upload/v1789453277/uttpati_1.png", "https://res.cloudinary.com/wbwvb4sk/image/upload/v1789453639/Untitled_design_7.png"], "b": [{"p": "‘Utpatti’ is a profound exploration of creation emerging from destruction."}]}, {"t": "Bal Hanuman", "sec": 3, "y": 2010, "wi": 36, "hi": 48, "mat": "Acrylic on Canvas", "sold": 0, "img": ["https://res.cloudinary.com/wbwvb4sk/image/upload/v1786597514/bal_hanuman_1.jpg", "https://res.cloudinary.com/wbwvb4sk/image/upload/v1786597515/Bal_Hanuman_2.png", "https://res.cloudinary.com/wbwvb4sk/image/upload/v1786597515/bal_hanuman_3.png"], "b": [{"p": "‘Bal Hanuman’ is a celebration of innocence, fearless curiosity, and limitless potential."}]}, {"t": "The Surya", "sec": 3, "y": 2025, "wi": 72, "hi": 48, "mat": "Acrylic on Canvas", "sold": 0, "img": ["https://res.cloudinary.com/wbwvb4sk/image/upload/v1786597541/the_surya_1.jpg", "https://res.cloudinary.com/wbwvb4sk/image/upload/v1786597541/the_surya_2.jpg", "https://res.cloudinary.com/wbwvb4sk/image/upload/v1786597541/the_surya_3.jpg"], "b": [{"p": "The Surya celebrates the Sun as a symbol of life, energy, strength and awakening. The painting reflects the constant force that sustains existence, dispels darkness and inspires movement, growth and renewal."}]}, {"t": "Sati", "sec": 3, "y": 2025, "wi": 36, "hi": 48, "mat": "Acrylic on Canvas", "sold": 0, "img": ["https://res.cloudinary.com/wbwvb4sk/image/upload/v1786597534/sati_1.jpg", "https://res.cloudinary.com/wbwvb4sk/image/upload/v1791960536/Untitled_design_8.png", "https://res.cloudinary.com/wbwvb4sk/image/upload/v1786597535/sati_3.png"], "b": [{"p": "‘Sati’ is a profound visual meditation on love, loss, sacrifice, and cosmic transformation."}]}, {"t": "The Eravat", "sec": 3, "y": 2010, "wi": 72, "hi": 48, "mat": "Acrylic on Canvas", "sold": 0, "img": ["https://res.cloudinary.com/wbwvb4sk/image/upload/v1786597518/Erawat.jpg", "https://res.cloudinary.com/wbwvb4sk/image/upload/v1786597518/eravat_2.jpg", "https://res.cloudinary.com/wbwvb4sk/image/upload/v1786597518/eravat_3.jpg"], "b": [{"p": "‘Erawat’ is a profound celebration of strength guided by wisdom, unwavering resilience, and divine responsibility."}]}, {"t": "Kunti", "sec": 3, "y": 2008, "wi": 24, "hi": 48, "mat": "Acrylic on Canvas", "sold": 0, "img": ["https://res.cloudinary.com/wbwvb4sk/image/upload/v1786597522/kunti_1.jpg", "https://res.cloudinary.com/wbwvb4sk/image/upload/v1786597523/kunti_2.jpg"], "b": [{"p": "‘Kunti’ is a profound reflection on faith, destiny, divine grace, and the sacred power of devotion."}]}, {"t": "Shiva Parvati", "sec": 3, "y": 2026, "wi": 12, "hi": 24, "mat": "Acrylic on Canvas", "sold": 1, "img": ["https://res.cloudinary.com/wbwvb4sk/image/upload/v1786597535/shiv_parwati_1.jpg", "https://res.cloudinary.com/wbwvb4sk/image/upload/v1786597535/shiv_parwati_2.jpg"], "b": [{"p": "‘Shiva Parvati’ is a timeless celebration of eternal love, balance, and the sacred union of two cosmic energies."}]}, {"t": "Rani Kamlapati", "sec": 4, "y": 2025, "wi": 36, "hi": 48, "mat": "Acrylic on Canvas", "sold": 0, "img": ["https://res.cloudinary.com/wbwvb4sk/image/upload/v1788857530/Rani_Kamlapati_10.jpg", "https://res.cloudinary.com/wbwvb4sk/image/upload/v1786597533/Rani_Kamlapati_2.jpg", "https://res.cloudinary.com/wbwvb4sk/image/upload/v1786597533/Rani_Kamlapati_3.jpg"], "b": [{"p": "‘Rani Kamlapati’ is a tribute to courage, dignity, sacrifice, and fearless leadership."}]}, {"t": "Rani Kamlapati - The Final Sacrifice", "sec": 4, "y": 2025, "wi": 36, "hi": 48, "mat": "Acrylic on Canvas", "sold": 0, "img": ["https://res.cloudinary.com/wbwvb4sk/image/upload/v1788312394/Rani_Kamlapati_1.jpg", "https://res.cloudinary.com/wbwvb4sk/image/upload/v1788313129/Untitled_design_5.png"], "b": [{"p": "‘Rani Kamlapati – The Final Sacrifice’ is a poignant reflection on courage, dignity, sacrifice, and unwavering resolve."}]}, {"t": "Uttejana", "sec": 5, "y": 2026, "wi": 48, "hi": 48, "mat": "Acrylic on Canvas", "sold": 0, "img": ["https://res.cloudinary.com/wbwvb4sk/image/upload/v1786597550/uttejana_1.jpg", "https://res.cloudinary.com/wbwvb4sk/image/upload/v1786597546/Uttejana_2.jpg", "https://res.cloudinary.com/wbwvb4sk/image/upload/v1786597547/uttejana_3.jpg"], "b": [{"p": "‘Uttejana’ does not merely mean excitement; rather, it is a profound mental, emotional, and physical state that gives rise to energy, impulse, conflict, and creativity within human beings."}]}, {"t": "Black Hole", "sec": 5, "y": 2026, "wi": 48, "hi": 48, "mat": "Acrylic on Canvas", "sold": 0, "img": ["https://res.cloudinary.com/wbwvb4sk/image/upload/v1786597516/Black_Hole_1.jpg", "https://res.cloudinary.com/wbwvb4sk/image/upload/v1786597516/Black_hole_2.jpg", "https://res.cloudinary.com/wbwvb4sk/image/upload/v1786597515/3498d954-aa0f-46b7-982e-32bc53b3ddc0_jpe1mi_1.jpg"], "b": [{"p": "‘The Black Hole’ is a profound exploration of the eternal cycle of destruction, transformation, and rebirth."}]}, {"t": "Jeevan Ki Naav", "sec": 5, "y": 2008, "wi": 48, "hi": 36, "mat": "Acrylic on Canvas", "sold": 0, "img": ["https://res.cloudinary.com/wbwvb4sk/image/upload/v1786597521/jeevan_ki_naon_1.jpg", "https://res.cloudinary.com/wbwvb4sk/image/upload/v1786597521/jeevan_ki_naon_2.jpg", "https://res.cloudinary.com/wbwvb4sk/image/upload/v1786597522/jeevan_ki_naon_3.jpg"], "b": [{"p": "‘The Boat of Life’ is a profound metaphorical masterpiece that depicts the fragile yet remarkably resilient journey of human existence."}]}, {"t": "Maa", "sec": 6, "y": 2025, "wi": 24, "hi": 36, "mat": "Acrylic on Canvas", "sold": 0, "img": ["https://res.cloudinary.com/wbwvb4sk/image/upload/v1786597523/meri_maa_1.jpg", "https://res.cloudinary.com/wbwvb4sk/image/upload/v1786597523/meri_maa_2.jpg"], "b": [{"p": "‘Maa’ is a heartfelt tribute to unconditional love, selfless sacrifice, and the eternal bond between a mother and her child."}]}, {"t": "Mother and Child - 1", "sec": 6, "y": 2006, "wi": 36, "hi": 48, "mat": "Acrylic on Canvas", "sold": 0, "img": ["https://res.cloudinary.com/wbwvb4sk/image/upload/v1786597524/Mother_and_child_-1_1.jpg", "https://res.cloudinary.com/wbwvb4sk/image/upload/v1786597525/Mother_and_child_1_2.png", "https://res.cloudinary.com/wbwvb4sk/image/upload/v1786597525/Mother_and_child_1_3.png"], "b": [{"p": "‘Mother & Child’ is a timeless celebration of unconditional love, protection, and the sacred bond that nurtures every human life."}]}, {"t": "Mother and Child - 2", "sec": 6, "y": 2008, "wi": 36, "hi": 48, "mat": "Acrylic on Canvas", "sold": 1, "img": ["https://res.cloudinary.com/wbwvb4sk/image/upload/v1786597526/Mother_and_child_2_1.jpg", "https://res.cloudinary.com/wbwvb4sk/image/upload/v1786597526/Mother_and_child_2_2.png", "https://res.cloudinary.com/wbwvb4sk/image/upload/v1786597527/Mother_and_child_2_3.png"], "b": [{"p": "‘Mother & Child – II’ is a heartfelt tribute to the eternal bond between a mother and her child—a relationship built on unconditional love, sacrifice, protection, and hope."}]}, {"t": "Mother and Child - 3", "sec": 6, "y": 2008, "wi": 36, "hi": 48, "mat": "Acrylic on Canvas", "sold": 1, "img": ["https://res.cloudinary.com/wbwvb4sk/image/upload/v1786597524/Mother_and_Child_-_3_1.jpg", "https://res.cloudinary.com/wbwvb4sk/image/upload/v1786597527/Mother_and_child_3_2.png", "https://res.cloudinary.com/wbwvb4sk/image/upload/v1786597527/Mother_and_child_3_3.png"], "b": [{"p": "‘Mother & Child – III’ is a celebration of the purest expression of unconditional love—the sacred bond between a mother and her child."}]}, {"t": "The Golden Frame: Chhatrapati Shivaji Maharaj", "sec": 7, "y": 2026, "wi": 36, "hi": 60, "mat": "", "sold": 0, "img": [], "b": []}],SECS=["The World Frames", "Udaan Series", "Prahar Anthology", "Mythological Works", "Rani Kamlapati", "Abstract & Contemporary", "Mother & Child", "The Golden Frames"],EMAIL=(AHS&&AHS.house&&AHS.house.email)||""; // the Art House email: set in the admin panel (Site, The gallery); empty: not shown
 if(AHS){ART.splice(0,ART.length,...AHS.art);SECS.splice(0,SECS.length,...AHS.series)} // (each work may carry slug, its lasting link name; rm, its room; wall 'L' or 'R' and n, its place on that wall)
 // the start wall. Add the artist's biography (paragraphs) and exhibitions or awards here; nothing shows until they are filled in
 const ARTIST={name:'Anjaan Vivek',place:'Bhopal',portrait:'https://res.cloudinary.com/wbwvb4sk/image/upload/v1786597515/artist.jpg',
@@ -553,9 +955,11 @@ const ARTIST={name:'Anjaan Vivek',place:'Bhopal',portrait:'https://res.cloudinar
  instagram:'anjaanvivek_art'};
 if(AHS&&AHS.artist)Object.assign(ARTIST,AHS.artist);
 // contact and buying details: fill these in and they appear in the panels (left empty, they stay hidden)
-const PHONE='+91 98765 43210'; // DUMMY for now: replace with the real number before going live
+const PHONE=(AHS&&AHS.house&&AHS.house.phone)||''; // set in the admin panel (Site, The gallery); empty: not shown
 // PHONE: the Art House phone number to call, written as it should appear, e.g. '+91 98765 43210'
-const WHATSAPP='';        // the manager's WhatsApp: country code + number, digits only, e.g. '91' followed by the 10-digit number
+const WHATSAPP=(AHS&&AHS.house&&AHS.house.whatsapp)||'';        // the manager's WhatsApp: country code + number, digits only, e.g. '91' followed by the 10-digit number
+// HOUSE: the gallery's address, its people ("Who we are") and collectors' words, from the admin panel (Site, The gallery); each shows only when filled in
+const HOUSE=Object.assign({address:'',legal:'',team:[],words:[]},AHS&&AHS.house||{});
 // Enquiries: the form in each painting's panel sends to the live server's /enquiry, which saves it and emails the Anjaan's Art House
 // manager (the manager's email and the mailbox are set on the server: see server/README.md). Left empty it uses LIVE_URL's server,
 // and on your own computer the local one (cd server, npm run dev). With no server at all, the form stays hidden.
@@ -579,7 +983,8 @@ const TRIBUTE_H='An artistic tribute by Anjaan Vivek.'; // historical figures (T
 const HAS_EMAIL=/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(EMAIL)&&!/@example\./i.test(EMAIL); // a real address is set (the placeholder never shows)
 const DEMO_NOTE='A sample picture from his other works, standing in until The Golden Frames are photographed.';
 // the end wall: commissions
-const CUSTOM={title:'Commission a Painting',text:['Would you like a painting made just for you? Contact the artist to discuss a custom work.','Share your idea, the size you have in mind and any reference photos.']};
+const CUSTOM={photo:'https://res.cloudinary.com/wbwvb4sk/image/upload/v1792324068/WhatsApp_Image_2026-10-18_at_2.29.03_PM.jpg', /* the artist sketching (the user's photo, 12 Dec 2026): on every Commission a painting */
+ title:'Commission a Painting',text:['Would you like a painting made just for you? Contact the artist to discuss a custom work.','Share your idea, the size you have in mind and any reference photos.']};
 // the rotunda's alcove: commissioning a pictorial biography in the style of The World Frames (edit the wording here)
 // the Sketches lobby: add more sketches here as they are photographed (any number), e.g.
 // {t:'Study of hands',y:2019,mat:'Pencil on paper',img:'https://res.cloudinary.com/.../hands.jpg',about:'A few words about it.'}
@@ -694,7 +1099,27 @@ const I18N={hi:{w:{'Prints':'प्रिंट','Shop prints':'प्रिं�
  // the menu
  'The Artist':'कलाकार','About the Artist':'कलाकार के बारे में','About the artist':'कलाकार के बारे में','Rooms & Commissions':'कक्ष और कमीशन','Sketches':'रेखाचित्र','Custom Work':'आपके लिए बनी कृति','The Salon':'सैलॉन','The Salon (upstairs)':'सैलॉन (ऊपर)',
  'Exhibition Halls':'प्रदर्शनी कक्ष','Guest exhibitions':'अतिथि प्रदर्शनियाँ','How buying works':'ख़रीद कैसे होती है','Verify a certificate':'प्रमाणपत्र की जाँच करें','Exhibit with us · for artists':'हमारे साथ प्रदर्शनी · कलाकारों के लिए','Exhibit with us':'हमारे साथ प्रदर्शनी करें',
- 'The House':'आर्ट हाउस','For collectors':'संग्राहकों के लिए','For artists':'कलाकारों के लिए','Contact us':'संपर्क करें','Register as a collector':'संग्राहक के रूप में पंजीकरण करें','Commission a painting':'पेंटिंग बनवाएँ', // DRAFT: the House menu
+ // the current exhibition and the collection page (12 Dec 2026) — DRAFT Hindi, for the reviewer
+ 'The artist & founder':'कलाकार और संस्थापक','Enter the gallery':'गैलरी में प्रवेश करें','See it on the wall':'इसे दीवार पर देखें','Experience the Art House':'आर्ट हाउस का अनुभव करें','Step inside':'भीतर आइए','Step inside and stand before each painting as it hangs on the wall. Move at your own pace, and stop at any work to read its story.':'भीतर आइए और हर पेंटिंग के सामने खड़े होइए, जैसे वह दीवार पर टँगी है। अपनी गति से घूमिए, और किसी भी कृति पर रुककर उसकी कहानी पढ़िए।','Scroll to see the painting':'पेंटिंग देखने के लिए स्क्रॉल करें','Enter the exhibition →':'प्रदर्शनी में प्रवेश करें →','Current exhibition':'वर्तमान प्रदर्शनी','Now showing':'अभी प्रदर्शित','The inaugural exhibition':'उद्घाटन प्रदर्शनी','Enter the exhibition':'प्रदर्शनी में प्रवेश करें','See all paintings':'सभी पेंटिंग देखें','Hover to see the painting':'पेंटिंग देखने के लिए माउस ले जाएँ','Tap to see all their work':'उनकी सारी कृतियाँ देखने के लिए छुएँ','← Back to the exhibition':'← प्रदर्शनी पर वापस','All paintings':'सभी पेंटिंग','Enter':'प्रवेश करें','The Founder’s Collection':'संस्थापक का संग्रह','Each artist, and one painting of theirs. Hover over an artist to meet the work; open one to see it all.':'हर कलाकार, और उनकी एक पेंटिंग। कृति से मिलने के लिए कलाकार पर माउस ले जाएँ; सब देखने के लिए खोलें।','Anjaan Vivek is a painter and sculptor from Bhopal, Madhya Pradesh, born in 1972.':'अनजान विवेक भोपाल, मध्य प्रदेश के चित्रकार और मूर्तिकार हैं, जिनका जन्म 1972 में हुआ।',
+ // How buying works, the journey (12 Dec 2026) — DRAFT Hindi, for the reviewer
+ 'Signed and sealed: nothing changes without your say.':'हस्ताक्षरित और मुहरबंद: आपकी सहमति के बिना कुछ नहीं बदलता।','Every certificate carries a number and a check code. Enter them on our Verify page to see that it is genuine.':'हर प्रमाणपत्र पर एक संख्या और जाँच कोड होता है। हमारे जाँच पेज पर इन्हें डालकर देखें कि यह असली है।','Paid in full. Now it is packed for its journey.':'पूरा भुगतान हो गया। अब इसे सफ़र के लिए पैक किया जाता है।','Keep going…':'आगे बढ़ते रहें…',
+ 'Six steps, from the first look to the day it hangs in your home.':'छह क़दम, पहली नज़र से उस दिन तक जब यह आपके घर में टँगती है।','The six steps':'छह क़दम','Fragile · Insured':'नाज़ुक · बीमित','Held for you, while you decide':'आपके लिए रोकी गई, जब तक आप तय करें','Register as a collector →':'संग्राहक के रूप में पंजीकरण करें →','Click the envelope to open it':'खोलने के लिए लिफ़ाफ़े पर क्लिक करें','Tap the envelope to open it':'खोलने के लिए लिफ़ाफ़े को छुएँ','The letter from your advisor':'आपके सलाहकार का पत्र','Confirmed in writing':'लिखित में पुष्टि','The price':'मूल्य','Delivery to your address':'आपके पते तक डिलीवरी','The timing':'समय','— Your advisor':'— आपके सलाहकार','Card':'कार्ड','UPI':'UPI','Bank transfer':'बैंक ट्रांसफ़र','SWIFT from abroad':'विदेश से SWIFT','Refunded in full if the sale does not go ahead for a reason on our side.':'अगर हमारी ओर के किसी कारण से बिक्री नहीं होती, तो पूरी राशि लौटाई जाती है।','Pay the balance':'शेष राशि चुकाएँ','paid so far. Drag to pay the balance.':'अब तक चुकाया। शेष राशि चुकाने के लिए खींचें।','Where is home?':'आपका घर कहाँ है?','Everything about delivery':'डिलीवरी के बारे में सब कुछ','Usually':'आम तौर पर','Within India':'भारत के भीतर','Including customs':'कस्टम सहित','Insured':'बीमित','Door to door':'घर से घर तक','Packed by fine-art handlers':'कला-विशेषज्ञों द्वारा पैक','Set by your country':'आपका देश तय करता है','Paid on arrival; your advisor tells you what to expect':'पहुँचने पर चुकाया जाता है; आपके सलाहकार पहले से बताते हैं','5–10 working days':'5–10 कार्य दिवस','2–4 weeks':'2–4 सप्ताह','Your home':'आपका घर','Click the certificate to turn it over':'पलटने के लिए प्रमाणपत्र पर क्लिक करें','Tap the certificate to turn it over':'पलटने के लिए प्रमाणपत्र को छुएँ','The certificate of authenticity: turn it over':'प्रामाणिकता प्रमाणपत्र: इसे पलटें','Sample':'नमूना','Certificate of Authenticity':'प्रामाणिकता प्रमाणपत्र','Signed by the artist':'कलाकार द्वारा हस्ताक्षरित','Check it any time':'कभी भी जाँचें','Every certificate is numbered and recorded in our registry, so it can always be checked with us.':'हर प्रमाणपत्र क्रमांकित है और हमारी रजिस्ट्री में दर्ज है, इसलिए इसे हमसे कभी भी जाँचा जा सकता है।','The days after delivery':'डिलीवरी के बाद के दिन','Delivery day':'डिलीवरी का दिन','Held for 48 hours':'48 घंटे के लिए रोकी गई','Confirmed':'पुष्टि हुई','In writing':'लिखित में','Secured':'सुरक्षित','Paid in full':'पूरा भुगतान','Ready to ship':'भेजने के लिए तैयार','On its way':'रास्ते में','Insured, door to door':'बीमित, घर से घर तक','Home':'घर',
+ // the landing page (the list view) — DRAFT Hindi, for the reviewer
+ 'Walk in 3D':'3D में घूमें','Search':'खोजें','On view':'अभी प्रदर्शित','In focus':'ख़ास नज़र में','At the house':'आर्ट हाउस में','The gallery in 3D':'3D में गैलरी','The house':'आर्ट हाउस','View':'देखें','Walk to it in 3D':'3D में वहाँ चलें','Explore':'और जानें',
+ 'Made for you':'आपके लिए बनी','Begin →':'शुरू करें →','Shop →':'ख़रीदें →','Read →':'पढ़ें →','Apply →':'आवेदन करें →','Start →':'शुरू करें →','For your home':'आपके घर के लिए','Walk in':'भीतर आइए','Follow us':'हमें फ़ॉलो करें','Picture':'चित्र','Pictures':'चित्र',
+ 'A painting made for your wall and your story, by the artist.':'आपकी दीवार और आपकी कहानी के लिए, कलाकार के हाथों बनी पेंटिंग।','Fine prints of the paintings, in three sizes, made to order.':'पेंटिंग के उम्दा प्रिंट, तीन आकारों में, ऑर्डर पर बनाए जाते हैं।',
+ 'From the first look to the day it hangs in your home, with a certificate of authenticity.':'पहली नज़र से उस दिन तक, जब यह आपके घर की दीवार पर टँगे, प्रामाणिकता प्रमाणपत्र के साथ।','Show your work in a hall of its own at Anjaan’s Art House.':'Anjaan’s Art House में अपनी कृतियाँ उनके अपने कक्ष में प्रदर्शित करें।',
+ 'Tell us about your room, and we suggest the paintings that suit it.':'अपने कमरे के बारे में बताइए, हम उसके अनुकूल पेंटिंग सुझाएँगे।','Hear first about new paintings, exhibitions and private viewings.':'नई पेंटिंग, प्रदर्शनियों और निजी दर्शन की ख़बर सबसे पहले पाइए।',
+ 'Walk through every room of the gallery from wherever you are, at your own pace. Stop at any painting to read its story.':'आप जहाँ भी हों, वहीं से गैलरी के हर कक्ष में अपनी गति से घूमिए। किसी भी पेंटिंग के सामने रुककर उसकी कहानी पढ़िए।', // DRAFT: the landing page, 12 Dec (DAG style)
+ 'Walk the gallery in 3D':'3D गैलरी में घूमें','See the paintings':'पेंटिंग देखें','Scroll':'नीचे देखें','The collection':'संग्रह','Paintings':'पेंटिंग','The artist':'कलाकार','Exhibitions':'प्रदर्शनियाँ','Exhibitions & press':'प्रदर्शनियाँ और प्रेस','Watch the film':'फ़िल्म देखें',
+ 'Buying a painting':'पेंटिंग ख़रीदना','From the first look to the day it hangs in your home.':'पहली नज़र से उस दिन तक, जब यह आपके घर की दीवार पर टँगे।','Read the details':'पूरी जानकारी पढ़ें',
+ 'Around the world':'दुनिया भर में','Open to the world, from Bhopal':'भोपाल से, पूरी दुनिया के लिए','Walk the gallery from any country. Every painting travels to its new home with its certificate.':'किसी भी देश से गैलरी में घूमिए। हर पेंटिंग अपने प्रमाणपत्र के साथ अपने नए घर पहुँचती है।',
+ 'The gallery, Bhopal':'गैलरी, भोपाल','Here right now':'अभी यहाँ','Visited this month':'इस महीने आए','Where our paintings live':'हमारी पेंटिंग कहाँ बसी हैं','You':'आप','here now':'अभी यहाँ','this month':'इस महीने','Lives in':'अब यहाँ:',
+ 'Drag to turn the globe':'ग्लोब घुमाने के लिए खींचें','Swipe sideways to turn the globe':'ग्लोब घुमाने के लिए दाएँ-बाएँ स्वाइप करें','A globe of where the gallery’s visitors are, by country':'देशवार, गैलरी के आगंतुक कहाँ हैं: एक ग्लोब',
+ 'How to buy':'कैसे ख़रीदें','Collectors':'संग्राहक','Contact':'संपर्क','Visit':'देखें','Back to the top':'ऊपर जाएँ','On this page':'इस पेज पर',
+ 'The House':'आर्ट हाउस','For collectors':'संग्राहकों के लिए','For artists':'कलाकारों के लिए','Contact us':'संपर्क करें','About us':'हमारे बारे में','Who we are':'हम कौन हैं','The people behind Anjaan’s Art House.':'वे लोग जो अनजान’स आर्ट हाउस चलाते हैं।','From our collectors':'हमारे संग्राहकों के शब्द','Address':'पता',
+ 'Privacy policy':'गोपनीयता नीति','Terms of sale':'बिक्री की शर्तें','Shipping & delivery':'शिपिंग और डिलीवरी','Returns & refunds':'वापसी और रिफ़ंड','See a sample certificate →':'नमूना प्रमाणपत्र देखें →','From exhibitions and the press':'प्रदर्शनियों और प्रेस से','Watch':'देखें','Watch the video ↗':'वीडियो देखें ↗','Read the article ↗':'लेख पढ़ें ↗', // DRAFT: trust (Who we are, policies, proof)
+'Register as a collector':'संग्राहक के रूप में पंजीकरण करें','Commission a painting':'पेंटिंग बनवाएँ', // DRAFT: the House menu
  'Prices in':'मूल्य इसमें','Show prices in':'मूल्य इसमें दिखाएँ','Show in':'इसमें दिखाएँ','Anjaan Vivek':'अनजान विवेक','Bhopal':'भोपाल',
  // the list
  'Search by title, series, year, medium…':'शीर्षक, शृंखला, वर्ष या माध्यम से खोजें…','Search the collection':'संग्रह में खोजें','♥ Favourites':'♥ पसंदीदा','Available':'उपलब्ध','All series':'सभी शृंखलाएँ',
@@ -748,7 +1173,7 @@ const I18N={hi:{w:{'Prints':'प्रिंट','Shop prints':'प्रिं�
  'Could not check just now. Please try again in a moment.':'अभी जाँच नहीं हो सकी। कृपया थोड़ी देर में फिर कोशिश करें।',
  // artists apply
  'For artists, anywhere in the world':'दुनिया में कहीं के भी कलाकारों के लिए','Exhibit at Anjaan’s Art House':'Anjaan’s Art House में प्रदर्शनी करें',
- 'Our Exhibition Halls bring artists from India and around the world to collectors everywhere: walked in 3D from any country, with real works sold and delivered. Tell us about yourself and the exhibition you have in mind.':'हमारे प्रदर्शनी कक्ष भारत और दुनिया भर के कलाकारों को हर जगह के संग्राहकों तक पहुँचाते हैं: किसी भी देश से 3D में घूमकर देखे जाते हैं, और असली कृतियाँ बिकती व पहुँचाई जाती हैं। हमें अपने बारे में और अपनी प्रस्तावित प्रदर्शनी के बारे में बताइए।',
+ 'Our Exhibition Halls bring artists from India and around the world to collectors everywhere: visited from any country, with real works sold and delivered. Tell us about yourself and the exhibition you have in mind.':'हमारे प्रदर्शनी कक्ष भारत और दुनिया भर के कलाकारों को हर जगह के संग्राहकों तक पहुँचाते हैं: किसी भी देश से देखे जाते हैं, और असली कृतियाँ बिकती व पहुँचाई जाती हैं। हमें अपने बारे में और अपनी प्रस्तावित प्रदर्शनी के बारे में बताइए।',
  'Free to apply. Anjaan’s Art House takes a commission only when a work sells; the terms are shared when you are accepted. Our curators reply to every application by email, usually within two weeks.':'आवेदन निःशुल्क है। Anjaan’s Art House केवल कृति बिकने पर कमीशन लेता है; शर्तें स्वीकृति के बाद बताई जाती हैं। हमारे क्यूरेटर हर आवेदन का उत्तर ईमेल से देते हैं, आमतौर पर दो सप्ताह के भीतर।',
  'About you':'आपके बारे में','Full name':'पूरा नाम','Country':'देश','City':'शहर','Phone':'फ़ोन','(optional, with country code)':'(वैकल्पिक, देश कोड सहित)','Website or Instagram':'वेबसाइट या इंस्टाग्राम','About you as an artist':'कलाकार के रूप में आपके बारे में',
  'Your training, your practice, exhibitions so far…':'आपका प्रशिक्षण, आपका कला-अभ्यास, अब तक की प्रदर्शनियाँ…','The exhibition':'प्रदर्शनी','Working title':'प्रस्तावित शीर्षक','What it is about':'यह किस बारे में है',
@@ -761,7 +1186,10 @@ const I18N={hi:{w:{'Prints':'प्रिंट','Shop prints':'प्रिं�
  'Please describe the exhibition you have in mind (a few sentences).':'कृपया अपनी प्रस्तावित प्रदर्शनी के बारे में बताइए (कुछ वाक्य)।','Please add photos of at least 3 works.':'कृपया कम से कम 3 कृतियों की फ़ोटो जोड़ें।',
  'Please give each work a title.':'कृपया हर कृति को शीर्षक दें।','Please confirm that the works are your own.':'कृपया पुष्टि करें कि ये कृतियाँ आपकी अपनी हैं।','Close':'बंद करें','Your gallery advisor · ask anything':'आपके गैलरी सलाहकार · कुछ भी पूछें','Language':'भाषा'},
  // text with names, numbers and times in it
- rx:[[/^(\d+) works?$/,(m,n)=>n+(n==='1'?' कृति':' कृतियाँ')],[/^(\d+) works · artistic tributes?$/,(m,n)=>n+' कृतियाँ · कलात्मक श्रद्धांजलि'],[/^Showing (\d+) of (\d+) works$/,(m,a,b)=>b+' में से '+a+' कृतियाँ'],
+ rx:[/* the current exhibition, 12 Dec — DRAFT */[/^Until (.+)$/,(m,d)=>d+' तक'],[/^(.+): (.+)\. Open the exhibition$/,(m,a,t)=>((I18N.hi.w||{})[a]||a)+': '+t+'। प्रदर्शनी खोलें'],
+ /* How buying works, 12 Dec — DRAFT */[/^(\d+)% paid$/,(m,n)=>n+'% चुकाया'],[/^(\d+) days to be sure$/,(m,n)=>'तय करने के लिए '+n+' दिन'],[/^Day (\d+)$/,(m,n)=>'दिन '+n],[/^Delivered\. Your (\d+) days begin today\.$/,(m,n)=>'डिलीवर हो गई। आपके '+n+' दिन आज से शुरू।'],[/^Day (\d+): still time to decide\. (\d+) days? left\.$/,(m,d,n)=>'दिन '+d+': तय करने का अभी समय है। '+n+' दिन बाक़ी।'],[/^Day (\d+): the last day to tell us\.$/,(m,d)=>'दिन '+d+': हमें बताने का आख़िरी दिन।'],[/^After day (\d+), the painting is yours for good\.$/,(m,d)=>'दिन '+d+' के बाद, पेंटिंग हमेशा के लिए आपकी।'],[/^A map of the journey from Bhopal to (.+)$/,(m,c)=>'भोपाल से '+(c==='your home in India'?'भारत में आपके घर':((I18N.hi.w||{})[c]||c))+' तक के सफ़र का नक़्शा'],
+ /* the landing page, 12 Dec — DRAFT */[/^Original paintings by (.+)$/,(m,n)=>((I18N.hi.w||{})[n]||n)+' की मौलिक पेंटिंग'],[/^Includes (.+?)(?: and (\d+) more)?\.$/,(m,t,n)=>'इसमें '+t+(n?' और '+n+' अन्य':'')+' शामिल हैं।'],[/^(\d+) WORKS\s+·\s+(\d+) COLLECTIONS\s+·\s+(.+)$/,(m,n,c,y)=>n+' कृतियाँ  ·  '+c+' संग्रह  ·  '+y],[/^(\d+) people are in the gallery right now$/,(m,n)=>n+' लोग अभी गैलरी में हैं'],[/^([\d,]+) visits from (\d+) countr(?:y|ies) in the last 30 days$/,(m,n,c)=>'पिछले 30 दिनों में '+c+' देशों से '+n+' बार गैलरी देखी गई'],[/^(\d+) paintings have found homes in (\d+) cit(?:y|ies)$/,(m,n,c)=>n+' पेंटिंग '+c+' शहरों में अपने नए घर पहुँच चुकी हैं'], /* the landing page's globe: DRAFT Hindi */
+ [/^(\d+) works?$/,(m,n)=>n+(n==='1'?' कृति':' कृतियाँ')],[/^(\d+) works · artistic tributes?$/,(m,n)=>n+' कृतियाँ · कलात्मक श्रद्धांजलि'],[/^Showing (\d+) of (\d+) works$/,(m,a,b)=>b+' में से '+a+' कृतियाँ'],
   [/^(\d+) visitors? here$/,(m,n)=>n+' दर्शक यहाँ हैं'],[/^♥ Your favourites \((\d+)\)$/,(m,n)=>'♥ आपकी पसंदीदा ('+n+')'],[/^Under (.+)$/,(m,a)=>a+' से कम'],[/^Above (.+)$/,(m,a)=>a+' से अधिक'],
   [/^Available · (.+)$/,(m,a)=>'उपलब्ध · '+T(a)],[/^Tell me first about new works in (.+)$/,(m,a)=>a+' में नई कृतियों की सूचना मुझे सबसे पहले दें'],[/^You will hear first about new works in (.+)\.$/,(m,a)=>a+' में नई कृतियों की सूचना आपको सबसे पहले मिलेगी।'],
   [/^Your advisor answers (.+), usually within two hours\.$/,(m,a)=>'आपके सलाहकार '+tFrag(a)+' उत्तर देते हैं, आमतौर पर दो घंटे के भीतर।'],
@@ -1225,7 +1653,7 @@ if(hasSk)OPEN.push({f:SF,outline:()=>{const P=[[-DW/2,WT]];for(let k=0;k<8;k++){
 // ---- themes ----
 const TH={
  light:{bg:0xd8d8d6,wall:0xdcdbd7,floor:0xcfccc5,ceil:0xeeeeec,hemi:.8,exp:1.0,glow:.5,spot:1.1,mat:0x0e0e0e,fr:0x161616,lb:'#fbfaf7',lt:'#1c1c1c',lm:'#6f6f6b',tx:'rgba(28,28,28,.5)',ink:'#1c1c1c',iv:'#f3f3f1',mu:'#6f6f6b',ln:'rgba(0,0,0,.2)',bd:'#d9d9d7',btn:'DARK'},
- dark:{bg:0x070a13,wall:0x162550/* deep midnight-blue walls (Dec 2026, as the user asked; a shade darker on 9 Dec: the mood of the Monet gallery they liked), lettering on them in warm ivory (see WALL) */,floor:0x1c202b,ceil:0x0a0e19,hemi:.3,exp:1.12,glow:.42,spot:2.5,mat:0x050505,fr:0xb08a4e,lb:'#171513',lt:'#efe9dd',lm:'#9a9384',tx:'rgba(239,233,221,.5)',ink:'#efe9dd',iv:'#100f0e',mu:'#9a9384',ln:'rgba(255,255,255,.22)',bd:'#161412',btn:'LIGHT'}};
+ dark:{bg:0x070a13,wall:0x03061a/* very dark royal-blue walls (Dec 2026, as the user asked; darker on 9 Dec: the mood of the Monet gallery they liked; much darker on 12 Dec: "very dark royal blue", was 0x162550), lettering on them in warm ivory (see WALL) */,floor:0x1c202b,ceil:0x0a0e19,hemi:.3,exp:1.12,glow:.42,spot:2.5,mat:0x050505,fr:0xb08a4e,lb:'#171513',lt:'#efe9dd',lm:'#9a9384',tx:'rgba(239,233,221,.5)',ink:'#efe9dd',iv:'#100f0e',mu:'#9a9384',ln:'rgba(255,255,255,.22)',bd:'#161412',btn:'LIGHT'}};
 let theme='dark';
 const WALL=()=>theme==='dark'?Object.assign({},TH.light,{lt:'#efe6d4',lm:'#c3b8a3',tx:'rgba(238,229,211,.7)',ink:'#efe6d4'}):TH.light; // (lettering painted on the walls) // dark and luxurious by default; the button switches to light
 // ---- procedural textures ----
@@ -2732,6 +3160,7 @@ function contactOpen(){$('ctHT').textContent=ADV_HOURS;const hl=$('ctHL'),m=ADV_
   hl.textContent='That is '+at(h(m[1],m[2]))+' – '+at(h(m[3],m[4]))+' your time';hl.hidden=false}catch(e){}
  $('ctMail').hidden=!HAS_EMAIL;if(HAS_EMAIL){$('ctE').href='mailto:'+EMAIL;$('ctE').textContent=EMAIL}
  $('ctTel').hidden=!PHONE;if(PHONE){$('ctT').href='tel:'+PHONE.replace(/[^\d+]/g,'');$('ctT').textContent=PHONE}$('ctWa').hidden=!WHATSAPP;if(WHATSAPP)$('ctW').href='https://wa.me/'+WHATSAPP.replace(/\D/g,'');
+ $('ctAd').hidden=!(HOUSE.address||HOUSE.legal);$('ctA').textContent=[HOUSE.legal,HOUSE.address].filter(Boolean).join('\n');
  $('ctIg').hidden=!ARTIST.instagram;if(ARTIST.instagram){$('ctI').href='https://www.instagram.com/'+ARTIST.instagram+'/';$('ctI').textContent='Instagram  @'+ARTIST.instagram}
  $('ctF').hidden=!ENQ;$('ctArt').hidden=!API;
  try{const v=JSON.parse(localStorage.getItem('ahEnq')||'{}');if(!$('ctN').value)$('ctN').value=v.n||'';if(!$('ctC').value)$('ctC').value=v.e||v.p||v.c||''}catch(e){}
@@ -2897,13 +3326,115 @@ function buySteps(){const card=PAY.on;return [
  ['Delivery','Insured and door to door, with its invoice and a numbered Certificate of Authenticity signed by the artist.'],
  ['Returns','If it is not right for you, you may return it within '+RETURN_DAYS+' days of delivery, unharmed and in its original packing, and we refund the price. Return shipping is paid by the buyer.']]}
 // the pages that open over the gallery
-function sheetOpen(id){navMenu(false);const S=$(id);S.hidden=false;S.scrollTop=0;document.body.classList.add('sheetOn');if(id==='buying')buyFill();setTimeout(()=>{const f=S.querySelector('input:not(.hp)');if(f&&!COARSE)f.focus()},60)}
+function sheetOpen(id){navMenu(false);const S=$(id);S.hidden=false;S.scrollTop=0;document.body.classList.add('sheetOn');if(id==='buying')buyFill();setTimeout(()=>{const f=S.querySelector('input:not(.hp)');if(f&&!COARSE&&id!=='buying')f.focus()},60)} // (not How buying works: its only input is the balance slider, mid-page)
 function sheetClose(S){S.hidden=true;if(![...document.querySelectorAll('.sheet')].some(x=>!x.hidden))document.body.classList.remove('sheetOn')}
 document.querySelectorAll('.sheet .shx').forEach(b=>b.onclick=()=>sheetClose(b.closest('.sheet')));
 addEventListener('keydown',e=>{if(e.key!=='Escape')return;const S=[...document.querySelectorAll('.sheet')].find(x=>!x.hidden);if(S){sheetClose(S);e.stopPropagation()}},true);
-function buyFill(){const L=$('buyL');L.textContent='';buySteps().forEach(([h,t])=>{const li=document.createElement('li'),b=document.createElement('b');b.textContent=h;li.append(b,t);L.append(li)});
- const D=$('buyD');D.textContent='';SHIPPING.lines.forEach(([h,t])=>{const b=document.createElement('b'),d=document.createElement('div');b.textContent=h;d.textContent=t;D.append(b,d)});
- $('buyA').textContent=API?'Questions before you buy? Open any painting and choose Speak to an Advisor: your advisor answers '+hoursTxt()+'.':'Questions before you buy? Write to us at '+EMAIL+'.'}
+// ---- How buying works, as a journey (12 Dec 2026, the user's "make it interactive, be creative"): Uttejana stays in view (whole, in its own
+// colours, nothing over it) while the six steps pass; each has something to watch or try: the 48-hour hold ticking, the letter that opens,
+// the deposit filling, the balance to drag, the journey from Bhopal to the visitor's country, the certificate that turns over, the returns
+// days. Percentages only, never a price. The words still come from buySteps() and SHIPPING, so they stay one source.
+const BUY={on:-1,seen:new Set(),t0:0,clk:0,raf:0,map:null,cc:'',land:null};
+// countries for "Where is home?" (a city in each, for the end of the line), and the time zones that suggest them
+const BUYC=[['IN','India',19.08,72.88,/^Asia\/(Kolkata|Calcutta)$/],['US','United States',40.71,-74,/^(America\/(New_York|Chicago|Denver|Los_Angeles|Phoenix|Anchorage|Detroit|Boise|Indiana|Kentucky|North_Dakota)|Pacific\/Honolulu)/],
+ ['CA','Canada',43.65,-79.38,/^America\/(Toronto|Vancouver|Montreal|Edmonton|Winnipeg|Halifax|Regina|St_Johns)$/],['GB','United Kingdom',51.51,-.13,/^Europe\/London$/],['IE','Ireland',53.35,-6.26,/^Europe\/Dublin$/],
+ ['FR','France',48.86,2.35,/^Europe\/Paris$/],['DE','Germany',52.52,13.4,/^Europe\/Berlin$/],['NL','Netherlands',52.37,4.9,/^Europe\/Amsterdam$/],['BE','Belgium',50.85,4.35,/^Europe\/Brussels$/],
+ ['CH','Switzerland',47.37,8.54,/^Europe\/Zurich$/],['IT','Italy',41.9,12.5,/^Europe\/Rome$/],['ES','Spain',40.42,-3.7,/^Europe\/Madrid$/],['PT','Portugal',38.72,-9.14,/^Europe\/Lisbon$/],
+ ['SE','Sweden',59.33,18.07,/^Europe\/Stockholm$/],['NO','Norway',59.91,10.75,/^Europe\/Oslo$/],['DK','Denmark',55.68,12.57,/^Europe\/Copenhagen$/],
+ ['AE','United Arab Emirates',25.2,55.27,/^Asia\/Dubai$/],['SA','Saudi Arabia',24.71,46.68,/^Asia\/Riyadh$/],['QA','Qatar',25.29,51.53,/^Asia\/Qatar$/],['KW','Kuwait',29.38,47.99,/^Asia\/Kuwait$/],
+ ['OM','Oman',23.59,58.41,/^Asia\/Muscat$/],['SG','Singapore',1.35,103.82,/^Asia\/Singapore$/],['MY','Malaysia',3.14,101.69,/^Asia\/Kuala_Lumpur$/],['TH','Thailand',13.76,100.5,/^Asia\/Bangkok$/],
+ ['HK','Hong Kong',22.32,114.17,/^Asia\/Hong_Kong$/],['CN','China',31.23,121.47,/^Asia\/(Shanghai|Chongqing|Harbin|Urumqi)$/],['JP','Japan',35.68,139.69,/^Asia\/Tokyo$/],['KR','South Korea',37.57,126.98,/^Asia\/Seoul$/],
+ ['NP','Nepal',27.72,85.32,/^Asia\/Kathmandu$/],['LK','Sri Lanka',6.93,79.85,/^Asia\/Colombo$/],['BD','Bangladesh',23.81,90.41,/^Asia\/Dhaka$/],['AU','Australia',-33.87,151.21,/^Australia\//],
+ ['NZ','New Zealand',-36.85,174.76,/^Pacific\/Auckland$/],['ZA','South Africa',-26.2,28.05,/^Africa\/Johannesburg$/],['KE','Kenya',-1.29,36.82,/^Africa\/Nairobi$/],['NG','Nigeria',6.52,3.38,/^Africa\/Lagos$/],
+ ['BR','Brazil',-23.55,-46.63,/^America\/Sao_Paulo$/],['MX','Mexico',19.43,-99.13,/^America\/Mexico_City$/]];
+const BUYTAG=()=>[['Reserved','Held for 48 hours'],['Confirmed','In writing'],['Secured',PAY.dep+'% paid'],BUY.paid>=100?['Paid in full','Ready to ship']:['Balance',(BUY.paid||PAY.dep)+'% paid'],['On its way','Insured, door to door'],['Home',RETURN_DAYS+' days to be sure']];
+const BSVG=(vb,d)=>'<svg viewBox="'+vb+'" aria-hidden="true"><path d="'+d+'"/></svg>';
+function buyFill(){wordsFill('buy');const L=$('buyL'),R=$('buyR');L.textContent='';R.textContent='';BUY.on=-1;BUY.seen.clear();BUY.t0=0;BUY.map=null;
+ const a=ART.find(x=>x.t==='Uttejana'&&x.img&&x.img.length)||(FIN&&FIN.img&&FIN.img.length?FIN:null)||ART.find(x=>x.img&&x.img.length&&!x.demo&&!x.away);BUY.a=a;
+ const I=$('buyI');if(a){if(!I.src||I.dataset.u!==a.img[0]){I.classList.remove('yok');I.onload=()=>I.classList.add('yok');I.dataset.u=a.img[0];I.src=opt(a.img[0],900)}I.alt=a.t;$('buyS').style.setProperty('--asp',a.wi&&a.hi?a.wi/a.hi:1)}
+ buySteps().forEach(([h,t],i)=>{const li=LE('li');li.append(LE('p','bn',String(i+1).padStart(2,'0')+' / 06'),LE('h3',null,h),LE('p','bt',t));const x=buyW(i,a);if(x)li.append(x);L.append(li);
+  const r=LE('li'),b=LE('button');b.type='button';b.append(LE('i',null,String(i+1)),LE('span',null,h));b.onclick=()=>li.scrollIntoView({behavior:LRM?'auto':'smooth',block:'center'});r.append(b);R.append(r)});
+ const X=$('buyX');X.textContent='';if(API)X.append(LB('bbtn','Speak to an advisor',()=>{sheetClose($('buying'));showAdvisor()}));X.append(LB('bbtn yline','Back to the gallery',()=>sheetClose($('buying'))));
+ $('buyA').textContent=API?'Questions before you buy? Open any painting and choose Speak to an Advisor: your advisor answers '+hoursTxt()+'.':'Questions before you buy? Write to us at '+EMAIL+'.';
+ requestAnimationFrame(()=>{buySet(0);buyAt()})}
+// what each step shows
+function buyW(i,a){
+ if(i===0){const o=LE('div'),w=LE('div','bclk');w.innerHTML='<svg viewBox="0 0 120 120" aria-hidden="true"><circle class="yt" cx="60" cy="60" r="52"/><circle class="yf" cx="60" cy="60" r="52"/><circle class="ysd" cx="60" cy="8" r="4.5"/></svg>';
+  const tx=LE('div');tx.append(LE('b','bclkN','48:00:00'),LE('span',null,'Held for you, while you decide'));w.append(tx);o.append(w);
+  if(API)o.append(LB('blink','Register as a collector →',()=>{sheetClose($('buying'));showAdvisor();advOpen('col')}));return o}
+ if(i===1){const o=LE('div','benvw'),h=LE('p','bhint',(COARSE?'Tap':'Click')+' the envelope to open it'),b=LE('button','benv');b.type='button';b.setAttribute('aria-expanded','false');b.setAttribute('aria-label','The letter from your advisor');
+  const lt=LE('span','ylt');lt.append(LE('small',null,'Confirmed in writing'),LE('em',null,'The price'),LE('em',null,'Delivery to your address'),LE('em',null,'The timing'),LE('i',null,'— Your advisor'));
+  b.append(LE('span','ybk'),lt,LE('span','yfr'),LE('span','yfl'),LE('span','yseal','A'));
+  b.onclick=()=>{const on=b.classList.toggle('open');b.setAttribute('aria-expanded',on);h.textContent=on?'Signed and sealed: nothing changes without your say.':(COARSE?'Tap':'Click')+' the envelope to open it'};o.append(b,h);return o}
+ if(i===2){const o=LE('div','bdep'),bar=LE('div','bbar'),f=LE('span','ybf'),m=LE('span','ybm',PAY.dep+'%');f.style.setProperty('--w',PAY.dep+'%');m.style.left=PAY.dep+'%';bar.append(f,m,LE('span','ybe','100%'));
+  const ch=LE('div','bchips');(PAY.on?['Card','UPI','Bank transfer']:['Bank transfer']).forEach(t=>ch.append(LE('span',null,t)));
+  const sf=LE('p','bsafe');sf.innerHTML=BSVG('0 0 24 24','M12 3l7 3v5c0 4.5-3 8.3-7 10-4-1.7-7-5.5-7-10V6l7-3zM8.5 12l2.5 2.5 4.5-5');sf.append(LE('span',null,'Refunded in full if the sale does not go ahead for a reason on our side.'));
+  o.append(bar,ch,sf);return o}
+ if(i===3){const o=LE('div','bbal'),r=LE('input','brng'),dep=PAY.dep;r.type='range';r.min=0;r.max=100;r.step=1;r.value=dep;r.setAttribute('aria-label','Pay the balance');r.style.setProperty('--d0',dep+'%');
+  const out=LE('p','bout'),n=LE('b'),t=LE('span');out.append(n,t);
+  const upd=()=>{let v=+r.value;if(v<dep){v=dep;r.value=dep}r.style.setProperty('--v',v+'%');n.textContent=v+'%';const done=v>=100;BUY.paid=v;if(BUY.on===3){const [tk,tm]=BUYTAG()[3];$('buyTk').textContent=tk;$('buyTm').textContent=tm}o.classList.toggle('ydone',done);
+   const s=done?'Paid in full. Now it is packed for its journey.':v>dep?'Keep going…':'paid so far. Drag to pay the balance.';if(t.textContent!==s)t.textContent=s};
+  r.oninput=upd;upd();const ch=LE('div','bchips');(PAY.on?['Card','Bank transfer','SWIFT from abroad']:['Bank transfer','SWIFT from abroad']).forEach(x=>ch.append(LE('span',null,x)));o.append(r,out,ch);return o}
+ if(i===4){const o=LE('div','bdel'),lab=LE('label','bsel'),sel=LE('select');lab.append(LE('span',null,'Where is home?'),sel);
+  let dn=null;try{dn=new Intl.DisplayNames([LANG==='hi'?'hi':'en'],{type:'region'})}catch(e){}const nm=c=>{try{return dn&&dn.of(c[0])||c[1]}catch(e){return c[1]}};
+  BUY.nm=nm;const L=BUYC.map(c=>[c,nm(c)]),IN=L.shift();L.sort((p,q)=>p[1].localeCompare(q[1]));[IN,...L].forEach(([c,n])=>{const op=LE('option',null,n);op.value=c[0];sel.append(op)});
+  if(!BUY.cc){const tz=(()=>{try{return Intl.DateTimeFormat().resolvedOptions().timeZone||''}catch(e){return ''}})(),m=BUYC.find(c=>c[4].test(tz));BUY.cc=m?m[0]:'US'}sel.value=BUY.cc;
+  const mp=LE('div','bmap'),cv=LE('canvas');cv.setAttribute('role','img');mp.append(cv);const fx=LE('div','bfacts');
+  sel.onchange=()=>{BUY.cc=sel.value;buyDel(fx,cv);if(BUY.map)BUY.map.t0=performance.now();buyMapGo()};
+  BUY.map={cv,t0:0,bg:null,W:0};buyDel(fx,cv);
+  const more=LE('details','bmore'),dl=LE('div','dl');more.append(LE('summary',null,'Everything about delivery'),dl);SHIPPING.lines.forEach(([h,t])=>dl.append(LE('b',null,h),LE('div',null,t)));
+  o.append(lab,mp,fx,more);if(a)o.append(buyCert(a),LE('p','bhint',(COARSE?'Tap':'Click')+' the certificate to turn it over'));return o}
+ if(i===5){const o=LE('div','bret'),cal=LE('div','bcal'),msg=LE('p','bmsg'),N=RETURN_DAYS;cal.setAttribute('aria-label','The days after delivery');
+  const pick=d=>{cal.querySelectorAll('button').forEach((b,j)=>b.classList.toggle('ysel',j===d));msg.textContent=d===0?'Delivered. Your '+N+' days begin today.':d<N?'Day '+d+': still time to decide. '+(N-d)+(N-d===1?' day left.':' days left.'):d===N?'Day '+N+': the last day to tell us.':'After day '+N+', the painting is yours for good.'};
+  for(let d=0;d<=N+1;d++){const b=LE('button');b.type='button';b.style.setProperty('--d',(d*.08)+'s');if(d===0){b.className='yd0';b.innerHTML=BSVG('0 0 24 24','M4 11l8-7 8 7M6 9.5V20h12V9.5');b.setAttribute('aria-label','Delivery day')}
+   else{b.textContent=d;b.className=d>N?'ypast':'yin';b.setAttribute('aria-label','Day '+d)}b.onclick=()=>pick(d);cal.append(b)}
+  o.append(cal,msg);pick(0);return o}}
+// delivery: how long, and what else to know, for the country chosen (the times are read from SHIPPING's "How long", so they stay in step)
+function buyDel(fx,cv){const india=BUY.cc==='IN',c=BUYC.find(x=>x[0]===BUY.cc)||BUYC[0],hl=((SHIPPING.lines.find(l=>/how long/i.test(l[0]))||[])[1])||'';
+ const tin=(hl.match(/\d+\s*[–-]\s*\d+ working days/)||[])[0],tab=(hl.match(/\d+\s*[–-]\s*\d+ weeks/)||[])[0];fx.textContent='';
+ const f=(k,v,e)=>{const d=LE('div');d.append(LE('small',null,k),LE('b',null,v));if(e)d.append(LE('em',null,e));fx.append(d)};
+ if(india)f('Usually',tin||'5–10 working days','Within India');else f('Usually',tab||'2–4 weeks','Including customs');
+ f('Insured','Door to door','Packed by fine-art handlers');if(!india)f('Duties and taxes','Set by your country','Paid on arrival; your advisor tells you what to expect');
+ cv.setAttribute('aria-label','A map of the journey from Bhopal to '+(india?'your home in India':BUY.nm?BUY.nm(c):c[1]))}
+// the map: the world in dots (the globe's own land map), a line drawn from Bhopal to the country, and the painting travelling along it
+function buyLand(W,H){if(!BUY.land){try{BUY.land=atob(GLOBE.land())}catch(e){BUY.land=''}}const c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d'),b=BUY.land;if(!b)return c;
+ g.fillStyle='#d9cfbf';const r=Math.max(.8,W/360*.5);for(let y=0;y<120;y++){const lat=90-(y+.5)*1.5;if(lat>80||lat<-58)continue;const py=(80-lat)/138*H;
+  for(let x=0;x<240;x++){const i=y*240+x;if(b.charCodeAt(i>>3)>>(i&7)&1){g.beginPath();g.arc((x+.5)/240*W,py,r,0,7);g.fill()}}}return c}
+function buyMapGo(){if(!BUY.raf)BUY.raf=requestAnimationFrame(buyMapDraw)}
+function buyMapDraw(now){BUY.raf=0;const M=BUY.map;if(!M||$('buying').hidden||!M.cv.isConnected)return;const cv=M.cv,w=cv.clientWidth;if(!w){BUY.raf=requestAnimationFrame(buyMapDraw);return}
+ const d=Math.min(2,devicePixelRatio||1),W=Math.round(w*d),H=Math.round(W/2.6);if(cv.width!==W||cv.height!==H||!M.bg){cv.width=W;cv.height=H;M.bg=buyLand(W,H)}
+ const g=cv.getContext('2d');g.clearRect(0,0,W,H);g.drawImage(M.bg,0,0);if(!M.t0)M.t0=now;
+ const P=(la,lo)=>[(lo+180)/360*W,(80-la)/138*H],c=BUYC.find(x=>x[0]===BUY.cc)||BUYC[0],A=P(23.26,77.41),B=P(c[2],c[3]),dist=Math.hypot(B[0]-A[0],B[1]-A[1]),
+  C=[(A[0]+B[0])/2,(A[1]+B[1])/2-Math.max(dist*.34,14*d)],bz=t=>{const u=1-t;return [u*u*A[0]+2*u*t*C[0]+t*t*B[0],u*u*A[1]+2*u*t*C[1]+t*t*B[1]]};
+ const k=now-M.t0,e=LRM?1:Math.min(1,k/1500),ee=1-Math.pow(1-e,3);
+ g.strokeStyle='#a8834f';g.lineWidth=2*d;g.lineCap='round';g.setLineDash([]);g.beginPath();for(let s=0;s<=60;s++){const p=bz(ee*s/60);s?g.lineTo(p[0],p[1]):g.moveTo(p[0],p[1])}g.stroke();
+ const pin=(p,col,r)=>{g.fillStyle=col;g.beginPath();g.arc(p[0],p[1],r,0,7);g.fill()};
+ if(!LRM){const q=(k%2000)/2000;g.strokeStyle='rgba(168,131,79,'+(1-q)+')';g.lineWidth=1.5*d;g.beginPath();g.arc(A[0],A[1],(4+q*12)*d,0,7);g.stroke()}
+ pin(A,'#a8834f',4.5*d);if(e>=1)pin(B,'#262626',4.5*d);
+ if(e>=1&&!LRM){const t=((k-1500)%3200)/3200,p=bz(t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2);g.fillStyle='#fff';g.strokeStyle='#262626';g.lineWidth=1.5*d;g.fillRect(p[0]-5*d,p[1]-5*d,10*d,10*d);g.strokeRect(p[0]-5*d,p[1]-5*d,10*d,10*d)}
+ g.font='500 '+(11*d)+'px Inter,"Noto Sans Devanagari",Helvetica,Arial,sans-serif';g.textBaseline='middle';const left=B[0]<A[0];
+ g.fillStyle='#8f6e3f';g.textAlign=left?'left':'right';g.fillText(T('Bhopal'),A[0]+(left?10:-10)*d,A[1]+(BUY.cc==='IN'?-10:12)*d);
+ if(e>=1){g.fillStyle='#262626';g.textAlign=left?'right':'left';const sel=M.cv.closest('.bdel').querySelector('select');g.fillText(BUY.cc==='IN'?T('Your home'):sel.options[sel.selectedIndex].text,B[0]+(left?-10:10)*d,B[1]+(BUY.cc==='IN'?10:-12)*d)}
+ if(!LRM||e<1)BUY.raf=requestAnimationFrame(buyMapDraw)}
+// the certificate that travels with it: turn it over to see how anyone can check it
+function buyCert(a){const c=LE('div','bcert'),cin=LE('div','ycin'),f=LE('div','yfc yff'),k=LE('div','yfc ybk2');c.tabIndex=0;c.setAttribute('role','button');c.setAttribute('aria-pressed','false');c.setAttribute('aria-label','The certificate of authenticity: turn it over');
+ const cr=LE('p','ycr');cr.append(LE('span',null,'Registry number'),LE('b',null,registryNo(a.slug||hallSlug(a.t))));
+ f.append(LE('span','ycs','Sample'),LE('p','yck','Certificate of Authenticity'),LE('p','yct',a.t),LE('p','ycm',[T(ARTIST.name),a.y,T(a.mat||'')].filter(Boolean).join(' · ')),cr,LE('p','ycg',ARTIST.name),LE('p','ycl','Signed by the artist'));
+ k.append(LE('p','yck','Check it any time'),LE('p','ycb',API?'Every certificate carries a number and a check code. Enter them on our Verify page to see that it is genuine.':'Every certificate is numbered and recorded in our registry, so it can always be checked with us.'));
+ if(API){k.append(LB(null,'Verify a certificate',()=>{sheetClose($('buying'));sheetOpen('verify')}));const s=LE('a',null,'See a sample certificate →');s.href=API+'/certificate/sample';s.target='_blank';s.rel='noopener';k.append(s)}
+ cin.append(f,k);c.append(cin);const flip=()=>{const on=c.classList.toggle('flip');c.setAttribute('aria-pressed',on)};
+ c.onclick=e=>{if(e.target.closest('a,button'))return;flip()};c.onkeydown=e=>{if((e.key==='Enter'||e.key===' ')&&e.target===c){e.preventDefault();flip()}};return c}
+// which step is in the middle of the screen (below the strip on phones), and what that changes
+function buyAt(){const S=$('buying');if(S.hidden)return;const L=[...$('buyL').children];if(!L.length)return;const ph=matchMedia('(max-width:899px)').matches,top=ph?$('buyS').closest('.bside').getBoundingClientRect().bottom:0,mid=(top+innerHeight)/2;
+ let best=0,bd=1e9;L.forEach((li,i)=>{const r=li.getBoundingClientRect(),dd=Math.abs((r.top+r.bottom)/2-mid);if(dd<bd){bd=dd;best=i}});if(best!==BUY.on)buySet(best)}
+function buySet(i){BUY.on=i;const L=[...$('buyL').children],R=[...$('buyR').children],S=$('buyS');L.forEach((li,j)=>li.classList.toggle('on',j===i));
+ R.forEach((r,j)=>{r.firstChild.classList.toggle('on',j===i);r.firstChild.classList.toggle('ydone',j<i);if(j===i)r.firstChild.setAttribute('aria-current','step');else r.firstChild.removeAttribute('aria-current')});
+ $('buyR').style.setProperty('--p',i/5);S.className='s'+i;const [k,m]=BUYTAG()[i];$('buyTk').textContent=k;$('buyTm').textContent=m;const tg=S.querySelector('.btag');tg.classList.remove('ypop');void tg.offsetWidth;if(!LRM)tg.classList.add('ypop');
+ if(BUY.seen.has(i))return;BUY.seen.add(i);const li=L[i];
+ if(i===0){BUY.t0=Date.now();clearInterval(BUY.clk);const tick=()=>{if($('buying').hidden){clearInterval(BUY.clk);return}const rem=Math.max(0,48*3600-Math.floor((Date.now()-BUY.t0)/1000)),h=Math.floor(rem/3600),m=Math.floor(rem%3600/60),s=rem%60,p2=v=>String(v).padStart(2,'0');
+  const n=li.querySelector('.bclkN');if(n)n.textContent=p2(h)+':'+p2(m)+':'+p2(s);const f=li.querySelector('.bclk .yf');if(f)f.style.strokeDashoffset=326.73*(1-rem/(48*3600));const sd=li.querySelector('.bclk .ysd');if(sd)sd.style.transform='rotate('+(Math.floor((Date.now()-BUY.t0)/1000)*6)+'deg)'};tick();BUY.clk=setInterval(tick,1000)}
+ if(i===2||i===5)li.classList.add('ygo');if(i===4)buyMapGo()}
+$('buying').addEventListener('scroll',()=>{if(!BUY.q){BUY.q=1;requestAnimationFrame(()=>{BUY.q=0;buyAt()})}},{passive:true});addEventListener('resize',()=>{if(!$('buying').hidden){buyAt();if(BUY.map){BUY.map.bg=null;buyMapGo()}}});
 // ---- verify a certificate ----
 $('vfF').onsubmit=async e=>{e.preventDefault();const R=$('vfR'),no=$('vfN').value.trim().toUpperCase(),code=$('vfC').value.trim().toUpperCase().replace(/[^A-Z0-9]/g,'');R.textContent='';
  if(!/^AAH-C-\d{4}-\d{4}$/.test(no)||code.length<6){R.innerHTML='<div class="no"><h4>Please check the details</h4>The certificate number looks like AAH-C-2026-0001, and the check code has 8 letters and numbers.</div>';return}
@@ -3032,6 +3563,12 @@ function showArtist(){if(GH)return showGuest();setImg(ARTIST.portrait,artist);$(
  const d=$('dd');paras(d,ARTIST.bio);
  // his CV (each part only when filled in), and his Instagram
  for(const [title,list] of [['Education',ARTIST.education],['Exhibitions',ARTIST.exhibitions],['Press',ARTIST.press]])if(list&&list.length){const h=document.createElement('h4'),u=document.createElement('ul');h.textContent=title;list.forEach(x=>{const li=document.createElement('li');li.textContent=x;u.append(li)});d.append(h,u)}
+ if(ARTIST.proof&&ARTIST.proof.length){const h=document.createElement('h4'),g=document.createElement('div');h.textContent='From exhibitions and the press';g.className='prf';
+  ARTIST.proof.forEach(x=>{const f=document.createElement('figure'),a=document.createElement('a'),im=document.createElement('img');a.href=x.img.startsWith('/')?API+x.img:x.img;a.target='_blank';a.rel='noopener';im.src=opt(x.img,600);im.alt=x.caption||'';im.loading='lazy';a.append(im);f.append(a);
+   if(x.caption||x.link){const c=document.createElement('figcaption');c.textContent=x.caption||'';if(x.link){const l=document.createElement('a');l.href=x.link;l.target='_blank';l.rel='noopener';l.textContent='Read the article ↗';if(x.caption)c.append(' ');c.append(l)}f.append(c)}g.append(f)});d.append(h,g)}
+ if(ARTIST.video){const h=document.createElement('h4'),y=ARTIST.video.match(/(?:youtube\.com\/(?:watch\?(?:.*&)?v=|embed\/|shorts\/)|youtu\.be\/)([\w-]{11})/);h.textContent='Watch';d.append(h);
+  if(y){const v=document.createElement('div'),f=document.createElement('iframe');v.className='vid';f.src='https://www.youtube-nocookie.com/embed/'+y[1];f.title=ARTIST.name;f.loading='lazy';f.allow='encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;v.append(f);d.append(v)}
+  else{const a=document.createElement('a');a.href=ARTIST.video;a.target='_blank';a.rel='noopener';a.textContent='Watch the video ↗';d.append(a)}}
  if(ARTIST.instagram){const a=document.createElement('a');a.href='https://www.instagram.com/'+ARTIST.instagram+'/';a.target='_blank';a.rel='noopener';a.textContent='Instagram  @'+ARTIST.instagram;d.append(a)}
  cta('Contact the Artist','Enquiry: Anjaan’s Art House','Hello, I would like to get in touch with Anjaan’s Art House.');trust(false);note('');navSet(-1);openDet()}
 // a guest's hall: their introduction (their photo, or their first work), exhibition, dates and statement
@@ -3039,7 +3576,7 @@ function showGuest(){const e=GH,a0=ART.find(a=>a.guest===e);setImg(e.photo||(a0&
  dmYear([e.title,e.dates,e.from].filter(Boolean).join(' · '),'');paras($('dd'),e.statement||[]);
  cta('Enquire About This Exhibition','Enquiry: '+e.artist+(e.title?' · '+e.title:''),'Hello, I would like to know more about the works of '+e.artist+(e.title?' in “'+e.title+'”':'')+'.');trust(false);
  note(e.demo?'A sample exhibition, shown only on your computer.':'Guest exhibition at Anjaan’s Art House. Enquiries are handled by Anjaan’s Art House.');navSet(-1);openDet()}
-function showCustom(){setImg(ARTIST.portrait,artist);$('th').textContent='';
+function showCustom(){setImg(CUSTOM.photo||ARTIST.portrait,artist);$('th').textContent='';
  $('ds').textContent='Custom Work';$('dt').textContent=CUSTOM.title;$('dm').textContent='By '+ARTIST.name+' · '+ARTIST.place;paras($('dd'),CUSTOM.text);
  cta('Enquire About Custom Work','Custom work enquiry','Hello, I would like to discuss a custom painting.');trust(false);note('');navSet(-1);openDet()}
 // the reception: the advisor's panel (call back, private viewing or a written enquiry, through Speak to an Advisor)
@@ -3132,7 +3669,20 @@ function houseFill(P){P.textContent='';const add=(par,t,f)=>{const b=document.cr
  const grp=(h,items)=>{const sec=document.createElement('div');sec.className='ahSec';const t=document.createElement('h6');t.textContent=h;sec.append(t);items.forEach(([n,f,show])=>{if(show)add(sec,n,f)});P.append(sec)};
  grp('For collectors',[['Shop prints',()=>openShop(),1],['Find your painting',()=>FMP.show(),1],['Contact us',contactOpen,1],['Register as a collector',()=>{showAdvisor();advOpen('col');const c=$('col');c&&c.scrollIntoView({block:'center'})},!!API],['How buying works',()=>sheetOpen('buying'),1],['Commission a painting',showCustom,1],['Verify a certificate',()=>sheetOpen('verify'),!!API]]);
  grp('For artists',[['Exhibit with us',applyOpen,!!API]]);
+ if(HOUSE.team.length)grp('About us',[['Who we are',teamOpen,1]]);
+ if(API){const r=document.createElement('div');r.className='polRow';POLICIES.forEach(([u,t])=>{const a=document.createElement('a');a.href=API+u;a.target='_blank';a.rel='noopener';a.textContent=t;a.onclick=()=>navMenu(false);r.append(a)});P.append(r)}
  if(FX&&(PRICES||SHOW_PRICES)){const cr=document.createElement('div');cr.className='curRow';cr.append('Prices in',curSel());P.append(cr)}}
+// the policy pages and the sample certificate (served by the server: legal.ts)
+const POLICIES=[['/privacy','Privacy policy'],['/terms','Terms of sale'],['/shipping','Shipping & delivery'],['/returns','Returns & refunds']];
+function polLinks(id,sample){const P=$(id);if(!P||!API)return;P.textContent='';(sample?[['/certificate/sample','See a sample certificate →']]:[]).concat(id==='vfS'?[]:POLICIES).forEach(([u,t])=>{const a=document.createElement('a');a.href=API+u;a.target='_blank';a.rel='noopener';a.textContent=t;P.append(a)});P.hidden=false}
+polLinks('ctPol');polLinks('buyPol',1);polLinks('vfS',1);polLinks('tmPol');
+// collectors' words (real buyers, in their own words, with their permission), in "How buying works" and "Who we are"
+function wordsFill(k){const L=$(k+'W');L.textContent='';HOUSE.words.forEach(w=>{const f=document.createElement('figure'),q=document.createElement('blockquote'),c=document.createElement('figcaption');
+ q.textContent='“'+w.quote+'”';c.textContent='— '+[w.name,w.place].filter(Boolean).join(', ')+(w.work?' · '+w.work:'');f.append(q,c);L.append(f)});$(k+'Wd').hidden=!HOUSE.words.length}
+function teamOpen(){const L=$('tmL');L.textContent='';HOUSE.team.forEach(p=>{const f=document.createElement('figure');
+ if(p.photo){const im=document.createElement('img');im.src=opt(p.photo,400);im.alt=p.name;im.loading='lazy';f.append(im)}else f.append(document.createElement('i'));
+ const b=document.createElement('b');b.textContent=p.name;f.append(b);if(p.role){const s=document.createElement('small');s.textContent=p.role;f.append(s)}
+ if(p.line){const t=document.createElement('p');t.textContent=p.line;f.append(t)}L.append(f)});wordsFill('tm');sheetOpen('team')}
 function navMenu(on,w){const C=$('colP'),Hp=$('houseP'),h=!!on&&w==='house',c=!!on&&!h;
  if(on&&typeof coachHide==='function')coachHide();
  if(h)houseFill(Hp);if(c){let box=C.querySelector('.hs');if(!box){box=document.createElement('div');box.className='hs';C.append(box)}houseFill(box)}
@@ -3572,7 +4122,7 @@ if(startWork>=0){const a=ART[startWork];$('intro').classList.add('sh');$('shared
 function workParam(a){const u=new URL(location.href);if(a)u.searchParams.set('work',a.slug);else u.searchParams.delete('work');history.replaceState(null,'',u)}
 const shareUrl=a=>{if(SHARE_PAGES&&!a.wing)return new URL('w/'+a.slug+'.html',location.href).href;const u=new URL(location.href);u.search='?work='+a.slug;return u.href};
 $('shr').onclick=()=>{const a=ART[navCur];if(!a)return;const url=shareUrl(a),done=()=>{$('shr').textContent='Link copied';setTimeout(()=>$('shr').textContent='Share',1800)};
- if(navigator.share&&COARSE)navigator.share({title:a.t+' · '+ARTIST.name,text:a.t+' by '+ARTIST.name+', in the 3D gallery of Anjaan’s Art House',url}).catch(()=>{});
+ if(navigator.share&&COARSE)navigator.share({title:a.t+' · '+ARTIST.name,text:a.t+' by '+ARTIST.name+', at Anjaan’s Art House',url}).catch(()=>{});
  else try{navigator.clipboard.writeText(url).then(done,()=>prompt('Copy this link:',url))}catch(e){prompt('Copy this link:',url)}};
 // ---- 5. previous / next in the story panel (also ← →, and Esc to close); the gallery moves along behind it ----
 let navCur=-1;
@@ -3692,7 +4242,8 @@ $('lstIntro').onclick=()=>{leaveIntro();openList();if(startWork>=0)show(startWor
 $('abIntro').onclick=()=>{$('det').style.zIndex=6;showArtist()}; // read about him first: the panel opens above the opening screen
 // ---- list view: every work as a scrolling grid, opening the same detail panel (the 3D scene pauses meanwhile) ----
 let listOpen=false,listBuilt=false;
-function buildList(){const m=$('lmain'),el=(tag,cls,txt)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e};
+function buildList(){const M=$('lmain'),el=(tag,cls,txt)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e};
+ landHero(M);landExh(M);landOn(M);const m=el('div');m.id='lcol';M.append(m);landColHead(m); // the top, the current exhibition, on view; the collection is a page of its own (colOpen)
  listBar(m,el);
  const card=(img,title,meta,av,fn)=>{const c=el('button','card'),ph=el('div','ph'),im=el('img');c.type='button';im.loading='lazy';im.src=img;im.alt=title;ph.append(im);
   c.append(ph,el('b',null,title),el('small',null,meta));if(av)c.append(av);c.onclick=fn;return c};
@@ -3700,21 +4251,19 @@ function buildList(){const m=$('lmain'),el=(tag,cls,txt)=>{const e=document.crea
  if(GRD.length){m.append(el('h2',null,'The Grand Gallery'),el('p',null,'Guest artists, each with an equal bay'));GRD.slice().sort((p,q)=>(p.bay||99)-(q.bay||99)).forEach(e=>{head(e.artist,[e.title,e.dates].filter(Boolean).join(' · '));
    {const src=e.photo?opt(e.photo,300):e.demo&&artistPhoto(e)?artistPhoto(e).toDataURL('image/jpeg',.85):'';if(src){const im=el('img','gph');im.src=src;im.alt=e.artist;im.loading='lazy';m.append(im)}}
    const g=el('div','grid');secArt[e.sec].forEach(a=>g.append(artCard(card,a,true)));m.append(g)});m.append(el('h2',null,ARTISTS?'The Founder’s Collection':''))} // with guest artists: theirs first
- const intro=el('div','intro'),pic=el('img'),txt=el('div'),more=el('button','lnk','About the artist');pic.src=opt(ARTIST.portrait,300);pic.alt=ARTIST.name;more.type='button';more.onclick=showArtist;
- txt.append(el('h2',null,ARTIST.name),el('p',null,ARTIST.place+' · '+FACTS.toLowerCase()),more);intro.append(pic,txt);m.append(intro);
  secOrder.forEach(s=>{const n=SECS[s],L=secArt[s];if(!L.length||GUESTS.has(s)||GRANDS.has(s))return;head(n,works(L.length)+(s===ROOM?' · artistic tributes':s===GOLD?' · artistic tribute':''));const g=el('div','grid');
   L.forEach(a=>g.append(artCard(card,a)));m.append(g)});
  if(hasSk||ONE&&SKETCHES.length){head('Sketches',works(SKETCHES.length));const g=el('div','grid');
   SKETCHES.forEach((s,k)=>{if(s.img)g.append(card(opt(s.img,600),s.t,[s.mat,s.y].filter(Boolean).join(' · ')||'Studies & drawings',null,()=>showSketch(k)))});m.append(g)}
  head('Commissions','Made for you');const g=el('div','grid');
  if(hasRoom||ONE&&hasWF)g.append(card(opt(secArt[ROOM][0].img[0],600),BIO.title,'A life story on one canvas',null,showBio));
- g.append(card(opt(ARTIST.portrait,600),CUSTOM.title,'By '+ARTIST.name+' · '+ARTIST.place,null,showCustom));m.append(g);
+ g.append(card(opt(CUSTOM.photo||ARTIST.portrait,600),CUSTOM.title,'By '+ARTIST.name+' · '+ARTIST.place,null,showCustom));m.append(g);
  // the guest exhibitions, hall by hall
  if(WING){head('Guest exhibitions','In the Exhibition Halls of Anjaan’s Art House');
   EXH.slice().sort((p,q)=>p.hall-q.hall).forEach(e=>{head('Hall '+e.hall+' · '+e.title,[e.artist,e.dates].filter(Boolean).join(' · '));
    {const src=e.photo?opt(e.photo,300):e.demo&&artistPhoto(e)?artistPhoto(e).toDataURL('image/jpeg',.85):'';if(src){const im=el('img','gph');im.src=src;im.alt=e.artist;im.loading='lazy';m.append(im)}} // the artist's photo
    const g=el('div','grid');
-   secArt[e.sec].forEach(a=>g.append(artCard(card,a,true)));m.append(g)})}listFilter()}
+   secArt[e.sec].forEach(a=>g.append(artCard(card,a,true)));m.append(g)})}landFinish(M,m);listFilter()}
 // the list's cards for paintings carry what the filters need; a small heart shows your favourites
 function artCard(card,a,guest){const c=card(a.img.length?opt(a.img[0],600):a.ph.toDataURL('image/jpeg',.8),a.t,[a.mat,sizeTxt(a),a.y].filter(Boolean).join(' · '),guest&&a.demo?null:avail(a),()=>show(a.i));c.dataset.i=a.i;
  const h=document.createElement('span');h.className='fh';h.textContent='♥';h.hidden=!FAV.has(a.slug);c.querySelector('.ph').append(h);return c}
@@ -3740,21 +4289,294 @@ function listBar(m,el){const bar=el('div');bar.id='lbar';const q=el('input');q.i
  bar.append(q,fb,fx);
  const cnt=el('div');cnt.id='lcount';bar.append(cnt);m.append(bar)}
 function listFilter(){const m=$('lmain');if(!m)return;const on=LF.q||LF.fav||LF.avail||LF.ser||LF.size||LF.shape||LF.col||LF.price;let shown=0,total=0;
- m.querySelectorAll('.card').forEach(c=>{const i=c.dataset.i;if(i==null){c.hidden=!!on;return}const a=ART[+i];total++;const h=c.querySelector('.fh');if(h)h.hidden=!FAV.has(a.slug);
+ m.querySelectorAll('.card').forEach(c=>{const i=c.dataset.i;if(i==null){c.hidden=!!on||!!LWHO&&LWHO!=='a';return}const a=ART[+i];total++;const h=c.querySelector('.fh');if(h)h.hidden=!FAV.has(a.slug);
   const [wc,hc]=[a.wi*2.54,a.hi*2.54],mx=Math.max(wc,hc),r=a.hi/a.wi,pr=typeof PRICES!=='undefined'&&PRICES?PRICES[a.slug]:null,pn=priceN(pr);
   const ok=(!LF.q||[a.t,SECS[a.sec],a.mat,a.y,a.wing?a.guest.artist:''].join(' ').toLowerCase().includes(LF.q))&&(!LF.fav||FAV.has(a.slug))&&(!LF.avail||(!a.sold&&!RESERVED.has(a.slug)&&!a.demo))
-   &&(!LF.ser||String(a.sec)===LF.ser)&&(!LF.size||(LF.size==='s'?mx<=60:LF.size==='m'?mx>60&&mx<=120:mx>120))&&(!LF.shape||(LF.shape==='q'?Math.abs(r-1)<.08:LF.shape==='p'?r>1.08:r<.92))
+   &&(!LF.ser||String(a.sec)===LF.ser)&&(!LWHO||(LWHO==='a'?!a.guest:String(a.sec)===LWHO))&&(!LF.size||(LF.size==='s'?mx<=60:LF.size==='m'?mx>60&&mx<=120:mx>120))&&(!LF.shape||(LF.shape==='q'?Math.abs(r-1)<.08:LF.shape==='p'?r>1.08:r<.92))
    &&(!LF.col||colourOf(a)===LF.col)&&(!LF.price||(LF.price==='r'?!pr:pn<{1:1e5,3:3e5,5:5e5,9:1e12}[LF.price]&&pn>={1:0,3:1e5,5:3e5,9:5e5}[LF.price]));
   c.hidden=!ok;if(ok)shown++});
- m.querySelectorAll('.grid').forEach(g=>{const any=[...g.children].some(c=>!c.hidden);g.hidden=!any;let p=g.previousElementSibling;if(p&&p.tagName==='P'){p.hidden=!any;p=p.previousElementSibling}if(p&&p.tagName==='H3')p.hidden=!any});
- const intro=m.querySelector('.intro');if(intro)intro.hidden=!!on;
+ m.querySelectorAll('.grid').forEach(g=>{const any=[...g.children].some(c=>!c.hidden);g.hidden=!any;let p=g.previousElementSibling;while(p&&(p.tagName==='P'||p.classList.contains('gph'))){p.hidden=!any;p=p.previousElementSibling}if(p&&p.tagName==='H3')p.hidden=!any}); // (a heading, its line and the artist's photo go with their works)
+ $('lcol').querySelectorAll(':scope>h2').forEach(h=>{let n=h.nextElementSibling,any=false;while(n&&n.tagName!=='H2'){if(n.classList.contains('grid')&&!n.hidden)any=true;n=n.nextElementSibling}h.hidden=!any;const p=h.nextElementSibling;if(p&&p.tagName==='P')p.hidden=!any}); // (and a part's title, The Grand Gallery, with its own)
+ const intro=m.querySelector('.intro');if(intro)intro.hidden=!!on;m.querySelectorAll('.lsec,#l3d,#lglobe').forEach(x=>x.hidden=!!on);
  {const n=[LF.fav,LF.avail,LF.ser,LF.size,LF.shape,LF.col,LF.price].filter(Boolean).length,fb=$('lfb');if(fb){fb.querySelector('b').textContent=n?String(n):'';fb.classList.toggle('on',!!n)}}
  const cnt=$('lcount');cnt.textContent=on?(shown?'Showing '+shown+' of '+total+' works':'No works match. Try fewer filters.'):'';if(on){const b=document.createElement('button');b.type='button';b.textContent='Clear';b.onclick=()=>{Object.keys(LF).forEach(k=>LF[k]=typeof LF[k]==='boolean'?false:'');const bar=$('lbar');bar.querySelector('#lq').value='';bar.querySelectorAll('select').forEach(s=>s.value='');bar.querySelectorAll('.chip').forEach(c=>c.classList.remove('on'));listFilter()};cnt.append(b)}}
 // the list, showing only the works this visitor saved
-function openFavs(){if(getComputedStyle($('det')).display!=='none')$('x').click();openList();LF.fav=true;const c=$('lbar')&&[...$('lbar').querySelectorAll('.chip')][0];if(c)c.classList.add('on');listFilter()}
+function openFavs(){if(getComputedStyle($('det')).display!=='none')$('x').click();openList();LF.fav=true;const c=$('lbar')&&[...$('lbar').querySelectorAll('.chip')][0];if(c)c.classList.add('on');colOpen('')}
 $('favGo').onclick=()=>openFavs();
-function openList(){if(!listBuilt){buildList();listBuilt=true}else listFilter();$('list').hidden=false;$('list').scrollTop=0;listOpen=true;Object.keys(K).forEach(k=>K[k]=0);joyEnd();whoShow()}
+function openList(){if(!listBuilt){buildList();listBuilt=true}else listFilter();$('list').hidden=false;$('list').scrollTop=0;listOpen=true;Object.keys(K).forEach(k=>K[k]=0);joyEnd();whoShow();landOpen()}
 $('lst').onclick=openList;
+// ---- the landing page (the list view opens as the gallery's landing page). 12 Dec 2026: the user's "make it like dagworld.com", so in the
+// spirit of the big Indian galleries' sites, with our own pictures and words: the user's photograph at the top (LPHOTO), the collections
+// on view and paintings in focus as sliders (photos of the 3D hall, assets/hall-4 and 5, further down: retake them if the hall changes), the
+// collection (search, filters, every work), the house, the artist, the gallery in 3D, collectors' words, the globe, the people and a dark
+// foot with every way to reach us. A part that needs the user's own details shows only once it is filled in (admin → Site).
+// Paintings are always shown whole and as they are: nothing is drawn over them.
+const LRM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const LE=(tag,cls,txt)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e};
+const LB=(cls,txt,fn)=>{const b=LE('button',cls,txt);b.type='button';b.onclick=fn;return b};
+const LAND={hero:null,io:null,q:0};
+const go3D=()=>{menuSet(false);$('walk3d').click()};
+const LSVG={l:'<svg viewBox="0 0 16 30" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M14 1 2 15l12 14"/></svg>',r:'<svg viewBox="0 0 16 30" fill="none" stroke="currentColor" stroke-width="1.4"><path d="m2 1 12 14L2 29"/></svg>',
+ up:'<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 11 8 5l6 6"/></svg>',ig:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r=".9" fill="currentColor" stroke="none"/></svg>'};
+function landTo(id){const L=$('list'),t=$(id);if(!t)return;menuSet(false);if(id!=='lcol'&&L.classList.contains('coll'))colLeave();L.scrollTo({top:Math.max(0,t.offsetTop-L.querySelector('header').offsetHeight+1),behavior:LRM?'auto':'smooth'})}
+function landSec(M,id,cls,title){const s=LE('section','lsec'+(cls?' '+cls:''));s.id=id;const n=LE('div','lin');s.append(n);if(title)n.append(LE('h2','lh rv',title));M.append(s);return n}
+const landWhole=a=>a&&a.img&&a.img.length&&!a.demo&&!a.guest&&!a.gen;
+// the top: the user's photograph of Anjaan Vivek with a visitor beside The Surya (12 Dec 2026), drawing a little closer very slowly; the
+// name, the line and the two ways in beside it, on the hall's deep blue
+const LEXHIBIT='https://res.cloudinary.com/wbwvb4sk/image/upload/v1797025510/WhatsApp_Image_2026-12-12_at_03.13.00.jpg'; // visitors at one of his exhibitions (the user's photo, 12 Dec 2026): Exhibit with us
+const LPHOTO='https://res.cloudinary.com/wbwvb4sk/image/upload/v1792314433/WhatsApp_Image_2026-10-18_at_2.36.06_PM.jpg';
+function landHero(M){const H=LE('section');H.id='lhero';LAND.hero=H;H.setAttribute('aria-label','Anjaan’s Art House');
+ const ph=LE('div','ph'),im=LE('img');im.alt='Anjaan Vivek with a visitor, beside his painting The Surya';im.decoding='async';im.fetchPriority='high';im.sizes='(max-width:760px) 100vw, 66vw';
+ im.onload=()=>im.classList.add('ok');im.onerror=()=>im.classList.add('ok');im.srcset=[900,1400,2000,2800].map(w=>opt(LPHOTO,w)+' '+w+'w').join(', ');im.src=opt(LPHOTO,1400);ph.append(im);
+ const tx=LE('div','tx'),go=LE('div','go');tx.append(LE('p','eye','Original paintings by '+ARTIST.name),LE('h1',null,'Anjaan’s Art House'),LE('p','tag','A place where art is not only seen, but experienced.'));
+ if(!NO3D)go.append(LB('lbtn','Enter the gallery',go3D));go.append(LB(NO3D?'lbtn':'lbtn line','See all paintings',()=>colOpen('')));tx.append(go);H.append(tx,ph);M.append(H)}
+// a slider: arrows beside it, dots under it, a swipe or a drag; it moves on by itself every 8 seconds while on screen (not under the pointer)
+function landSlider(n,slides){const w=LE('div','sw rv'),vp=LE('div','vp'),tr=LE('div','tr');slides.forEach(s=>tr.append(s));vp.append(tr);w.append(vp);n.append(w);
+ let k=0,el=0,hold=false;const D=[];
+ const to=j=>{k=(j+slides.length)%slides.length;tr.style.transform='translateX('+(-100*k)+'%)';D.forEach((d,i)=>{d.classList.toggle('on',i===k);d.setAttribute('aria-current',i===k)});slides.forEach((s,i)=>{s.inert=i!==k;s.setAttribute('aria-hidden',i!==k)});el=0};
+ if(slides.length>1){const pv=LB('ar pv','',()=>to(k-1)),nx=LB('ar nx','',()=>to(k+1));pv.innerHTML=LSVG.l;nx.innerHTML=LSVG.r;pv.setAttribute('aria-label','Previous');nx.setAttribute('aria-label','Next');w.append(pv,nx);
+  const dots=LE('div','dots');slides.forEach((s,i)=>{const d=LB('','',()=>to(i));d.setAttribute('aria-label',String(i+1));dots.append(d);D.push(d)});w.append(dots);
+  w.onpointerenter=e=>{if(e.pointerType==='mouse')hold=true};w.onpointerleave=()=>hold=false;w.addEventListener('focusin',()=>hold=true);w.addEventListener('focusout',()=>hold=false);
+  let sx=null,sy=0,moved=false;vp.addEventListener('pointerdown',e=>{sx=e.clientX;sy=e.clientY;moved=false});
+  vp.addEventListener('pointerup',e=>{if(sx==null)return;const dx=e.clientX-sx;if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(e.clientY-sy)){moved=true;to(k+(dx<0?1:-1))}sx=null});vp.addEventListener('pointercancel',()=>sx=null);
+  vp.addEventListener('click',e=>{if(moved){e.stopPropagation();e.preventDefault();moved=false}},true); // (a drag isn't a click on the painting)
+  setInterval(()=>{if(LRM||hold||!listOpen||$('list').hidden||document.hidden)return;const r=w.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;el+=500;if(el>=8000)to(k+1)},500)}
+ to(0)}
+// a painting on a light wall, whole and as it is; a click opens it
+function landPic(a,cls){const p=LB('pic'+(cls?' '+cls:''),'',()=>show(a.i)),im=LE('img');im.alt=a.t;im.loading='lazy';im.decoding='async';im.draggable=false;im.src=opt(a.img[0],1000);p.setAttribute('aria-label',a.t);p.append(im);return p}
+const landYears=L=>{const y=L.map(a=>parseInt(a.y,10)).filter(Boolean);if(!y.length)return '';const lo=Math.min(...y),hi=Math.max(...y);return lo===hi?String(lo):lo+'–'+hi};
+const landMeta=parts=>{const p=LE('p','meta');parts.filter(Boolean).forEach(t=>p.append(LE('span',null,String(t))));return p}; // (each part on its own, so each is translated)
+const landMat=a=>{const m=(a.mat||'').trim();return m?m.charAt(0).toUpperCase()+m.slice(1).toLowerCase():''};
+// on view: one slide for each collection, with where it hangs; View shows it in the collection below, the other walks you to it in 3D
+function landOn(M){const S=secOrder.filter(s=>!GUESTS.has(s)&&!GRANDS.has(s)&&secArt[s].some(landWhole));if(!S.length)return;const n=landSec(M,'lon','','On view');
+ const slides=S.map(s=>{const L=secArt[s].filter(a=>!a.demo&&!a.guest),W=L.filter(landWhole),lead=W.find(a=>a.t===FINALE)||W[0],f=LE('div','sld'),p=LE('div','pan');
+  const h=ONE&&HALLS.length>1&&lead.rmo?hallOf(lead):null,rm=h&&h.room?(h.r.name||T('Room')+' '+ROMAN[h.room-1]):'';
+  p.append(LE('h3',null,SECS[s]),landMeta([L.length+' '+(L.length>1?'works':'work'),landYears(L),rm]));
+  const names=[...new Set(L.map(a=>a.t))],shown=names.slice(0,names.length>3?2:3),more=L.filter(a=>!shown.includes(a.t)).length;
+  p.append(LE('p','d','Includes '+shown.join(', ')+(more?' and '+more+' more.':'.')));
+  const ac=LE('div','acts');ac.append(LB('lbtn','View',()=>landSeries(s)));if(!NO3D)ac.append(LB('lbtn line','See it on the wall',()=>{go3D();setTimeout(()=>jumpTo(lead.i),80)}));p.append(ac);
+  f.append(landPic(lead),p);return f});
+ landSlider(n,slides)}
+// the collection, showing one series
+function landSeries(s){const bar=$('lbar');if(!bar)return;Object.keys(LF).forEach(k=>LF[k]=typeof LF[k]==='boolean'?false:'');bar.querySelector('#lq').value='';bar.querySelectorAll('.chip').forEach(c=>c.classList.remove('on'));
+ bar.querySelectorAll('select').forEach(x=>{x.value=x.getAttribute('aria-label')==='All series'?String(s):''});LF.ser=String(s);colOpen('')}
+// in focus: paintings with a story (the full story first, else the short note), one at a time on charcoal
+function landFocus(M){const tx=a=>{if(a.story){const d=document.createElement('div');safeHTML(a.story,d);return d.textContent.replace(/\s+/g,' ').trim()}return (a.b||[]).map(b=>b.p).join(' ').replace(/\s+/g,' ').trim()};
+ const ord=secOrder.flatMap(s=>GUESTS.has(s)||GRANDS.has(s)?[]:secArt[s]).filter(landWhole),fin=ord.find(a=>a.t===FINALE);
+ const L=[...(fin?[fin]:[]),...ord.filter(a=>a!==fin&&a.story),...ord.filter(a=>a!==fin&&!a.story)].filter(a=>tx(a).length>60).slice(0,6);if(!L.length)return;
+ const n=landSec(M,'lfocus','','In focus');
+ landSlider(n,L.map(a=>{const f=LE('div','sld'),p=LE('div','pan');let t=tx(a);if(t.length>260)t=t.slice(0,250).replace(/\s+\S*$/,'')+'…';
+  p.append(LE('h3',null,a.t),landMeta([ARTIST.name,a.y,landMat(a)]),LE('p','d',t));const ac=LE('div','acts');ac.append(LB('lbtn','Explore',()=>show(a.i)));p.append(ac);
+  f.append(landPic(a),p);return f}))}
+function landColHead(m){const h=LE('div');h.id='lchd';m.append(h)} // (filled by colHead: All paintings, or an artist's page)
+// ---- the current exhibition (12 Dec 2026, the user's idea): each artist and one painting on the front page; the photo gives way to the
+// painting on hover (on a phone, as the card reaches the middle of the screen), and a click opens the artist's page with all their work.
+// The founder's card shows The Eravat, the user's choice. Then "See all paintings" opens the whole collection, as a page of its own.
+const XPICK='The Eravat',XDEF={who:'a'};
+const xSrc=(a,w)=>a.img&&a.img.length?opt(a.img[0],w):a.ph?a.ph.toDataURL('image/jpeg',.85):'';
+function xArtists(){const own=ART.filter(a=>landWhole(a)),lead=own.find(a=>a.t===XPICK)||own.find(a=>a.t===FINALE)||own[0];
+ const X=[];if(lead)X.push({who:'a',name:ARTIST.name,photo:opt(ARTIST.portrait,900),art:lead,title:ARTISTS?'The Founder’s Collection':'The inaugural exhibition',
+  sub:ARTIST.place,dates:ARTISTS?'':'Until '+new Date(GRAND_FROM+'T12:00:00Z').toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'}),n:own.length,
+  bio:(ARTIST.bio||[])[0]||''});
+ GRD.slice().sort((p,q)=>(p.bay||99)-(q.bay||99)).forEach(e=>{const L=secArt[e.sec]||[],a=L.find(x=>x.t===e.finale)||L[0],ph=e.photo?opt(e.photo,900):e.demo&&artistPhoto(e)?artistPhoto(e).toDataURL('image/jpeg',.85):'';
+  if(a&&ph)X.push({who:String(e.sec),name:e.artist,photo:ph,art:a,title:e.title||'',sub:e.from||'',dates:e.dates||'',n:L.length,bio:(e.statement||[])[0]||''})});return X}
+// one artist's card: their painting fills it, their photo in the corner; the photo fades and the painting shows itself complete
+function xCard(x){const b=LE('div','xb'),r=LB('xr','',()=>colOpen(x.who)),pa=LE('span','xa'),pp=LE('span','xp'),ia=LE('img'),ip=LE('img');
+ r.setAttribute('aria-label',x.name+': '+x.art.t+'. Open the exhibition');
+ [[ia,xSrc(x.art,1400),x.art.t],[ip,x.photo,x.name]].forEach(([im,s,alt])=>{im.className='ld';im.alt=alt;im.decoding='async';im.draggable=false;im.onload=()=>im.classList.remove('ld');im.src=s});
+ // at rest the painting is drawn up to fill the card (a little cropped); on the reveal it returns to its own size, whole
+ const pr=x.art.wi&&x.art.hi?x.art.wi/x.art.hi:1,dw=Math.min(.88,.88*pr),dh=dw/pr;ia.style.setProperty('--cv',(Math.max(1/dw,1/dh)*1.01).toFixed(3));
+ pa.append(ia);pp.append(ip);const cl=LE('span','xc');cl.append(pa);r.append(cl,pp);
+ const cap=LE('div','xcap'),w1=LE('span','w1'),w2=LE('span','w2');w1.append(LE('b',null,x.name),LE('small',null,[x.title,x.n+' '+(x.n>1?'works':'work')].filter(Boolean).join(' · ')));
+ w2.append(LE('b',null,x.art.t),LE('small',null,[x.art.y,landMat(x.art)].filter(Boolean).join(' · ')));cap.append(w1,w2);
+ const h=LE('p','xhint');h.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3v10.5l-2.3-2.2a1.6 1.6 0 0 0-2.3 2.3L9.5 19a6 6 0 0 0 4.3 2H15a5 5 0 0 0 5-5v-4.5a1.5 1.5 0 0 0-3 0V11a1.5 1.5 0 0 0-3 0v-.5a1.5 1.5 0 0 0-3 0V3a1.5 1.5 0 0 0-3 0z"/></svg>';
+ h.append(LE('span',null,COARSE?'Scroll to see the painting':'Hover to see the painting'));const f=LE('div','xfoot');f.append(h,LB('xgo','Enter the exhibition →',()=>colOpen(x.who)));b.append(r,cap,f);
+ // phones have no hover: the painting shows itself as the card reaches the middle of the screen, and goes back as it leaves
+ if(COARSE&&'IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.forEach(e=>{clearTimeout(b._t);if(e.isIntersecting)b._t=setTimeout(()=>{r.classList.add('rev');b.classList.add('rv2')},LRM?0:600);else{r.classList.remove('rev');b.classList.remove('rv2')}}),{root:$('list'),rootMargin:'-35% 0px -35% 0px',threshold:0});io.observe(r)}
+ return b}
+function landExh(M){const X=xArtists();if(!X.length)return;const n=landSec(M,'lexh','','Current exhibition');
+ const ey=LE('p','ey rv');ey.append(LE('span',null,'Now showing'));if(X[0].dates&&X.length===1){ey.append(' · ');ey.append(LE('span',null,X[0].dates))}n.append(ey);
+ const g=LE('div','xg'+(X.length===1?' one':''));X.forEach(x=>{const c=xCard(x);c.classList.add('rv');g.append(c)});n.append(g);
+ const a=LE('div','xall rv');a.append(LB('lbtn','See all paintings',()=>colOpen('')));n.append(a)}
+// the collection as a page of its own: every painting (who ''), or one artist's ('a' for the founder, else a guest's series number)
+let LWHO='',COLH=false;
+function colOpen(who){const L=$('list');LWHO=who||'';menuSet(false);L.classList.add('coll');colHead();listFilter();landReveal();L.scrollTop=0;
+ if(!COLH){try{history.pushState({coll:1},'');COLH=true}catch(e){}}}
+function colClose(back){const L=$('list');if(!L.classList.contains('coll'))return;if(COLH&&!back){COLH=false;try{history.back();return}catch(e){}}COLH=false;
+ L.classList.remove('coll');LWHO='';Object.keys(LF).forEach(k=>LF[k]=typeof LF[k]==='boolean'?false:'');const bar=$('lbar');if(bar){bar.querySelector('#lq').value='';bar.querySelectorAll('select').forEach(s=>s.value='');bar.querySelectorAll('.chip').forEach(c=>c.classList.remove('on'))}
+ listFilter();const t=$('lexh');L.scrollTop=t?Math.max(0,t.offsetTop-L.querySelector('header').offsetHeight+1):0}
+addEventListener('popstate',()=>{if($('list').classList.contains('coll')){COLH=false;colClose(true)}});
+function colLeave(){if(!$('list').classList.contains('coll'))return;if(COLH){COLH=false;try{history.go(-1)}catch(e){}}colClose(true)} // (the popstate that follows finds it closed)
+function colHead(){const H=$('lchd');if(!H)return;H.textContent='';const X=xArtists(),x=LWHO&&X.find(v=>v.who===LWHO);
+ H.append(LB('xback','← Back to the exhibition',()=>colClose()));
+ if(!x){H.append(LE('h2',null,'All paintings'),LE('p','lsub',FACTS));return}
+ const w=LE('div','xah'),im=LE('img'),t=LE('div');im.src=x.photo;im.alt=x.name;t.append(LE('span','ey',x.title),LE('h2',null,x.name),(()=>{const p=LE('p','sub');[x.sub,x.dates].filter(Boolean).forEach((s,k)=>{if(k)p.append(' · ');p.append(LE('span',null,s))});return p})());if(x.bio)t.append(LE('p','d',x.bio));
+ const ac=LE('div','acts');if(!NO3D)ac.append(LB('lbtn','Enter the gallery',()=>{go3D();setTimeout(()=>jumpTo(x.art.i),80)}));if(x.who==='a')ac.append(LB('lbtn line','About the artist',showArtist));if(X.length>1)ac.append(LB('lbtn line','See all paintings',()=>colOpen('')));t.append(ac);
+ w.append(im,t);H.append(w)}
+// at the house: commission, prints, buying, exhibiting (or finding a painting for your wall)
+function landHouse(M){const n=landSec(M,'lhouse','','At the house'),g=LE('div','cards');
+ const W=ART.filter(landWhole),pr=typeof PRA==='function'?PRA():[],card=(src,wall,lab,title,t,more,fn)=>{const c=LE('article','hc rv'),ph=LB('ph'+(wall?' wall':''),'',fn),im=LE('img');ph.tabIndex=-1;ph.setAttribute('aria-hidden','true');
+  im.src=src;im.alt='';im.loading='lazy';ph.append(im);const b=LE('div','bd');b.append(LE('p','lab',lab),LE('h3',null,title),LE('p','t',t),LB('more',more+' →',fn));c.append(ph,b);c.style.transitionDelay=g.children.length*80+'ms';g.append(c);return c};
+ const cw=W.find(a=>a.t===FINALE)||W[0];
+ const cc=card(CUSTOM.photo?opt(CUSTOM.photo,700):cw?opt(cw.img[0],700):'assets/hall-4-960.webp',!CUSTOM.photo&&!!cw,'Made for you','Commission a painting','A painting made for your wall and your story, by the artist.','Begin',showCustom);
+ if(CUSTOM.photo)cc.querySelector('img').style.objectPosition='60% 12%'; // (the photo is square: his hat and face kept whole in the wide frame)
+ if(pr.length)card(opt(pr[0].img[1],700),false,'Prints','Shop prints','Fine prints of the paintings, in three sizes, made to order.','Shop',()=>openShop());
+ const ut=W.find(a=>a.t==='Uttejana'); // (the user's choice for How buying works, 12 Dec 2026: filling the whole picture, as they asked)
+ card(ut?opt(ut.img[0],700):'assets/hall-4-960.webp',false,'For collectors','How buying works','From the first look to the day it hangs in your home, with a certificate of authenticity.','Read',()=>sheetOpen('buying'));
+ if(API){const ec=card(opt(LEXHIBIT,800),false,'For artists','Exhibit with us','Show your work in a hall of its own at Anjaan’s Art House.','Apply',applyOpen);ec.querySelector('img').style.objectPosition='52% 40%'}
+ else card('assets/hall-5-960.webp',false,'For your home','Find your painting','Tell us about your room, and we suggest the paintings that suit it.','Start',()=>FMP.show());
+ n.append(g)}
+// the artist: portrait, the first lines of the biography, the latest exhibitions; photos from exhibitions and the press, and the studio
+// film, once added in the admin
+function landArtist(M){const n=landSec(M,'lart','','The artist & founder');const pic=LE('div','pic'),im=LE('img');im.src=opt(ARTIST.portrait,900);im.alt=ARTIST.name;im.loading='lazy';pic.append(im);
+ const tx=LE('div','tx');tx.append(LE('h3',null,ARTIST.name),LE('p','place',ARTIST.place));
+ (ARTIST.bio||[]).slice(0,2).forEach(t=>tx.append(LE('p','bio',t)));
+ const ex=(ARTIST.exhibitions||[]).slice(0,3);if(ex.length){tx.append(LE('h4',null,'Exhibitions'));const ul=LE('ul');ex.forEach(t=>ul.append(LE('li',null,t)));tx.append(ul)}
+ tx.append(LB('lbtn','About the artist',showArtist));const g=LE('div','two rv');g.append(pic,tx);n.append(g);
+ const pr=(ARTIST.proof||[]).filter(p=>p&&p.img);
+ if(pr.length){n.append(LE('h4','ph4 rv','Exhibitions & press'));const s=LE('div','rv');s.id='lproof';
+  pr.forEach(p=>{const f=LE('figure'),i=LE('img');i.src=opt(p.img,700);i.alt=p.caption||'';i.loading='lazy';i.draggable=false;f.append(i);if(p.caption)f.append(LE('figcaption',null,p.caption));
+   if(p.link){f.style.cursor='pointer';f.onclick=()=>{if(!s.dataset.dragged)window.open(p.link,'_blank','noopener')}}s.append(f)});n.append(s);landDrag(s)}
+ if(ARTIST.video){const y=ARTIST.video.match(/(?:youtube\.com\/(?:watch\?(?:.*&)?v=|embed\/|shorts\/)|youtu\.be\/)([\w-]{11})/),v=LE('div','vcard rv');
+  if(y){v.style.backgroundImage='url(https://i.ytimg.com/vi/'+y[1]+'/hqdefault.jpg)';v.append(LB('play','Watch the film',()=>{const fr=LE('iframe');fr.src='https://www.youtube-nocookie.com/embed/'+y[1]+'?autoplay=1';fr.title=ARTIST.name;fr.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';fr.allowFullscreen=true;v.textContent='';v.append(fr)}))}
+  else{const a=LE('a','play','Watch the film');a.href=ARTIST.video;a.target='_blank';a.rel='noopener';v.append(a)}n.append(v)}}
+// a row of photos you can drag sideways with the mouse (a finger scrolls it anyway)
+function landDrag(s){let d=null;s.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse')return;d={x:e.clientX,l:s.scrollLeft};s.classList.add('drag');delete s.dataset.dragged});
+ s.addEventListener('pointermove',e=>{if(!d)return;const dx=e.clientX-d.x;if(Math.abs(dx)>4)s.dataset.dragged='1';s.scrollLeft=d.l-dx});
+ const up=()=>{if(!d)return;d=null;s.classList.remove('drag');setTimeout(()=>delete s.dataset.dragged,0)};s.addEventListener('pointerup',up);s.addEventListener('pointerleave',up)}
+// the gallery in 3D: a dark band with two views of the hall
+function land3D(M){if(NO3D)return;const s=LE('section');s.id='l3d';const n=LE('div','lin'),g=LE('div','two'),tx=LE('div','tx rv');s.append(n);n.append(g);
+ tx.append(LE('h2','lh','Experience the Art House'),LE('p','d','Step inside and stand before each painting as it hangs on the wall. Move at your own pace, and stop at any work to read its story.'),LB('lbtn','Step inside',go3D));
+ g.append(tx);M.append(s)} // (text and the button only: the user asked for the hall photos to come off, 12 Dec 2026)
+// the globe: where visitors are (by country, from their time zone), where the paintings went, and you
+function landGlobe(M){const s=LE('section');s.id='lglobe';const n=LE('div','lin');s.append(n);M.append(s);const tx=LE('div','tx rv');
+ tx.append(LE('h2','lh','Around the world'),LE('h3',null,'Open to the world, from Bhopal'),LE('p','d','Walk the gallery from any country. Every painting travels to its new home with its certificate.'));
+ const st=LE('ul','stats');['gNow','gMonth','gHomes'].forEach(id=>{const li=LE('li');li.id=id;li.hidden=true;st.append(li)});tx.append(st);
+ const lg=LE('ul','legend');[['gal','The gallery, Bhopal'],['now','Here right now'],['mon','Visited this month'],['home','Where our paintings live'],['you','You']].forEach(([k,t])=>{const li=LE('li');li.dataset.k=k;li.append(LE('i',k),t);if(k!=='gal')li.hidden=true;lg.append(li)});tx.append(lg);
+ const w=LE('div','gwrap rv'),c=LE('canvas'),tip=LE('div');c.id='gC';tip.id='gTip';c.setAttribute('role','img');c.setAttribute('aria-label','A globe of where the gallery’s visitors are, by country');
+ w.append(c,tip,LE('p','ghint',COARSE?'Swipe sideways to turn the globe':'Drag to turn the globe'));const g=LE('div','two');g.append(tx,w);n.append(g);GLOBE.init(c,tip,lg)}
+// collectors' words, one at a time (real buyers only: admin → Site → The gallery)
+function landWords(M){const W=HOUSE.words||[];if(!W.length)return;const n=landSec(M,'lwords','','From our collectors');
+ const st=LE('div','stage rv'),F=W.map(w=>{const f=LE('figure');f.append(LE('blockquote',null,'“'+w.quote+'”'),LE('figcaption',null,'— '+[w.name,w.place].filter(Boolean).join(', ')+(w.work?' · '+w.work:'')));st.append(f);return f});n.append(st);
+ const D=[];let k=0,el=0,hold=false;const to=j=>{k=(j+F.length)%F.length;F.forEach((f,i)=>f.classList.toggle('on',i===k));D.forEach((d,i)=>d.classList.toggle('on',i===k));el=0};
+ if(F.length>1){const c=LE('div','ctl'),dots=LE('div','dots'),pv=LB('ar','‹',()=>to(k-1)),nx=LB('ar','›',()=>to(k+1));pv.setAttribute('aria-label','Previous');nx.setAttribute('aria-label','Next');
+  F.forEach((f,i)=>{const d=LB('','',()=>to(i));d.setAttribute('aria-label',String(i+1));dots.append(d);D.push(d)});c.append(pv,dots,nx);n.append(c);
+  st.onpointerenter=()=>hold=true;st.onpointerleave=()=>hold=false;let sx=null;st.addEventListener('pointerdown',e=>sx=e.clientX);st.addEventListener('pointerup',e=>{if(sx!=null&&Math.abs(e.clientX-sx)>40)to(k+(e.clientX<sx?1:-1));sx=null});
+  setInterval(()=>{if(LRM||hold||!listOpen||document.hidden)return;const r=st.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;el+=500;if(el>=8000)to(k+1)},500)}
+ to(0)}
+function landTeam(M){const T_=HOUSE.team||[];if(!T_.length)return;const n=landSec(M,'lteam','','Who we are'),g=LE('div','ppl');
+ T_.forEach(p=>{const f=LE('figure','rv');if(p.photo){const i=LE('img');i.src=opt(p.photo,400);i.alt=p.name;i.loading='lazy';f.append(i)}else f.append(LE('i','ph0 notr',p.name.split(/\s+/).map(w=>w.charAt(0)).join('').slice(0,2).toUpperCase()));f.append(LE('b',null,p.name));if(p.role)f.append(LE('small',null,p.role));if(p.line)f.append(LE('p',null,p.line));g.append(f)});n.append(g)}
+const landLink=(t,href,cls)=>{const a=LE('a',cls||null,t);a.href=href;if(/^https?:/.test(href)){a.target='_blank';a.rel='noopener'}return a};
+// the foot: contact, registering as a collector, Instagram, the rest of the house; the logo, the policies
+function landFoot(M){const s=LE('footer'),n=LE('div','lin');s.id='lfoot';s.append(n);M.append(s);const cols=LE('div','cols');
+ const col=(h,items,cls)=>{items=items.filter(Boolean);if(!items.length)return;const c=LE('div','col'+(cls?' '+cls:''));if(h)c.append(LE('h6',null,h));c.append(...items);cols.append(c)};
+ col('Contact',[LB('l','Contact us',contactOpen),EMAIL&&landLink(EMAIL,'mailto:'+EMAIL,'plain'),PHONE&&landLink(PHONE,'tel:'+PHONE.replace(/[^\d+]/g,''),'plain'),WHATSAPP&&landLink('WhatsApp','https://wa.me/'+WHATSAPP,'plain'),HOUSE.address&&LE('p','addr',HOUSE.address)]);
+ col('For collectors',[LE('p',null,'Hear first about new paintings, exhibitions and private viewings.'),API?LB('lbtn','Register as a collector',()=>{showAdvisor();advOpen('col')}):LB('lbtn','Speak to an advisor',()=>showAdvisor())]);
+ col('The house',[!NO3D&&LB('l','Enter the gallery',go3D),LB('l','Shop prints',()=>openShop()),LB('l','Commission a painting',showCustom),LB('l','How buying works',()=>sheetOpen('buying')),API&&LB('l','Verify a certificate',()=>sheetOpen('verify')),API&&LB('l','Exhibit with us',applyOpen)]);
+ col('Follow us',[ARTIST.instagram&&(()=>{const a=landLink('','https://www.instagram.com/'+ARTIST.instagram,'plain');a.innerHTML=LSVG.ig;a.append(LE('span',null,'@'+ARTIST.instagram));a.setAttribute('aria-label','Instagram');return a})(),LB('l','About the artist',showArtist),HOUSE.team.length&&LB('l','Who we are',teamOpen)],'soc');
+ n.append(cols);const base=LE('div','base'),lg=LE('div','lg'),lo=LE('img');lo.src='assets/logo-lockup-white.webp';lo.alt='Anjaan’s Art House';lg.append(lo,LE('span','notr','© '+new Date().getFullYear()+' '+(HOUSE.legal||'Anjaan’s Art House')+' · '+ARTIST.place+', India'));base.append(lg);
+ if(API){const nv=LE('nav');POLICIES.forEach(([u,t])=>nv.append(landLink(t,API+u)));base.append(nv)}n.append(base);
+ const up=LB('','',()=>$('list').scrollTo({top:0,behavior:LRM?'auto':'smooth'}));up.id='ltop';up.innerHTML=LSVG.up;up.setAttribute('aria-label','Back to the top');$('list').append(up)}
+// the menu: the whole page, every part of the house
+function landMenu(){const P=$('lmp');P.textContent='';const top=LE('div','mt'),x=LB('mx','',()=>menuSet(false));x.append(LE('span',null,'Close'),LE('b',null,'×'));top.append(LE('span',null,'Anjaan’s Art House'),x);
+ const g=LE('div','mg'),big=LE('div','big');big.append(LE('h6',null,'On this page'));
+ [['lexh','Current exhibition'],['lon','On view'],['lcol','All paintings'],['lhouse','At the house'],['l3d','Experience the Art House'],['lart','The artist & founder'],['lglobe','Around the world'],['lwords','From our collectors'],['lteam','Who we are'],['lfoot','Contact']].forEach(([id,t])=>{if($(id))big.append(LB('',t,()=>id==='lcol'?colOpen(''):landTo(id)))});
+ if(!NO3D){const go=LE('div','go');go.append(LB('lbtn','Enter the gallery',go3D));big.append(go)}
+ const col=(h,items)=>{const c=LE('div','col');c.append(LE('h6',null,h),...items.filter(Boolean));g.append(c)};g.append(big);
+ col('For collectors',[LB('','How buying works',()=>{menuSet(false);sheetOpen('buying')}),LB('','Speak to an advisor',()=>{menuSet(false);showAdvisor()}),API&&LB('','Register as a collector',()=>{menuSet(false);showAdvisor();advOpen('col')}),API&&LB('','Verify a certificate',()=>{menuSet(false);sheetOpen('verify')}),API&&landLink('See a sample certificate →',API+'/certificate/sample'),LB('','Your favourites',()=>{menuSet(false);openFavs()})]);
+ col('The house',[LB('','Shop prints',()=>{menuSet(false);openShop()}),LB('','Commission a painting',()=>{menuSet(false);showCustom()}),LB('','Find your painting',()=>{menuSet(false);FMP.show()}),LB('','About the artist',()=>{menuSet(false);showArtist()}),HOUSE.team.length&&LB('','Who we are',()=>{menuSet(false);teamOpen()}),API&&LB('','Exhibit with us',()=>{menuSet(false);applyOpen()}),LB('','Contact us',()=>{menuSet(false);contactOpen()}),ARTIST.instagram&&landLink('Instagram','https://www.instagram.com/'+ARTIST.instagram)]);
+ P.append(top,g);if(API){const pol=LE('nav','pol');POLICIES.forEach(([u,t])=>pol.append(landLink(t,API+u)));P.append(pol)}
+ P.onkeydown=e=>{if(e.key==='Escape'){e.stopPropagation();menuSet(false)}}}
+function menuSet(on){const P=$('lmp'),b=$('lmenu');if(!P||P.classList.contains('on')===on)return;P.classList.toggle('on',on);P.setAttribute('aria-hidden',!on);P.inert=!on;b.setAttribute('aria-expanded',on);
+ if(on){const x=P.querySelector('.mx');if(x)x.focus({preventScroll:true})}else if(P.contains(document.activeElement))b.focus({preventScroll:true})}
+// one place for everything that moves with the scroll (once a frame): the bar over the picture at the top, the picture's words fading,
+// the button back to the top
+function landScroll(){if(LAND.q)return;LAND.q=requestAnimationFrame(()=>{LAND.q=0;const L=$('list'),H=LAND.hero;if(!H||L.hidden)return;const st=L.scrollTop,hh=H.offsetHeight,hd=L.querySelector('header').offsetHeight;
+ L.classList.toggle('past',st>innerHeight*.9);
+ if(!LRM&&st<hh){const t=H.querySelector('.tx');t.style.transform='translate3d(0,'+(st*-.12).toFixed(1)+'px,0)';t.style.opacity=Math.max(0,1-st/(hh*.55)).toFixed(3)}})}
+// things come in as they reach the screen
+function landReveal(){const L=$('list'),els=L.querySelectorAll('.rv:not(.in)');if(LRM||!('IntersectionObserver' in window)){els.forEach(e=>e.classList.add('in'));return}
+ if(!LAND.io)LAND.io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');LAND.io.unobserve(e.target)}}),{root:L,rootMargin:'0px 0px -6% 0px',threshold:.06});els.forEach(e=>LAND.io.observe(e))}
+// a painting card leans toward the pointer, like a canvas tilted to the light
+function landTilt(root){if(COARSE||LRM)return;root.querySelectorAll('.card').forEach(c=>{const im=c.querySelector('img'),ph=c.querySelector('.ph');if(!im||!ph)return;
+ c.addEventListener('pointermove',e=>{const r=ph.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;im.style.setProperty('--ry',(x*9).toFixed(2)+'deg');im.style.setProperty('--rx',(-y*9).toFixed(2)+'deg')});
+ c.addEventListener('pointerleave',()=>{im.style.setProperty('--ry','0deg');im.style.setProperty('--rx','0deg')})})}
+// each time the page opens: the words at the top come in again
+function landOpen(){const H=LAND.hero;if(NO3D)$('walk3d').hidden=true;menuSet(false);if(!H)return;H.classList.remove('lit');void H.offsetWidth;requestAnimationFrame(()=>requestAnimationFrame(()=>H.classList.add('lit')));
+ landSizes()}
+function landSizes(){const L=$('list'),N=$('no3d');L.style.setProperty('--lh',L.querySelector('header').offsetHeight+'px');L.style.setProperty('--nh',(N.hidden?0:N.offsetHeight)+'px');landScroll()} // (the bar's height, and the no-3D note's)
+$('list').addEventListener('scroll',landScroll,{passive:true});$('lbrand').onclick=()=>{menuSet(false);colLeave();$('list').scrollTo({top:0,behavior:LRM?'auto':'smooth'})};
+$('lmenu').onclick=()=>menuSet(!$('lmp').classList.contains('on'));
+$('lsrch').onclick=()=>{colOpen('');setTimeout(()=>{const q=$('lq');if(q)q.focus({preventScroll:true})},LRM?0:700)};
+addEventListener('resize',()=>{if(listOpen)landSizes()});
+const GLOBE=(()=>{
+ // where the land is: 1.5° cells, 240 x 120 from 90°N, one bit each (from Natural Earth's public map, made once; Antarctica left out)
+ const LAND_B64='AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADofwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPj/n////2MAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAP/++f///x8AACABgGkAAOABAAAAAAAAAAAAAAAAWPw//v///wMAAD8AAAAAAAA4AAAAAAAAAAAAAAAHAMAB/P///w8AAAwAAAAAAAgwAAAAAAAAAAAAAAC8cxgDAP7//wcAAAAAAIAHAMD/DwD0AAAAAAAAAOACAAAAAPz//wcAAAAAAGAAAPz/AQAAAAAAAAAAAOA/Y7UDAPD/vwEAAAAAABjAwP//9z9AAAAAA4AAAED8A2P/AeD/fwMAAAAAABDg9v///z//HwCAAPj/A0/8X4PkB9j//wAAAPA/AADj/v///////wc9A/7///8Hwp6hB8D/DwAAAPj/Y+z//f//////////N/D///////+Bf+D/AQAAAP6/x/+//v//////////GP7//////7/wJ+AfAH4AAD5++P//////////////AOD//////8sCH8AfAAwAwL////////////////9/APz//////wNxDIAPAAAI8M////////////////8fAPjf/////wHwAwAOAAAA+M///////////////+ADAPAB+P///wHwMwAAAAAA+A////////////9/YhgAAIAC4P///wPgfwAAAAAQABf///////////8fAB4AACAAAP///x/ofwAAAAAwYMb///////////8PAB8AAAQAgP7////5/wEAAABMwOD///////////8DAA8AAAAAAPz////5/wcAAADs8P////////////8/AAcAAAAAAPj////7/wMAAADi+f////////////+/AAEAAAAAAPj/////jwAAAAAw/v////////////+/gAAAAAAAAOD/////Gw4AAACA//////////////8fAAAAAAAAAOD/////HxAAAACA//////////////8fAAAAAAAAAOD/////PwAAAACA//9P/vj///////8PAAAAAAAAAOD/////EwAAAACA//wHfPz////////HAAAAAAAAAOD/////AQAAAAD8g/EH8Pj////////gAAAAAAAAAOD///9/AAAAAAD8Aebn+fH//////z8AAAAAAAAAAOD///9/AAAAAAD8AGD+//H//////xpgAAAAAAAAAMD///8/AAAAAAD8AMT8//H/////fzggAAAAAAAAAID///8fAAAAAAAQdADs//v//////zE4AAAAAAAAAID///8fAAAAAACwfwBD/////////zA/AAAAAAAAAAD+//8HAAAAAAD4fwAA/////////0AHAAAAAAAAAAD8//8DAAAAAAD8/2OA/////////4EAAAAAAAAAAADo//8DAAAAAAD+/+///////////wEAAAAAAAAAAAD4/xkCAAAAAAD+//////z//////wEAAAAAAAAAAADYfwACAAAAAID///8///n//////wAAAAAAAAAAAACgfwAGAAAAAMD///9//8H//////wAAAAAAAAAAAAAgfwAAAAAAAMD///9//jPg////fwAAAAAAAAAAAAAAfgAAAAAAAOD//////H/A////PwEAAAAAAAAAAAAAfAAIAAAAAOD//////f/A/+//BwAAAAAAAAAAAAAAfDBwAAAAAOD/////+X8A/sN/AAAAAAAAAAAAAAAA+DgAAwAAAOD/////+T8A/oA/AwAAAAAAAAAAAAAA4B8AAAAAAOD/////8x8AfoB/AAMAAAAAAAAAAAAAgPwAAAAAAOD/////8wcAPgD+AAEAAAAAAAAAAAAAAPgBAAAAAOD/////7wEAHAD+AQEAAAAAAAAAAAAAAMAAAAAAAOD/////PwAAHAD8AQAAAAAAAAAAAAAAAICAAgAAAOD/////HwMAGADgAQ4AAAAAAAAAAAAAAADBfgAAAID//////wMAOABAAAAAAAAAAAAAAAAAAADy/wAAAID//////wEAKAAEAAwAAAAAAAAAAAAAAADw/wEAAAD//////wEAYAAIAAgAAAAAAAAAAAAAAADw/x8AAAB88P///wAAAIAZ4AAAAAAAAAAAAAAAAADg/z8AAAAAwP///wAAAAAbMAAAAAAAAAAAAAAAAADw/z8AAAAAgP//PwAAAAAWfCAAAAAAAAAAAAAAAAD4/z8AAAAAwP//HwAAAAAMficAAAAAAAAAAAAAAAD8//8BAAAAwP//DwAAAAAYPiAFAAAAAAAAAAAAAAD8//8DAAAAwP//BwAAAAA8vgEZAAAAAAAAAAAAAAD8//8/AAAAgP//BwAAAABwMBL+AAAAAAAAAAAAAAD8////AAAAAP//BwAAAABgAADwAQAAAAAAAAAAAAD4////AQAAAP//AwAAAADAAADiAwAAAAAAAAAAAAD4////AQAAAP7/AwAAAAAAHATwBgAAAAAAAAAAAADw////AAAAAP7/AwAAAAAAAAQADAAAAAAAAAAAAADw//9/AAAAAP7/BwAAAAAAAIAAAAAAAAAAAAAAAADg//9/AAAAAP7/BwAAAAAAAICHAAAAAAAAAAAAAADg//8/AAAAAP//BwEAAAAAANDHAAAAAAAAAAAAAADA//8/AAAAAP//hwMAAAAAAPjHAQAAAAAAAAAAAAAA//8/AAAAAP//4QEAAAAAAP7fAQAAAAAAAAAAAAAA/v8/AAAAAP//4AEAAAAAAP7/AwAAAAAAAAAAAAAA/v8fAAAAAP5/wEAAAAAAgP//BwAAAAAAAAAAAAAA/v8fAAAAAP7/4AAAAAAA4P//D0AAAAAAAAAAAAAA/v8DAAAAAPz/4AAAAAAA8P//HwAAAAAAAAAAAAAA/v8AAAAAAPx/YAAAAAAA8P//PwAAAAAAAAAAAAAA/v8AAAAAAPw/AAAAAAAA+P//PwAAAAAAAAAAAAAA/v8AAAAAAPw/AAAAAAAA8P//PwAAAAAAAAAAAAAA/38AAAAAAPgfAAAAAAAA4P//PwAAAAAAAAAAAAAA/z8AAAAAAPAPAAAAAAAA4P//PwAAAAAAAAAAAAAA/x8AAAAAAPAHAAAAAAAA4B/+PwAAAAAAAAAAAAAA/w8AAAAAAPABAAAAAAAA4AP0HwAAAAAAAAAAAAAA/wMAAAAAAAAAAAAAAAAAAADwDwAIAAAAAAAAAACA/wMAAAAAAAAAAAAAAAAAAADgDwAQAAAAAAAAAACA/wEAAAAAAAAAAAAAAAAAAADAAgBwAAAAAAAAAACAfwAAAAAAAAAAAAAAAAAAAAAAAAAwAAAAAAAAAACAHwAAAAAAAAAAAAAAAAAAAAAABwAQAAAAAAAAAACAPwAAAAAAAAAAAAAAAAAAAAAABgAMAAAAAAAAAACADwAAAAAAAAAAAAAAAAAAAAAAAAADAAAAAAAAAACABwAAAAAAAAAAAAAAAAAAAAAAAIADAAAAAAAAAADADwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADABwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADAAwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACAAwEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACAAwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAHAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA';
+ const D2R=Math.PI/180,BH=[23.26,77.41]; // Bhopal
+ let cv=null,g=null,tip=null,lg=null,W=0,Hh=0,R=0,cx=0,cy=0,dpr=1,dots=null,BHV=null,lon0=60*D2R,lat0=18*D2R,vx=0,vy=0,drag=null,lastAct=0,vis=false,raf=0,lastT=0,data=null,me=null,arcs=[],homes=[],born=0,poll=0,tipK='',HIT=[],cl=1,sl=0,ct=1,stt=0,counted=false;
+ const vec=(lat,lon)=>{const p=lat*D2R,l=lon*D2R,c=Math.cos(p);return [c*Math.sin(l),Math.sin(p),c*Math.cos(l)]};
+ const clampLat=v=>Math.max(-.35,Math.min(1.05,v));
+ const pr=v=>{const x1=v[0]*cl-v[2]*sl,z1=v[0]*sl+v[2]*cl;return [x1,v[1]*ct-z1*stt,v[1]*stt+z1*ct]}; // as seen: z > 0 faces you
+ function build(){const b=atob(LAND_B64),out=[];for(let r=0;r<120;r++){const lat=90-(r+.5)*1.5,st=Math.max(1,Math.round(1/Math.cos(lat*D2R)));for(let c=0;c<240;c+=st){const i=r*240+c;if(b.charCodeAt(i>>3)>>(i&7)&1)out.push(...vec(lat,-180+(c+.5)*1.5))}}dots=new Float32Array(out)}
+ function arcOf(a,b){const om=Math.acos(Math.max(-1,Math.min(1,a[0]*b[0]+a[1]*b[1]+a[2]*b[2]))),N=48,p=new Float32Array((N+1)*3),s=Math.sin(om);
+  for(let i=0;i<=N;i++){const t=i/N,k1=s<1e-4?1-t:Math.sin((1-t)*om)/s,k2=s<1e-4?t:Math.sin(t*om)/s,L=1+(.035+.22*om/Math.PI)*Math.sin(Math.PI*t);p[i*3]=(a[0]*k1+b[0]*k2)*L;p[i*3+1]=(a[1]*k1+b[1]*k2)*L;p[i*3+2]=(a[2]*k1+b[2]*k2)*L}return {p,om}}
+ function line(G,p,upto){let on=false;const n=Math.floor((p.length/3-1)*upto);for(let i=0;i<=n;i++){const v=pr([p[i*3],p[i*3+1],p[i*3+2]]),see=v[2]>0||v[0]*v[0]+v[1]*v[1]>1;const X=cx+R*v[0],Y=cy-R*v[1];if(!see){on=false;continue}if(on)G.lineTo(X,Y);else{G.moveTo(X,Y);on=true}}}
+ function draw(t){if(!W)return;const G=g,now=t/1000;G.setTransform(dpr,0,0,dpr,0,0);G.clearRect(0,0,W,Hh);cl=Math.cos(lon0);sl=Math.sin(lon0);ct=Math.cos(lat0);stt=Math.sin(lat0);HIT=[];
+  let gr=G.createRadialGradient(cx,cy,R*.92,cx,cy,R*1.24);gr.addColorStop(0,'rgba(201,164,106,.18)');gr.addColorStop(1,'rgba(201,164,106,0)');G.fillStyle=gr;G.beginPath();G.arc(cx,cy,R*1.24,0,7);G.fill();
+  gr=G.createRadialGradient(cx-R*.38,cy-R*.42,R*.08,cx,cy,R);gr.addColorStop(0,'#24396f');gr.addColorStop(.62,'#132254');gr.addColorStop(1,'#0a1333');G.fillStyle=gr;G.beginPath();G.arc(cx,cy,R,0,7);G.fill();G.strokeStyle='rgba(201,164,106,.38)';G.lineWidth=1;G.stroke();
+  const s=Math.max(.8,R*.0058),P=[new Path2D(),new Path2D(),new Path2D()];
+  for(let i=0;i<dots.length;i+=3){const x=dots[i],y=dots[i+1],z=dots[i+2],x1=x*cl-z*sl,z1=x*sl+z*cl,Z=y*stt+z1*ct;if(Z<=0)continue;const X=cx+R*x1,Y=cy-R*(y*ct-z1*stt),k=Z>.5?0:Z>.22?1:2;P[k].moveTo(X+s,Y);P[k].arc(X,Y,s,0,6.2832)}
+  G.fillStyle='rgba(226,194,132,.95)';G.fill(P[0]);G.fillStyle='rgba(226,194,132,.62)';G.fill(P[1]);G.fillStyle='rgba(226,194,132,.3)';G.fill(P[2]);
+  // where the paintings went: gold lines from Bhopal, drawn in one after another, a glint travelling along each
+  if(arcs.length){G.lineWidth=1.4;arcs.forEach((a,i)=>{const u=LRM||!born?1:Math.max(0,Math.min(1,(t-born-i*220)/1700)),e=1-Math.pow(1-u,3);if(e<=0)return;G.strokeStyle='rgba(223,190,128,.85)';G.beginPath();line(G,a.p,e);G.stroke();
+   const end=pr(a.b);if(e>=1&&end[2]>0){const X=cx+R*end[0],Y=cy-R*end[1];G.fillStyle='#e6c88c';G.beginPath();G.arc(X,Y,2.6,0,7);G.fill();HIT.push({k:'h'+i,x:X,y:Y,r:4,b:a.title||a.city,l:T('Lives in')+' '+a.city})}
+   if(e>=1&&!LRM){const q=(now*.22+i*.37)%1,j=Math.floor(q*(a.p.length/3-1)),v=pr([a.p[j*3],a.p[j*3+1],a.p[j*3+2]]);if(v[2]>0||v[0]*v[0]+v[1]*v[1]>1){const X=cx+R*v[0],Y=cy-R*v[1],gg=G.createRadialGradient(X,Y,0,X,Y,7);gg.addColorStop(0,'rgba(255,236,196,.95)');gg.addColorStop(1,'rgba(255,236,196,0)');G.fillStyle=gg;G.beginPath();G.arc(X,Y,7,0,7);G.fill()}}})}
+  // visitors: this month (soft) and right now (bright, with a ring going out)
+  if(data)data.pts.forEach((p,i)=>{const v=pr(p.v);if(v[2]<=.02)return;const X=cx+R*v[0],Y=cy-R*v[1],a=Math.min(1,v[2]*2.4);let r=0;
+   if(p[3]){r=Math.min(11,2.4+Math.sqrt(p[3])*1.15);G.fillStyle='rgba(239,233,221,'+(.3*a).toFixed(3)+')';G.beginPath();G.arc(X,Y,r,0,7);G.fill()}
+   if(p[2]){const ph=LRM?.35:(now*.55+i*.29)%1;G.strokeStyle='rgba(255,246,228,'+((1-ph)*.8*a).toFixed(3)+')';G.lineWidth=1.3;G.beginPath();G.arc(X,Y,3.4+ph*17,0,7);G.stroke();G.fillStyle='rgba(255,248,234,'+a.toFixed(3)+')';G.beginPath();G.arc(X,Y,3.4,0,7);G.fill();r=Math.max(r,4)}
+   HIT.push({k:'p'+p[4],x:X,y:Y,r,b:p[4],l:[p[2]?p[2]+' '+T('here now'):'',p[3]?p[3]+' '+T('this month'):''].filter(Boolean).join(' · ')})});
+  // you, and a dotted line from the gallery to you
+  if(me){const v=pr(me.v);if(me.arc){G.setLineDash([2,5]);G.lineDashOffset=LRM?0:-now*14;G.strokeStyle='rgba(143,211,255,.6)';G.lineWidth=1.2;G.beginPath();line(G,me.arc.p,1);G.stroke();G.setLineDash([])}
+   if(v[2]>0){const X=cx+R*v[0],Y=cy-R*v[1];G.strokeStyle='rgba(143,211,255,.95)';G.lineWidth=1.6;G.beginPath();G.arc(X,Y,6,0,7);G.stroke();const nb=!me.arc,lx=nb?X-10:X+10,ly=nb?Y+18:Y-8;G.textAlign=nb?'right':'left';G.font='500 11px Inter,system-ui,sans-serif';G.lineJoin='round';G.lineWidth=3;G.strokeStyle='rgba(10,19,51,.85)';G.strokeText(T('You'),lx,ly);G.fillStyle='rgba(143,211,255,.95)';G.fillText(T('You'),lx,ly);G.textAlign='left'; /* near the gallery (most visitors, in India): below and to the left, clear of its name */HIT.push({k:'me',x:X,y:Y,r:7,b:T('You'),l:me.label})}}
+  // the gallery: a gold star at Bhopal
+  {const v=pr(BHV);if(v[2]>0){const X=cx+R*v[0],Y=cy-R*v[1],a=Math.min(1,v[2]*2.2),pulse=LRM?0:Math.sin(now*2)*.15;const gg=G.createRadialGradient(X,Y,0,X,Y,20);gg.addColorStop(0,'rgba(255,220,150,'+(.55*a)+')');gg.addColorStop(1,'rgba(255,220,150,0)');G.fillStyle=gg;G.beginPath();G.arc(X,Y,20,0,7);G.fill();
+   const z=6.5*(1+pulse);G.fillStyle='rgba(246,222,170,'+a+')';G.beginPath();G.moveTo(X,Y-z*1.5);G.quadraticCurveTo(X,Y,X+z*1.5,Y);G.quadraticCurveTo(X,Y,X,Y+z*1.5);G.quadraticCurveTo(X,Y,X-z*1.5,Y);G.quadraticCurveTo(X,Y,X,Y-z*1.5);G.fill();
+   G.font='500 11px Inter,system-ui,sans-serif';G.lineJoin='round';G.lineWidth=3;G.strokeStyle='rgba(10,19,51,'+(.85*a)+')';G.strokeText(T('Anjaan’s Art House'),X+12,Y-12);G.fillStyle='rgba(246,226,184,'+a+')';G.fillText(T('Anjaan’s Art House'),X+12,Y-12);HIT.push({k:'bh',x:X,y:Y,r:9,b:T('Anjaan’s Art House'),l:'Bhopal, India'})}}
+  if(tipK)place()}
+ function place(){const h=HIT.find(x=>x.k===tipK);if(!h){tip.classList.remove('on');return}tip.style.left=h.x+'px';tip.style.top=h.y+'px'}
+ function hover(e,tap){const r=cv.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;let best=null,bd=1e9;for(const h of HIT){const d=Math.hypot(h.x-x,h.y-y);if(d<Math.max(15,h.r+8)&&d<bd){bd=d;best=h}}
+  if(!best){if(tipK){tipK='';tip.classList.remove('on')}return}if(tap&&tipK===best.k){tipK='';tip.classList.remove('on');return}
+  if(tipK!==best.k){tipK=best.k;tip.textContent='';tip.append(LE('b',null,best.b));if(best.l)tip.append(LE('span',null,best.l))}tip.classList.add('on');place()}
+ function frame(t){raf=0;if(!vis||document.hidden||!listOpen)return;const dt=Math.min(.05,(t-(lastT||t))/1000);lastT=t;let moving=!!drag;
+  if(!drag){if(Math.abs(vx)>.002||Math.abs(vy)>.002){lon0+=vx*dt;lat0=clampLat(lat0+vy*dt);const k=Math.pow(.05,dt);vx*=k;vy*=k;moving=true}else if(!LRM&&t-lastAct>2600){lon0-=.075*dt;lat0+=(18*D2R-lat0)*Math.min(1,dt*.6)}}
+  draw(t);if(!LRM||moving)raf=requestAnimationFrame(frame)}
+ const go=()=>{if(!raf&&vis&&W)raf=requestAnimationFrame(t=>{lastT=t;frame(t)})};
+ function count(li,to,fmt){if(LRM||counted){li.textContent=fmt(to);return}const t0=performance.now(),step=()=>{const u=Math.min(1,(performance.now()-t0)/1300),e=1-Math.pow(1-u,3);li.textContent=fmt(Math.round(to*e));if(u<1)requestAnimationFrame(step)};step()}
+ function stats(){const d=data||{now:0,month:0,countries:0},set=(id,on,to,fmt)=>{const li=$(id);li.hidden=!on;if(on)count(li,to,fmt)};
+  set('gNow',d.now>=2,d.now,n=>n+' people are in the gallery right now');
+  set('gMonth',d.month>=100,d.month,n=>n.toLocaleString('en-IN')+' visits from '+(d.countries===1?'1 country':d.countries+' countries')+' in the last 30 days');
+  const hc=new Set(homes.map(h=>h.city.toLowerCase())).size;set('gHomes',homes.length>=3,homes.length,n=>n+' paintings have found homes in '+(hc===1?'1 city':hc+' cities'));
+  const L=k=>lg.querySelector('[data-k="'+k+'"]');L('now').hidden=!d.now;L('mon').hidden=!d.month;L('home').hidden=homes.length<3;L('you').hidden=!me;counted=true}
+ async function load(){if(!API)return;try{const tz=Intl.DateTimeFormat().resolvedOptions().timeZone||'',r=await fetch(API+'/globe?tz='+encodeURIComponent(tz)),j=await r.json();if(!j||!j.ok)return;
+  j.pts.forEach(p=>p.v=vec(p[0],p[1]));data=j;if(j.me&&!me){const v=vec(j.me[0],j.me[1]);me={v,label:j.me[2]};const a=arcOf(BHV,v);if(a.om>10*D2R)me.arc=a}stats();draw(performance.now());go()}catch(e){}}
+ function size(){const r=cv.getBoundingClientRect();if(!r.width)return;dpr=Math.min(2,devicePixelRatio||1);W=r.width;Hh=r.height;cv.width=Math.round(W*dpr);cv.height=Math.round(Hh*dpr);R=Math.min(W,Hh)*.39;cx=W/2;cy=Hh/2;draw(performance.now())}
+ function init(c,t,l){cv=c;tip=t;lg=l;g=cv.getContext('2d');build();BHV=vec(BH[0],BH[1]);
+  homes=(HOUSE.homes||[]).filter(h=>h&&h.at&&h.city);if(homes.length>=3)arcs=homes.map(h=>{const a=arcOf(BHV,vec(h.at[0],h.at[1])),w=ART.find(x=>x.slug===h.work);return {p:a.p,b:vec(h.at[0],h.at[1]),title:w?w.t:'',city:h.city}});
+  new ResizeObserver(size).observe(cv);
+  new IntersectionObserver(es=>{vis=es[es.length-1].isIntersecting;if(!vis)return;if(!born)born=performance.now()+250;if(!poll){load();poll=setInterval(()=>{if(vis&&listOpen&&!document.hidden)load()},30000)}size();go()},{root:$('list'),threshold:.04}).observe(cv);
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden)go()});
+  cv.addEventListener('pointerdown',e=>{drag={id:e.pointerId,x:e.clientX,y:e.clientY,lon:lon0,lat:lat0,lx:e.clientX,ly:e.clientY,lt:performance.now(),m:0};try{cv.setPointerCapture(e.pointerId)}catch(_){}cv.classList.add('drag');vx=vy=0;lastAct=performance.now();go()});
+  cv.addEventListener('pointermove',e=>{if(drag&&e.pointerId===drag.id){const dx=e.clientX-drag.x,dy=e.clientY-drag.y,n=performance.now(),dt=Math.max(.008,(n-drag.lt)/1000);drag.m=Math.max(drag.m,Math.hypot(dx,dy));lon0=drag.lon-dx/R;lat0=clampLat(drag.lat+dy/R);vx=-(e.clientX-drag.lx)/R/dt;vy=(e.clientY-drag.ly)/R/dt;drag.lx=e.clientX;drag.ly=e.clientY;drag.lt=n;lastAct=n;if(e.pointerType==='mouse'&&tipK){tipK='';tip.classList.remove('on')}go();return}
+   if(e.pointerType==='mouse')hover(e)});
+  cv.addEventListener('pointerup',e=>{if(!drag)return;const tap=drag.m<6;if(performance.now()-drag.lt>90)vx=vy=0;drag=null;cv.classList.remove('drag');lastAct=performance.now();if(tap)hover(e,true);if(LRM){vx=vy=0}go()});
+  cv.addEventListener('pointercancel',()=>{drag=null;vx=vy=0;cv.classList.remove('drag')});cv.addEventListener('pointerleave',e=>{if(!drag&&e.pointerType==='mouse'&&tipK){tipK='';tip.classList.remove('on')}});
+  stats()}
+ return {init,land:()=>LAND_B64}})(); // (land: the same map, for How buying works' journey)
+function landFinish(M,m){const RN=['I','II','III','IV','V','VI','VII','VIII','IX','X','XI','XII','XIII','XIV','XV','XVI','XVII','XVIII','XIX','XX'];
+ m.querySelectorAll('h3').forEach((h,i)=>{h.dataset.n=RN[i]||String(i+1);h.classList.add('rv');const p=h.nextElementSibling;if(p&&p.tagName==='P')p.classList.add('rv')});
+ m.querySelectorAll('.grid').forEach(g=>[...g.children].forEach((c,i)=>{c.classList.add('rv');c.style.transitionDelay=(i%4)*70+'ms'}));
+ landTilt(m);landHouse(M);land3D(M);landArtist(M);landGlobe(M);landWords(M);landTeam(M);landFoot(M);landMenu();landReveal()}
 
 // ---- Prints: a shop of their own, apart from the originals (the user's wish: a print beside the original doesn't look right).
 // Each card shows the painting's second photo (the painting hung in a room). Three sizes, kept to the painting's shape:
@@ -3856,7 +4678,7 @@ cartBadge();
 if(QS.has('prints'))setTimeout(()=>{leaveIntro();openShop(QS.get('prints'))},0); // ?prints opens the shop; ?prints=<painting> opens that print
 // without 3D: a note above the list (and no way back into a walk that can't run); after a loss, a way to try again
 function no3dNote(lost){const n=$('no3d');n.hidden=false;n.querySelector('p').textContent=T(lost?'The 3D gallery stopped because this phone ran short of memory. Here is the collection as a list.':'This device can’t show the 3D gallery, so here is the whole collection as a list.');
- const b=n.querySelector('button');b.hidden=!lost;b.onclick=()=>location.reload();$('walk3d').hidden=true}
+ const b=n.querySelector('button');b.hidden=!lost;b.onclick=()=>location.reload();$('walk3d').hidden=true;if(listOpen)landOpen()}
 if(!NO3D)ren.domElement.addEventListener('webglcontextlost',e=>{e.preventDefault();if(NO3D)return;NO3D=true;if(started&&!listOpen)openList();no3dNote(true)});
 // at the lowest quality and still very slow: offer the list, once
 function slowOffer(){if(slowOffer.done)return;slowOffer.done=true;const t=document.createElement('div');t.id='slowT';

@@ -12,6 +12,7 @@ import { handle as artists } from "./artists";
 import { handle as trust } from "./trust";
 import { handle as match } from "./match";
 import { handle as admin } from "./admin";
+import { handle as globe } from "./globe";
 import { handle as sitecms, loadSite } from "./sitecms";
 import { site } from "./site";
 import { dbOn, migrate } from "./db";
@@ -22,13 +23,14 @@ const port = Number(process.env.PORT) || 2567;
 // and the buyer services: the enquiry form (enquiry.ts), Speak to an Advisor (advisor.ts), artists applying to exhibit (artists.ts),
 // certificates, their verification and deposits (trust.ts), "find your painting" with the gallery advisor (match.ts), and the admin panel (admin.ts)
 // with its Site section, where the paintings, rooms and the artist's text are edited, and the photos uploaded there (sitecms.ts)
+// and the landing page's globe of visitors by country (globe.ts)
 const httpServer = http.createServer((req, res) => {
   if (req.url === "/health") { res.writeHead(200, { "Content-Type": "text/plain" }); res.end("ok"); return }
   if (site(req, res)) return; // the website: the page, its assets and share pages (site.ts)
   if (req.url === "/") { res.writeHead(200, { "Content-Type": "text/plain" }); res.end("ok"); return } // (no website alongside: just alive)
   // without a database the buyer services answer "not set up" (live visitors, /matchmake, work without it)
   if (!dbOn() && req.method !== "OPTIONS" && !String(req.url).startsWith("/matchmake")) { res.writeHead(503, { "Content-Type": "application/json", "Access-Control-Allow-Origin": "*" }); res.end(JSON.stringify({ ok: false, error: "The gallery’s records are not set up yet (DATABASE_URL)." })); return }
-  sitecms(req, res).then(async done => done || admin(req, res)).then(async done => done || enquiry(req, res)).then(async done => done || advisor(req, res)).then(async done => done || artists(req, res)).then(async done => done || trust(req, res)).then(async done => done || match(req, res)).then(done => { if (!done && !res.headersSent) { res.writeHead(404); res.end() } }) // anything else: not found
+  sitecms(req, res).then(async done => done || admin(req, res)).then(async done => done || globe(req, res)).then(async done => done || enquiry(req, res)).then(async done => done || advisor(req, res)).then(async done => done || artists(req, res)).then(async done => done || trust(req, res)).then(async done => done || match(req, res)).then(done => { if (!done && !res.headersSent) { res.writeHead(404); res.end() } }) // anything else: not found
     .catch(err => { console.error("enquiry:", err); if (!res.headersSent) { res.writeHead(500); res.end() } });
 });
 

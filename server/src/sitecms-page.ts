@@ -41,6 +41,11 @@ td input,td select{width:100%;margin:0;font:inherit;font-size:14px;padding:6px 8
 .dlg .in{background:#fff;max-width:540px;width:100%;padding:22px;max-height:90vh;overflow:auto}.dlg h2{font:400 22px Georgia,serif;margin:0 0 8px}.dlg textarea{width:100%;font:inherit;padding:8px;border:1px solid var(--line)}
 .dlg ul{padding-left:18px;color:var(--warn);font-size:14px}.dlg .acts{display:flex;gap:10px;justify-content:flex-end;margin-top:14px}
 .toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 18px;font-size:14px;z-index:40;max-width:90vw}
+.plist{display:flex;flex-direction:column;gap:10px;margin:8px 0}.pcard{display:flex;gap:12px;background:#fff;border:1px solid var(--line);padding:10px;align-items:flex-start}
+.pcard .ph{width:96px;flex:none;display:flex;flex-direction:column;gap:6px}.pcard .ph img,.pcard .ph i{width:96px;height:96px;object-fit:cover;background:#efebe3;display:block}.pcard .ph label{font-size:12px;color:var(--gold);cursor:pointer;margin:0;text-align:center}.pcard .ph input{display:none}
+.pcard .f{flex:1;min-width:0}.pcard .f select{display:block;width:100%;font:15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;color:var(--ink);padding:9px 10px;border:1px solid var(--line);background:#fff;margin-top:4px}.pcard .f label{margin-top:6px}.pcard .f label:first-child{margin-top:0}.pcard .ops{display:flex;flex-direction:column;gap:4px}.pcard .ops button{border:1px solid var(--line);background:#fff;cursor:pointer;padding:4px 8px;font:inherit;font-size:13px}.pcard .ops button:disabled{opacity:.35;cursor:default}
+.pol{background:#fff;border:1px solid var(--line);padding:12px 14px;margin:10px 0}.pol h4{margin:0;font:400 17px Georgia,serif;display:flex;gap:12px;align-items:baseline;flex-wrap:wrap}.pol h4 a{font:13px -apple-system,sans-serif;color:var(--gold)}.pol h4 small{font:12px -apple-system,sans-serif;color:var(--soft)}
+.pol textarea{font:14px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
 body.noscroll{overflow:hidden}code{background:#efebe3;padding:1px 5px;font-size:13px}.nowrap{white-space:nowrap}
 `;
 
@@ -49,7 +54,7 @@ const $=s=>document.querySelector(s),E=s=>String(s==null?'':s).replace(/[&<>"']/
 const T=d=>new Date(d).toLocaleString('en-IN',{timeZone:'Asia/Kolkata',day:'numeric',month:'short',year:'numeric',hour:'numeric',minute:'2-digit'});
 const ROMAN=['I','II','III','IV','V','VI','VII','VIII','IX','X','XI','XII','XIII','XIV','XV','XVI','XVII','XVIII','XIX','XX'];
 const FIXED={'The World Frames':1,'The Golden Frames':1}; // (series the gallery recognises by name: their frames, the tribute note)
-let C=null,REV=0,TOKEN='',LIVE=null,VERS=[],EDIT=null,dirtyT=0,saving=false,pend=false,lastErr='',FQ='',FS='',FR='';
+let PT={},CT=[],C=null,REV=0,TOKEN='',LIVE=null,VERS=[],EDIT=null,dirtyT=0,saving=false,pend=false,lastErr='',FQ='',FS='',FR='';
 const opt=(v,t,cur)=>'<option value="'+E(v)+'"'+(String(v)===String(cur)?' selected':'')+'>'+E(t)+'</option>';
 const th=u=>!u?'':u.indexOf('/upload/')>=0?u.replace('/upload/','/upload/w_360,q_auto,f_auto/'):/^\/media\/\w+\.jpg$/.test(u)?u.replace(/\.jpg$/,'-s.jpg'):u;
 const pic=w=>w.img[0]?'<img loading="lazy" alt="" src="'+E(th(w.img[0]))+'">':'<i></i>';
@@ -77,7 +82,7 @@ function placeText(w){const r=roomOf(w),a=archOf(w);if(w.hide)return 'Hidden: no
 function toast(t){const d=document.createElement('div');d.className='toast';d.textContent=t;document.body.append(d);setTimeout(()=>d.remove(),4200)}
 
 // ---- loading and saving: the draft saves itself a moment after each change ----
-function take(j){C=j.content;REV=j.rev;TOKEN=j.token;LIVE=j.live;VERS=j.versions||[];$('#pv').href='/?draft='+encodeURIComponent(TOKEN)+'&live=off';status()}
+function take(j){C=j.content;if(j.policyText)PT=j.policyText;if(j.cities)CT=j.cities;REV=j.rev;TOKEN=j.token;LIVE=j.live;VERS=j.versions||[];$('#pv').href='/?draft='+encodeURIComponent(TOKEN)+'&live=off';status()}
 async function load(){const r=await fetch('/admin/site/data?key='+encodeURIComponent(K),{cache:'no-store'});const j=await r.json().catch(()=>({}));
  if(!r.ok||!j.ok){$('#state').textContent='Couldn’t load: '+(j.error||'please reload the page.');return}take(j);tab()}
 function status(t){const s=$('#state');if(t){s.textContent=t;return}
@@ -100,7 +105,7 @@ const curTab=()=>location.hash.slice(1)||'works';
 function tab(){const t=curTab();document.querySelectorAll('nav a[href^="#"]').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+t));
  document.querySelectorAll('main>section').forEach(s=>s.hidden=s.id!=='s-'+t);const on=document.querySelector('nav a.on');if(on)on.parentNode.scrollLeft=Math.max(0,on.offsetLeft-40);render(t)}
 addEventListener('hashchange',()=>{if(C)tab()});
-function render(t){if(!C)return;({works,rooms,series,artist,versions}[t]||works)()}
+function render(t){if(!C)return;({works,rooms,series,artist,house,versions}[t]||works)()}
 
 // ---- paintings ----
 function works(){$('#s-works').innerHTML='<h1>Paintings</h1><p>Click a painting to change its name, photos, details, story or where it hangs. Everything saves by itself as a draft; visitors see it once you press <b>Publish</b>.</p>'
@@ -125,7 +130,7 @@ function edRender(){const w=EDIT,a=archOf(w),home=C.rooms.find(x=>x.series.index
  +'<label>Medium<input data-f="mat" value="'+E(w.mat)+'" placeholder="For example: Acrylic on Canvas"></label>'
  +'<div class="row"><label>Status<select data-f="sold">'+opt('0','Available',w.sold)+opt('1','Sold',w.sold)+'</select></label>'
  +'<label class="chk"><input type="checkbox" data-f="show"'+(w.hide?'':' checked')+'> Show in the gallery</label></div>'
- +'<h3>Photos</h3><p class="hint">Photo 1 is the painting itself: it is what hangs on the wall. Photo 2 is the painting in a room: the Prints shop uses it. Big photos are made smaller before they upload.</p>'
+ +'<h3>Photos</h3><p class="hint">Photo 1 is the painting itself: it is what hangs on the wall. Photo 2 is the painting in a room: the Prints shop uses it. Add more for trust: a close-up of the signature, the back of the canvas, the texture of the paint. Visitors see every photo on the painting’s page. Big photos are made smaller before they upload.</p>'
  +'<div class="pics">'+w.img.map((u,i)=>'<figure><img alt="" src="'+E(th(u))+'"><figcaption>'+(i+1)+'</figcaption><div><button type="button" data-act="pl" data-i="'+i+'" title="Move earlier"'+(i?'':' disabled')+'>←</button><button type="button" data-act="pr" data-i="'+i+'" title="Move later"'+(i<w.img.length-1?'':' disabled')+'>→</button><button type="button" data-act="px" data-i="'+i+'" title="Remove this photo">✕</button></div></figure>').join('')
  +'<label class="add"><input type="file" accept="image/*" multiple data-up="w"><span>+ Add photos</span></label></div>'
  +'<p><button type="button" class="link" data-act="url">or add a photo by its web link</button></p>'
@@ -203,7 +208,56 @@ function artist(){const a=C.artist;$('#s-artist').innerHTML='<h1>About the artis
  +'<label>Biography <small>(leave an empty line between paragraphs)</small><textarea data-af="bio" rows="12">'+E(a.bio.join('\n\n'))+'</textarea></label>'
  +'<label>Education <small>(one per line)</small><textarea data-af="education" rows="3">'+E(a.education.join('\n'))+'</textarea></label>'
  +'<label>Exhibitions <small>(one per line, newest first)</small><textarea data-af="exhibitions" rows="5">'+E(a.exhibitions.join('\n'))+'</textarea></label>'
- +'<label>Press <small>(one per line)</small><textarea data-af="press" rows="3">'+E(a.press.join('\n'))+'</textarea></label></div>'}
+ +'<label>Press <small>(one per line)</small><textarea data-af="press" rows="3">'+E(a.press.join('\n'))+'</textarea></label>'
+ +'<h3>Exhibition &amp; press photos</h3><p class="hint">Photos from his exhibitions, newspaper cuttings, awards. They show under “About the Artist”, so a buyer can see that the exhibitions and press above are real. Add a caption to each, and a web link if the article is online.</p>'
+ +'<div class="plist">'+a.proof.map((x,i)=>'<div class="pcard" data-pr="'+i+'"><div class="ph"><img alt="" src="'+E(th(x.img))+'"></div><div class="f"><label>Caption<input data-prf="caption" value="'+E(x.caption)+'" placeholder="For example: At Jehangir Art Gallery, Mumbai, 2026"></label><label>Web link <small>(optional: the article online)</small><input data-prf="link" value="'+E(x.link)+'" placeholder="https://…"></label></div>'
+   +'<div class="ops"><button type="button" data-act="prup"'+(i?'':' disabled')+' title="Earlier">↑</button><button type="button" data-act="prdn"'+(i<a.proof.length-1?'':' disabled')+' title="Later">↓</button><button type="button" data-act="prx" title="Remove">✕</button></div></div>').join('')+'</div>'
+ +'<div class="pics"><label class="add"><input type="file" accept="image/*" multiple data-up="x"><span>+ Add photos</span></label></div><p class="hint" id="xupst"></p>'
+ +'<label>Video <small>(a YouTube link, for example the artist painting in his studio and talking about a work: nothing builds trust faster)</small><input data-af="video" value="'+E(a.video)+'" placeholder="https://www.youtube.com/watch?v=…"></label>'
+ +(a.video&&!/^https:\/\/\S+$/.test(a.video)?'<p class="warn">That doesn’t look like a web link: it should start with https://</p>':'')+'</div>'}
+document.addEventListener('input',e=>{const t=e.target,f=t.dataset.prf;if(!f)return;const i=+t.closest('[data-pr]').dataset.pr,x=C.artist.proof[i];if(x){x[f]=t.value;dirty()}});
+document.addEventListener('change',e=>{const t=e.target;if(t.dataset.up!=='x')return;uploadTo(t.files,u=>C.artist.proof.push({img:u,caption:'',link:''}),()=>{if(curTab()==='artist')artist()},$('#xupst'));t.value=''});
+
+// ---- the gallery: how to reach it, the business, its people, its collectors' words, its policies ----
+const POLS=[['privacy','Privacy policy'],['terms','Terms of sale'],['shipping','Shipping & delivery'],['returns','Returns & refunds']];
+const okMail=v=>/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v);
+function house(){const h=C.house,f=(k,l,ph,extra)=>'<label>'+l+'<input data-hf="'+k+'" value="'+E(h[k])+'"'+(ph?' placeholder="'+E(ph)+'"':'')+(extra||'')+'></label>';
+ let x='<h1>The gallery</h1><p>How visitors reach you, the business behind the gallery, its people, collectors’ words and the policies. Anything left empty is simply not shown to visitors.</p><div class="form">'
+ +'<h3>How to reach you</h3><p class="hint">Shown in “Contact us” and at the foot of every policy page. Use real details only.</p>'
+ +'<div class="row">'+f('email','Email','hello@…')+f('phone','Phone','+91 …')+f('whatsapp','WhatsApp number','country code and number, e.g. 91…',' inputmode="tel"')+'</div>'
+ +(h.email&&!okMail(h.email)?'<p class="warn">That email doesn’t look complete, so it isn’t shown yet.</p>':'')
+ +'<label>Address <small>(the studio or office, as it should appear)</small><textarea data-hf="address" rows="3">'+E(h.address)+'</textarea></label>'
+ +'<h3>The business</h3><p class="hint">For the policy pages: buyers and Razorpay look for who is selling. Ask your CA what to write here.</p>'
+ +'<div class="row">'+f('legal','Registered business name','')+f('gstin','GSTIN (if registered)','')+'</div>'
+ +'<div class="row">'+f('gName','Grievance Officer: name','')+f('gEmail','Grievance Officer: email','')+'</div>'
+ +'<h3>Who we are</h3><p class="hint">The people behind the gallery, each with a photo and a line about them: buyers trust a face. “Who we are” appears in the gallery’s menu once someone is added.</p>'
+ +'<div class="plist">'+h.team.map((p,i)=>'<div class="pcard" data-tm="'+i+'"><div class="ph">'+(p.photo?'<img alt="" src="'+E(th(p.photo))+'">':'<i></i>')+'<label><input type="file" accept="image/*" data-up="p">'+(p.photo?'Change photo':'+ Add photo')+'</label></div>'
+   +'<div class="f"><div class="row"><label>Name<input data-tf="name" value="'+E(p.name)+'"></label><label>Role<input data-tf="role" value="'+E(p.role)+'" placeholder="For example: Director, Gallery advisor"></label></div><label>About them <small>(a line or two)</small><textarea data-tf="line" rows="2">'+E(p.line)+'</textarea></label></div>'
+   +'<div class="ops"><button type="button" data-act="tmup"'+(i?'':' disabled')+' title="Earlier">↑</button><button type="button" data-act="tmdn"'+(i<h.team.length-1?'':' disabled')+' title="Later">↓</button><button type="button" data-act="tmx" title="Remove">✕</button></div></div>').join('')+'</div>'
+ +'<p><button type="button" class="btn ghost" data-act="tmadd">+ Add a person</button> <span class="hint" id="pupst"></span></p>'
+ +'<h3>Words from collectors</h3><p class="hint">Only real buyers, in their own words, and only with their permission. They show in “Who we are” and in “How buying works”. Never write one yourself: one invented review, once found out, undoes all the rest.</p>'
+ +'<datalist id="wlist">'+C.works.map(w=>'<option value="'+E(w.t)+'">').join('')+'</datalist>'
+ +'<div class="plist">'+h.words.map((w,i)=>'<div class="pcard" data-wd="'+i+'"><div class="f"><label>Their words<textarea data-wf="quote" rows="3">'+E(w.quote)+'</textarea></label><div class="row"><label>Name<input data-wf="name" value="'+E(w.name)+'" placeholder="As they agreed to be named"></label><label>City<input data-wf="place" value="'+E(w.place)+'"></label><label>Painting <small>(optional)</small><input data-wf="work" list="wlist" value="'+E(w.work)+'"></label></div></div>'
+   +'<div class="ops"><button type="button" data-act="wdup"'+(i?'':' disabled')+' title="Earlier">↑</button><button type="button" data-act="wddn"'+(i<h.words.length-1?'':' disabled')+' title="Later">↓</button><button type="button" data-act="wdx" title="Remove">✕</button></div></div>').join('')+'</div>'
+ +'<p><button type="button" class="btn ghost" data-act="wdadd">+ Add words from a collector</button></p>'
+ +'<h3>Where our paintings live</h3><p class="hint">Each painting sold, and the city it went to: a gold line from Bhopal on the globe in the landing page (the list view). The city only, never the buyer’s name, and only real sales. The lines show once there are 3 or more.</p>'
+ +'<datalist id="clist">'+CT.map(c=>'<option value="'+E(c)+'">').join('')+'</datalist>'
+ +'<div class="plist">'+(h.homes||[]).map((o,i)=>{const known=!o.city||CT.some(c=>c.toLowerCase()===o.city.trim().toLowerCase());return '<div class="pcard" data-hm="'+i+'"><div class="f"><div class="row"><label>Painting<select data-hmf="work"><option value="">Choose…</option>'+C.works.slice().sort((a,b)=>b.sold-a.sold).map(w=>'<option value="'+E(w.id)+'"'+(w.id===o.work?' selected':'')+'>'+E(w.t)+(w.sold?' (sold)':'')+'</option>').join('')+'</select></label><label>City<input data-hmf="city" list="clist" value="'+E(o.city)+'" placeholder="e.g. London, Mumbai, Dubai"></label></div>'
+   +(known?'':'<p class="warn">The globe doesn’t know this city: choose the nearest big city from the list.</p>')+'</div><div class="ops"><button type="button" data-act="hmx" title="Remove">✕</button></div></div>'}).join('')+'</div>'
+ +'<p><button type="button" class="btn ghost" data-act="hmadd">+ Add a painting’s home</button>'+((h.homes||[]).length&&(h.homes||[]).length<3?' <span class="hint">'+(3-(h.homes||[]).length)+' more before the lines show</span>':'')+'</p>'
+ +'<h3>Policies</h3><p class="hint">Privacy policy, terms of sale, shipping, and returns: buyers look for them, and Razorpay asks for them before it turns on payments. Each starts with a standard text written from how you work. <b>Have a lawyer or CA check them before the site goes public.</b> A line starting “## ” is a heading; a line starting “- ” is a list item. Your business details above are added at the foot of each page by themselves.</p>';
+ POLS.forEach(([k,t])=>{const own=!!h.policies[k];x+='<div class="pol"><h4>'+E(t)+' <a href="/'+k+'" target="_blank" rel="noopener">Open the page ↗</a><small>'+(own?'your own text':'the standard text')+'</small></h4>'
+  +'<textarea data-pf="'+k+'" rows="10">'+E(own?h.policies[k]:(PT[k]||''))+'</textarea>'+(own?'<p><button type="button" class="link" data-act="polstd" data-k="'+k+'">Back to the standard text</button></p>':'')+'</div>'});
+ x+='<p class="hint">The policy pages always show what is live: changes here appear on them after you publish.</p></div>';$('#s-house').innerHTML=x}
+document.addEventListener('input',e=>{const t=e.target,h=C&&C.house;if(!h)return;
+ if(t.dataset.hf){h[t.dataset.hf]=t.value;dirty()}
+ else if(t.dataset.tf){const p=h.team[+t.closest('[data-tm]').dataset.tm];if(p){p[t.dataset.tf]=t.value;dirty()}}
+ else if(t.dataset.wf){const w=h.words[+t.closest('[data-wd]').dataset.wd];if(w){w[t.dataset.wf]=t.value;dirty()}}
+ else if(t.dataset.hmf){const o=(h.homes||[])[+t.closest('[data-hm]').dataset.hm];if(o){o[t.dataset.hmf]=t.value;dirty()}}
+ else if(t.dataset.pf){const k=t.dataset.pf;h.policies[k]=t.value.trim()===(PT[k]||'').trim()?'':t.value;dirty()}});
+document.addEventListener('change',e=>{const t=e.target;if(t.dataset.hmf==='city'&&curTab()==='house')house()}); // (shows or hides the unknown-city note)
+document.addEventListener('change',e=>{const t=e.target;if(t.dataset.up!=='p')return;const i=+t.closest('[data-tm]').dataset.tm,p=C.house.team[i];if(!p)return;
+ uploadTo(t.files,u=>p.photo=u,()=>{if(curTab()==='house')house()},$('#pupst'));t.value=''});
 document.addEventListener('input',e=>{const t=e.target,f=t.dataset.af;if(!f)return;const a=C.artist,v=t.value;
  if(f==='bio')a.bio=v.split(/\n\s*\n/).map(x=>x.trim()).filter(Boolean);else if(f==='education'||f==='exhibitions'||f==='press')a[f]=v.split('\n').map(x=>x.trim()).filter(Boolean);else a[f]=v;dirty()});
 document.addEventListener('change',e=>{const t=e.target;if(t.dataset.up!=='a')return;uploadTo(t.files,u=>C.artist.portrait=u,()=>{if(curTab()==='artist')artist()},$('#aupst'));t.value=''});
@@ -249,6 +303,14 @@ document.addEventListener('click',async e=>{const b=e.target.closest('[data-act]
  else if(act==='sup'||act==='sdn'){const j=act==='sup'?si-1:si+1;[C.series[si],C.series[j]]=[C.series[j],C.series[si]];dirty();series()}
  else if(act==='sdel'){C.rooms.forEach(x=>x.series=x.series.filter(y=>y!==C.series[si].id));C.series.splice(si,1);dirty();series()}
  else if(act==='sadd'){const n=(prompt('Name of the new series')||'').trim();if(!n)return;C.series.push({id:newId('s',C.series),name:n});dirty();series()}
+ else if(act==='prup'||act==='prdn'||act==='prx'){const L=C.artist.proof,i=+b.closest('[data-pr]').dataset.pr;if(act==='prx'){if(!confirm('Remove this photo?'))return;L.splice(i,1)}else{const j=act==='prup'?i-1:i+1;[L[i],L[j]]=[L[j],L[i]]}dirty();artist()}
+ else if(/^(tm|wd)(up|dn|x)$/.test(act)){const tm=act.startsWith('tm'),L=tm?C.house.team:C.house.words,i=+b.closest(tm?'[data-tm]':'[data-wd]').dataset[tm?'tm':'wd'];
+  if(act.endsWith('x')){if(!confirm(tm?'Remove this person?':'Remove these words?'))return;L.splice(i,1)}else{const j=act.endsWith('up')?i-1:i+1;[L[i],L[j]]=[L[j],L[i]]}dirty();house()}
+ else if(act==='tmadd'){C.house.team.push({name:'',role:'',photo:'',line:''});dirty();house();const n=document.querySelectorAll('[data-tf="name"]');if(n.length)n[n.length-1].focus()}
+ else if(act==='hmadd'){(C.house.homes=C.house.homes||[]).push({work:'',city:''});dirty();house()}
+ else if(act==='hmx'){if(!confirm('Remove this line from the globe?'))return;C.house.homes.splice(+b.closest('[data-hm]').dataset.hm,1);dirty();house()}
+ else if(act==='wdadd'){C.house.words.push({quote:'',name:'',place:'',work:''});dirty();house();const n=document.querySelectorAll('[data-wf="quote"]');if(n.length)n[n.length-1].focus()}
+ else if(act==='polstd'){if(!confirm('Go back to the standard text for this page? Your own text here is replaced.'))return;C.house.policies[b.dataset.k]='';dirty();house()}
  else if(act==='pub'){await flush();publishDlg()}
  else if(act==='dlgx')$('#dlg').hidden=true;
  else if(act==='pubgo'){b.disabled=true;try{await flush();const j=await post('/admin/site/publish',{note:$('#pnote').value});closeEd();take(j);$('#dlg').hidden=true;render(curTab());toast('Published. Visitors see it now (anyone already in the gallery sees it after a reload).')}catch(x){b.disabled=false;alert(x.message)}}
@@ -266,9 +328,9 @@ export function sitePageHtml(key: string) {
   return `<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
 <title>Site · Anjaan’s Art House</title><style>${CSS}${SITE_CSS}</style>
 <div class="top"><header><h1>Anjaan’s Art House <small>Admin · Site</small></h1></header>
-<nav><a href="/admin?key=${k}">← Panel</a><a href="#works">Paintings</a><a href="#rooms">Rooms &amp; walls</a><a href="#series">Series</a><a href="#artist">The artist</a><a href="#versions">Versions</a></nav>
+<nav><a href="/admin?key=${k}">← Panel</a><a href="#works">Paintings</a><a href="#rooms">Rooms &amp; walls</a><a href="#series">Series</a><a href="#artist">The artist</a><a href="#house">The gallery</a><a href="#versions">Versions</a></nav>
 <div class="bar"><span id="state">Loading…</span><span class="sp"></span><a id="pv" class="btn ghost" target="_blank" rel="noopener" href="#">Preview</a><button id="pub" class="btn" type="button" disabled>Publish</button></div></div>
-<main><section id="s-works"><p>Loading…</p></section><section id="s-rooms" hidden></section><section id="s-series" hidden></section><section id="s-artist" hidden></section><section id="s-versions" hidden></section></main>
+<main><section id="s-works"><p>Loading…</p></section><section id="s-rooms" hidden></section><section id="s-series" hidden></section><section id="s-artist" hidden></section><section id="s-house" hidden></section><section id="s-versions" hidden></section></main>
 <div id="ed" class="sheet" hidden><div class="in"><div id="edb"></div><p id="upst" class="hint"></p></div></div>
 <div id="dlg" class="dlg" hidden><div class="in" id="dlgb"></div></div>
 <script>const K=${JSON.stringify(key).replace(/</g, "\\u003c")};${CLIENT}</script></html>`;

@@ -6,7 +6,8 @@
 import type { IncomingMessage, ServerResponse } from "node:http";
 import fs from "node:fs";
 import path from "node:path";
-import { pageInsert, sharePage } from "./sitecms";
+import { pageInsert, sharePage, liveContent, fromPage, type Content } from "./sitecms";
+import { legalPage } from "./legal";
 import { baseOf } from "./artists";
 
 const ROOT = path.resolve(process.env.SITE_DIR || path.join(__dirname, "..", ".."));
@@ -38,6 +39,10 @@ function withContent(page: Buffer, ins: { key: string; html: string }): Buffer {
   return b;
 }
 
+// the gallery's built-in content (index.html), read once, for the sample certificate before anything is published
+let BUILT: Content | null = null;
+const builtIn = () => BUILT || (BUILT = fromPage());
+
 // answers true if it served the request (a page or file of the website)
 export function site(req: IncomingMessage, res: ServerResponse): boolean {
   if (req.method !== "GET" && req.method !== "HEAD") return false;
@@ -51,6 +56,8 @@ export function site(req: IncomingMessage, res: ServerResponse): boolean {
     res.writeHead(200, { "Content-Type": TYPES[".html"], "Cache-Control": ins && !ins.key ? "no-store" : "no-cache" }); res.end(req.method === "HEAD" ? undefined : b); return true;
   }
   if (p === "/favicon.ico") p = "/assets/favicon.png";
+  { const lc = liveContent(), h = legalPage(p, lc && lc.content, builtIn, baseOf(req)); // the policy pages and the sample certificate (legal.ts)
+    if (h) { res.writeHead(200, { "Content-Type": TYPES[".html"], "Cache-Control": "no-cache" }); res.end(req.method === "HEAD" ? undefined : h); return true } }
   { const m = p.match(/^\/w\/([\w-]+)\.html$/), h = m && sharePage(m[1], baseOf(req)); // a painting's share page, from what is published (else the file in w/)
     if (h) { res.writeHead(200, { "Content-Type": TYPES[".html"], "Cache-Control": "no-cache" }); res.end(req.method === "HEAD" ? undefined : h); return true } }
   const ok = /^\/assets\/[\w.-]+$/.test(p) || /^\/w\/[\w.-]+\.html$/.test(p) || p === "/catalogue.json";
